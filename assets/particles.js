@@ -5,7 +5,6 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CFG = [
-    { sel: 'img[src$="hero-portrait.png"]', fade: function (u, v) { return ramp(v, 0.94, 0.62) * ramp(u, 0.08, 0.42); }, from: 'scatter' },
     { sel: 'img[src$="contact-portrait.png"]', fade: function (u, v) { return ramp(v, 0.96, 0.62); }, from: 'left' }
   ];
   function ramp(x, zero, one) { var t = (x - zero) / (one - zero); return t < 0 ? 0 : t > 1 ? 1 : t; }
