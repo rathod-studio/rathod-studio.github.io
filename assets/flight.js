@@ -5,7 +5,7 @@
    The mouse scatters them wherever they are ("wave at me"). */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 80000, STEP = 1.25;
+  var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 200000, STEP = 0.79;
   var img, buf, BW, BH, folds, cv, ctx, dpr, VW, VH, n = 0, S = [], px, py, vx, vy, lag, ph, fox, foy;
   var q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -23,7 +23,7 @@
       var lum = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255; if (lum > 0.82) continue;
       var f = fade(x / W, y / H) * a * (1 - lum * 0.6); if (f < 0.06) continue;
       var s = Math.round(20 + lum * 90);
-      pts.push({ x: r.x + x + Math.random() * 0.6, y: r.y + y + Math.random() * 0.6, a: f, c: [s, s, s] });
+      pts.push({ x: r.x + x + Math.random() * 0.6, y: r.y + y + Math.random() * 0.6, a: Math.min(1, f * 1.4), c: [s, s, s] });
     }
     return pts;
   }
@@ -113,7 +113,7 @@
     var stx = 1 + 0.55 * Math.sin(t * 1.7), sty = 0.6 + 0.35 * Math.cos(t * 1.3);
     var flying = lq > 0.001 && lq < 0.999, pull = flying ? 0.075 : 0.012 + 0.05 * intro;
     var mx = mouse.x, my = mouse.y, R = 90, R2 = R * R;
-    buf.fill(0); var sz = dpr >= 1.5 ? 2 : 1;
+    buf.fill(0); var sz = 1;
     for (var k = 0; k < n; k++) {
       var qq = clamp((lq - lag[k]) / (1 - 0.33)), gx, gy, w = Math.cos(t * 1.3 + ph[k]) * 0.35, w2 = Math.sin(t * 1.1 + ph[k]) * 0.35;
       var Hx = Ax0 + A.x[k] + w, Hy = Ay0 + A.y[k] + w2, Tx = Bx0 + B.x[k] + w, Ty = By0 + B.y[k] + w2;
