@@ -91,6 +91,11 @@
     cv.width = VW * dpr; cv.height = VH * dpr; cv.style.width = VW + 'px'; cv.style.height = VH + 'px';
     img = ctx.createImageData(cv.width, cv.height); buf = new Uint32Array(img.data.buffer); BW = cv.width; BH = cv.height;
   }
+  function scrollStage(sy) { // scroll position -> 0..3; the shape is fully formed a little before its fold lands
+    var T = folds.map(function (f) { return f.getBoundingClientRect().top + sy; }); T[0] = 0;
+    for (var i = 0; i < T.length - 1; i++) if (sy < T[i + 1]) return i + clamp((sy - T[i]) / ((T[i + 1] - T[i]) * 0.8));
+    return T.length - 1;
+  }
   function goalStage(sy) { // the fold that fills most of the screen
     var g = 0; for (var i = 1; i < folds.length; i++) if (sy > folds[i].offsetTop - VH * 0.6) g = i; return g;
   }
@@ -100,7 +105,7 @@
     if (!n) return;
     var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
     var sx = window.scrollX, sy = window.scrollY, goal = goalStage(sy);
-    q = reduce ? goal : q + Math.sign(goal - q) * Math.min(Math.abs(goal - q), dt / 3.6);
+    var want = reduce ? goal : scrollStage(sy); q += (want - q) * (1 - Math.exp(-dt * 14)); if (Math.abs(want - q) < 0.0005) q = want;
     var from = Math.min(Math.floor(q), 2), lq = q - from, to = from + 1, A = S[from], B = S[to];
     var fa = folds[from].getBoundingClientRect(), fb = folds[to].getBoundingClientRect();
     var Ax0 = fa.left + sx, Ay0 = fa.top + sy, Bx0 = fb.left + sx, By0 = fb.top + sy;
@@ -110,7 +115,7 @@
     var C1x = sx + VW * 0.82, C1y = By0 + VH * 0.3, C2x = sx + VW * 0.42, C2y = By0 + VH * 0.8;
     var rot = 0.9 * Math.sin(t * 0.9) + t * 0.6, cr = Math.cos(rot), sr = Math.sin(rot);
     var stx = 1 + 0.55 * Math.sin(t * 1.7), sty = 0.6 + 0.35 * Math.cos(t * 1.3);
-    var flying = lq > 0.001 && lq < 0.999, pull = flying ? 0.075 : 0.012 + 0.05 * intro;
+    var flying = lq > 0.001 && lq < 0.999, pull = flying ? 0.22 : t0 && now - t0 < 1400 ? 0.012 + 0.05 * intro : 0.2;
     var mx = mouse.x, my = mouse.y, R = 90, R2 = R * R;
     buf.fill(0); var sz = Math.max(1, Math.ceil(STEP * dpr));
     for (var k = 0; k < n; k++) {
@@ -129,7 +134,7 @@
       }
       var dx = px[k] - mx, dy = py[k] - my, d2 = dx * dx + dy * dy;
       if (d2 < R2 && !reduce) { var dd = Math.sqrt(d2) || 1, f = (1 - dd / R) * 2.6; vx[k] += dx / dd * f; vy[k] += dy / dd * f; }
-      vx[k] = (vx[k] + (gx - px[k]) * pull) * 0.88; vy[k] = (vy[k] + (gy - py[k]) * pull) * 0.88;
+      vx[k] = (vx[k] + (gx - px[k]) * pull) * 0.74; vy[k] = (vy[k] + (gy - py[k]) * pull) * 0.74;
       px[k] += vx[k]; py[k] += vy[k];
       var X = px[k] - sx, Y = py[k] - sy;
       if (X < -4 || Y < -4 || X > VW + 4 || Y > VH + 4) continue;
@@ -158,7 +163,7 @@
     var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     ready.then(function () {
       return Promise.all(imgs.map(function (im) { return im.complete && im.naturalWidth ? 0 : new Promise(function (r) { im.addEventListener('load', r, { once: true }); }); }));
-    }).then(function () { setup(); q = goalStage(window.scrollY); t0 = performance.now(); requestAnimationFrame(frame); });
+    }).then(function () { setup(); q = scrollStage(window.scrollY); t0 = performance.now(); requestAnimationFrame(frame); });
     var rt; window.addEventListener('resize', function () { resize(); clearTimeout(rt); rt = setTimeout(setup, 300); });
   }
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
