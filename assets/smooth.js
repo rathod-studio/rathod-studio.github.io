@@ -9,7 +9,7 @@
   var lastT = 0;
   function loop(now) {
     var dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60; lastT = now;
-    cur += (target - cur) * (1 - Math.exp(-dt * 6));
+    cur += (target - cur) * (1 - Math.exp(-dt * 4.5));
     if (Math.abs(target - cur) < 0.4) { cur = target; running = false; lastT = 0; }
     self = true; window.scrollTo(0, cur);
     if (running) requestAnimationFrame(loop);
