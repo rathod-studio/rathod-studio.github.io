@@ -7,7 +7,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 180000, STEP = 0.923;
   var img, buf, BW, BH, folds, cv, ctx, dpr, VW, VH, n = 0, S = [], px, py, vx, vy, lag, ph, fox, foy;
-  var q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
+  var hist = [], DELAY = 400, q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); }
   function ramp(x, zero, one) { return clamp((x - zero) / (one - zero)); }
@@ -105,7 +105,10 @@
     if (!n) return;
     var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
     var sx = window.scrollX, sy = window.scrollY, goal = goalStage(sy);
-    var want = reduce ? goal : scrollStage(sy); q += (want - q) * (1 - Math.exp(-dt * 4.5)); if (Math.abs(want - q) < 0.0005) q = want;
+    var want = reduce ? goal : scrollStage(sy);
+    // the particles react 400 ms after the scroll
+    hist.push(now, want); while (hist.length > 4 && hist[2] <= now - DELAY) hist.splice(0, 2);
+    if (!reduce && hist[0] <= now - DELAY) want = hist[1]; q += (want - q) * (1 - Math.exp(-dt * 4.5)); if (Math.abs(want - q) < 0.0005) q = want;
     var from = Math.min(Math.floor(q), 2), lq = q - from, to = from + 1, A = S[from], B = S[to];
     var fa = folds[from].getBoundingClientRect(), fb = folds[to].getBoundingClientRect();
     var Ax0 = fa.left + sx, Ay0 = fa.top + sy, Bx0 = fb.left + sx, By0 = fb.top + sy;
