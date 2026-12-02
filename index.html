@@ -101,21 +101,21 @@ html{scroll-snap-type:y mandatory}
 <div class="proj" style="margin-top: clamp(24px, 2.6vw, 32px); padding: 32px 44px; display: flex; flex-wrap: wrap; align-items: center; gap: clamp(40px, 5vw, 80px);">
 
 <div style="flex: 1.4 1 480px; min-width: 0; display: flex; flex-direction: column; gap: clamp(28px, 3vw, 40px);">
-<p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #515154;"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2E7D32; box-shadow: 0 0 0 3px rgba(46,125,50,0.18);"></span>Transaction search for a top US bank. Live since 2023.</p>
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #515154;"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2E7D32; box-shadow: 0 0 0 3px rgba(46,125,50,0.18);"></span>Transaction search for a top US bank. Live in the app.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px;">
-<span style="position: relative; display: inline-block;"><span style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(64px, 7vw, 104px); line-height: 1; letter-spacing: -0.035em; color: #0303FE;">1–2M</span></span>
-<p style="margin: 0; flex: 1 1 220px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 300; line-height: 1.25; letter-spacing: -0.015em; color: #3A3A3C;">people a month find charges in their own words.</p>
+<span style="position: relative; display: inline-block;"><span style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(64px, 7vw, 104px); line-height: 1; letter-spacing: -0.035em; color: #0303FE;">52.4%</span></span>
+<p style="margin: 0; flex: 1 1 220px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 300; line-height: 1.25; letter-spacing: -0.015em; color: #3A3A3C;">fewer calls asking “what is this charge?”</p>
 </div><div style="display: flex; flex-wrap: wrap; gap: 28px clamp(28px, 4vw, 56px);">
 <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
 <p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #515154;">The problem</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #141414; max-width: 22em;">People remember what they paid. The app only remembered when. So they called the bank to ask.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #141414; max-width: 22em;">You open the app to find one charge. You can’t. So you call the bank.</p>
 </div>
 <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
 <p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #515154;">My role</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #141414; max-width: 22em;">I owned search end to end, from first sketch to launch.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #141414; max-width: 22em;">Design lead. I owned the search, from research to hand-off.</p>
 </div>
 </div>
-<a href="#work" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 500; color: #0303FE; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; align-self: flex-start;">Read the story →</a>
+<a href="work/transaction-search/" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 500; color: #0303FE; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; align-self: flex-start;">Read the story →</a>
 
 </div>
 <div class="phone-col" style="position: relative; flex: 1 1 300px; min-width: 0; display: flex; justify-content: flex-end;">
@@ -271,22 +271,20 @@ class Component extends DCLogic {
 
     var R = function (ini, bg, name, sub, amt, color) { return { ini: ini, bg: bg, name: name, sub: sub, amt: amt, color: color || '#000000' }; };
     var searches = [
-      { chip: 'Food last month', query: 'food and drink last month', count: '12 results', rows: [
-        R('CC', '#8C5A3C', 'Corner Café', 'Dining · Yesterday', '$6.40'),
-        R('MG', '#3D7A4F', 'Metro Grocer', 'Groceries · Nov 8', '$54.54'),
-        R('TT', '#C2452D', 'Taco Truck Co.', 'Dining · Nov 6', '$18.20'),
-        R('NB', '#2F4A8A', 'Noodle Bar', 'Dining · Nov 4', '$32.75'),
-        R('PB', '#7A5C9E', 'Pie Bakery', 'Dining · Nov 3', '$12.10') ] },
-      { chip: 'Above $100', query: 'purchases above $100', count: '3 results', rows: [
-        R('SA', '#1F6F8B', 'Sky Air', 'Travel · Nov 12', '$412.00'),
-        R('CH', '#8B6F1F', 'City Hotel', 'Travel · Nov 12', '$286.00'),
-        R('GS', '#4A4A4F', 'Gadget Store', 'Shopping · Nov 5', '$149.99') ] },
-      { chip: 'Refunds', query: 'refunds', count: '2 results', rows: [
-        R('GS', '#4A4A4F', 'Gadget Store', 'Refund · Nov 9', '+$49.99', '#2E7D32'),
-        R('MG', '#3D7A4F', 'Metro Grocer', 'Refund · Nov 2', '+$4.20', '#2E7D32') ] },
-      { chip: 'Coffee this week', query: 'coffee this week', count: '2 results', rows: [
-        R('CC', '#8C5A3C', 'Corner Café', 'Dining · Yesterday', '$6.40'),
-        R('BT', '#5C4033', 'Bean There', 'Dining · Monday', '$4.75') ] }
+      { chip: 'Dining in March', query: 'Dining in March', count: '4 results', rows: [
+        R('BB', '#8C5A3C', 'Bean & Bloom Café', 'Food & Drink · Mar 28', '$18.64'),
+        R('DB', '#E0592A', 'Dashbite', 'Food & Drink · Mar 21', '$16.45'),
+        R('CV', '#3D7A4F', 'Casa Verde Grill', 'Food & Drink · Mar 14', '$42.10'),
+        R('BB', '#C2452D', 'Burger Barn', 'Food & Drink · Mar 9', '$14.26') ] },
+      { chip: 'Over $100', query: 'Transactions over $100', count: '3 results', rows: [
+        R('LH', '#7A5C9E', 'Larkwood Home', 'Shopping · Apr 22', '$1,286.40'),
+        R('SR', '#1F6F8B', 'Seacliff Resort & Spa', 'Travel · Apr 20', '$214.50'),
+        R('DB', '#E0592A', 'Dashbite', 'Food & Drink · Mar 2', '$115.68') ] },
+      { chip: 'Metrohop refund', query: 'Metrohop refund', count: '1 result', rows: [
+        R('MR', '#2E7D32', 'Metrohop Rides', 'Refund · Apr 24', '+$12.80', '#2E7D32') ] },
+      { chip: 'Travel in April', query: 'Travel charges April', count: '2 results', rows: [
+        R('SR', '#1F6F8B', 'Seacliff Resort & Spa', 'Travel · Apr 20', '$214.50'),
+        R('MR', '#2E7D32', 'Metrohop Rides', 'Transport · Apr 18', '$23.40') ] }
     ];
     var qi = this.state.q % searches.length;
     var txn = searches[qi];
