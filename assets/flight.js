@@ -5,7 +5,7 @@
    The mouse scatters them wherever they are ("wave at me"). */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 200000, STEP = 0.79;
+  var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 260000, STEP = 1;
   var img, buf, BW, BH, folds, cv, ctx, dpr, VW, VH, n = 0, S = [], px, py, vx, vy, lag, ph, fox, foy;
   var q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -16,14 +16,13 @@
 
   function portrait(img, fold, fade) {
     var r = rel(img, fold), W = Math.round(r.w), H = Math.round(r.h), c = document.createElement('canvas'); c.width = W; c.height = H;
-    var x2 = c.getContext('2d'); x2.drawImage(img, 0, 0, W, H);
+    var x2 = c.getContext('2d'); x2.imageSmoothingQuality = 'high'; x2.drawImage(img, 0, 0, W, H);
     var d = x2.getImageData(0, 0, W, H).data, pts = [];
     for (var y = 0; y < H; y += STEP) for (var x = 0; x < W; x += STEP) {
-      var i = ((y | 0) * W + (x | 0)) * 4, a = d[i + 3] / 255; if (a < 0.25) continue;
-      var lum = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255; if (lum > 0.82) continue;
-      var f = fade(x / W, y / H) * a * (1 - lum * 0.6); if (f < 0.06) continue;
-      var s = Math.round(20 + lum * 90);
-      pts.push({ x: r.x + x + Math.random() * 0.6, y: r.y + y + Math.random() * 0.6, a: Math.min(1, f * 1.4), c: [s, s, s] });
+      var i = ((y | 0) * W + (x | 0)) * 4, a = d[i + 3] / 255; if (a < 0.04) continue;
+      var f = fade(x / W, y / H) * a; if (f < 0.03) continue;
+      if (d[i] > 245 && d[i + 1] > 245 && d[i + 2] > 245) continue; // white paper adds nothing on a white page
+      pts.push({ x: r.x + x, y: r.y + y, a: f, c: [d[i], d[i + 1], d[i + 2]] });
     }
     return pts;
   }
@@ -69,7 +68,7 @@
       var st = { x: new Float32Array(n), y: new Float32Array(n), a: new Float32Array(n), c: new Uint32Array(n), cx: 0, cy: 0 };
       for (var k = 0; k < n; k++) {
         var p = pts[k % pts.length], dup = k >= pts.length;
-        st.x[k] = p.x + (dup ? Math.random() * 2 - 1 : 0); st.y[k] = p.y + (dup ? Math.random() * 2 - 1 : 0);
+        st.x[k] = p.x; st.y[k] = p.y;
         st.a[k] = dup ? 0 : p.a; st.c[k] = p.c[0] | (p.c[1] << 8) | (p.c[2] << 16); st.cx += p.x; st.cy += p.y;
       }
       st.cx /= n; st.cy /= n; return st;
@@ -113,9 +112,9 @@
     var stx = 1 + 0.55 * Math.sin(t * 1.7), sty = 0.6 + 0.35 * Math.cos(t * 1.3);
     var flying = lq > 0.001 && lq < 0.999, pull = flying ? 0.075 : 0.012 + 0.05 * intro;
     var mx = mouse.x, my = mouse.y, R = 90, R2 = R * R;
-    buf.fill(0); var sz = 1;
+    buf.fill(0); var sz = Math.max(1, Math.round(dpr));
     for (var k = 0; k < n; k++) {
-      var qq = clamp((lq - lag[k]) / (1 - 0.33)), gx, gy, w = Math.cos(t * 1.3 + ph[k]) * 0.35, w2 = Math.sin(t * 1.1 + ph[k]) * 0.35;
+      var qq = clamp((lq - lag[k]) / (1 - 0.33)), gx, gy, w = 0, w2 = 0;
       var Hx = Ax0 + A.x[k] + w, Hy = Ay0 + A.y[k] + w2, Tx = Bx0 + B.x[k] + w, Ty = By0 + B.y[k] + w2;
       if (qq <= 0) { gx = Hx; gy = Hy; }
       else if (qq >= 1) { gx = Tx; gy = Ty; }
@@ -139,7 +138,7 @@
       if (alpha < 0.02) continue;
       var col = (qq < 0.5 ? A.c[k] : B.c[k]) | ((alpha * 255) << 24) >>> 0, ix = (X * dpr) | 0, iy = (Y * dpr) | 0;
       if (ix < 0 || iy < 0 || ix >= BW - 1 || iy >= BH - 1) continue;
-      var o = iy * BW + ix; buf[o] = col; if (sz === 2) { buf[o + 1] = col; buf[o + BW] = col; buf[o + BW + 1] = col; }
+      var o = iy * BW + ix; buf[o] = col; if (sz > 1 && ix < BW - 1 && iy < BH - 1) { buf[o + 1] = col; buf[o + BW] = col; buf[o + BW + 1] = col; }
     }
     ctx.putImageData(img, 0, 0);
   }
