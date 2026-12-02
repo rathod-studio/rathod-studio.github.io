@@ -5,7 +5,7 @@
    The mouse scatters them wherever they are ("wave at me"). */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 180000, STEP = 1.2247;
+  var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 180000, STEP = 0.923;
   var img, buf, BW, BH, folds, cv, ctx, dpr, VW, VH, n = 0, S = [], px, py, vx, vy, lag, ph, fox, foy;
   var q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
