@@ -101,7 +101,7 @@
     if (!n) return;
     var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
     var sx = window.scrollX, sy = window.scrollY, goal = goalStage(sy);
-    q = reduce ? goal : q + Math.sign(goal - q) * Math.min(Math.abs(goal - q), dt / 3.2);
+    q = reduce ? goal : q + Math.sign(goal - q) * Math.min(Math.abs(goal - q), dt / 3.6);
     var from = Math.min(Math.floor(q), 2), lq = q - from, to = from + 1, A = S[from], B = S[to];
     var fa = folds[from].getBoundingClientRect(), fb = folds[to].getBoundingClientRect();
     var Ax0 = fa.left + sx, Ay0 = fa.top + sy, Bx0 = fb.left + sx, By0 = fb.top + sy;
@@ -111,7 +111,7 @@
     var C1x = sx + VW * 0.82, C1y = By0 + VH * 0.3, C2x = sx + VW * 0.42, C2y = By0 + VH * 0.8;
     var rot = 0.9 * Math.sin(t * 0.9) + t * 0.6, cr = Math.cos(rot), sr = Math.sin(rot);
     var stx = 1 + 0.55 * Math.sin(t * 1.7), sty = 0.6 + 0.35 * Math.cos(t * 1.3);
-    var flying = lq > 0.001 && lq < 0.999, pull = flying ? 0.16 : 0.012 + 0.05 * intro;
+    var flying = lq > 0.001 && lq < 0.999, pull = flying ? 0.075 : 0.012 + 0.05 * intro;
     var mx = mouse.x, my = mouse.y, R = 90, R2 = R * R;
     buf.fill(0); var sz = dpr >= 1.5 ? 2 : 1;
     for (var k = 0; k < n; k++) {
@@ -130,7 +130,7 @@
       }
       var dx = px[k] - mx, dy = py[k] - my, d2 = dx * dx + dy * dy;
       if (d2 < R2 && !reduce) { var dd = Math.sqrt(d2) || 1, f = (1 - dd / R) * 2.6; vx[k] += dx / dd * f; vy[k] += dy / dd * f; }
-      vx[k] = (vx[k] + (gx - px[k]) * pull) * 0.84; vy[k] = (vy[k] + (gy - py[k]) * pull) * 0.84;
+      vx[k] = (vx[k] + (gx - px[k]) * pull) * 0.88; vy[k] = (vy[k] + (gy - py[k]) * pull) * 0.88;
       px[k] += vx[k]; py[k] += vy[k];
       var X = px[k] - sx, Y = py[k] - sy;
       if (X < -4 || Y < -4 || X > VW + 4 || Y > VH + 4) continue;
