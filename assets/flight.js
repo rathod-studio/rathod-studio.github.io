@@ -5,7 +5,7 @@
    The mouse scatters them wherever they are ("wave at me"). */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 260000, STEP = 1;
+  var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 180000, STEP = 1.2247;
   var img, buf, BW, BH, folds, cv, ctx, dpr, VW, VH, n = 0, S = [], px, py, vx, vy, lag, ph, fox, foy;
   var q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -112,7 +112,7 @@
     var stx = 1 + 0.55 * Math.sin(t * 1.7), sty = 0.6 + 0.35 * Math.cos(t * 1.3);
     var flying = lq > 0.001 && lq < 0.999, pull = flying ? 0.075 : 0.012 + 0.05 * intro;
     var mx = mouse.x, my = mouse.y, R = 90, R2 = R * R;
-    buf.fill(0); var sz = Math.max(1, Math.round(dpr));
+    buf.fill(0); var sz = Math.max(1, Math.ceil(STEP * dpr));
     for (var k = 0; k < n; k++) {
       var qq = clamp((lq - lag[k]) / (1 - 0.33)), gx, gy, w = 0, w2 = 0;
       var Hx = Ax0 + A.x[k] + w, Hy = Ay0 + A.y[k] + w2, Tx = Bx0 + B.x[k] + w, Ty = By0 + B.y[k] + w2;
@@ -137,8 +137,8 @@
       if (flying && qq > 0 && qq < 1) alpha = Math.max(alpha, 0.35 * Math.sin(qq * Math.PI));
       if (alpha < 0.02) continue;
       var col = (qq < 0.5 ? A.c[k] : B.c[k]) | ((alpha * 255) << 24) >>> 0, ix = (X * dpr) | 0, iy = (Y * dpr) | 0;
-      if (ix < 0 || iy < 0 || ix >= BW - 1 || iy >= BH - 1) continue;
-      var o = iy * BW + ix; buf[o] = col; if (sz > 1 && ix < BW - 1 && iy < BH - 1) { buf[o + 1] = col; buf[o + BW] = col; buf[o + BW + 1] = col; }
+      if (ix < 0 || iy < 0 || ix > BW - sz || iy > BH - sz) continue;
+      for (var yy = 0, o = iy * BW + ix; yy < sz; yy++, o += BW) for (var xx = 0; xx < sz; xx++) buf[o + xx] = col;
     }
     ctx.putImageData(img, 0, 0);
   }
