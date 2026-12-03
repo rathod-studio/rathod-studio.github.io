@@ -1429,9 +1429,9 @@ html,body{height:auto!important;background:#FFFFFF!important}
 .v2-card{position:relative;width:1408px;height:792px;overflow:hidden;background:#FFFFFF}
 .v2-zoom{zoom:0.733333;width:1920px;height:1080px;overflow:hidden}
 .v2-track{transition:transform .55s cubic-bezier(.22,1,.36,1)}
-.v2-dots{position:absolute;right:24px;top:396px;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.v2-dots{position:absolute;right:24px;top:447px;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
 .v2-dot{width:10px;height:10px;padding:0;border:0;border-radius:50%;cursor:pointer}
-.v2-bar{display:flex;justify-content:space-between;align-items:center;margin-top:0;padding:6px 64px 0;border-top:1px solid rgba(20,20,20,.12);font-family:'DM Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#515154}
+.v2-bar{display:flex;justify-content:space-between;align-items:center;margin-top:0;padding:0 64px 6px;border-bottom:1px solid rgba(20,20,20,.12);font-family:'DM Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#515154}
 .v2-bar button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:10px}
 .v2-scan{color:#141414!important}
 .v2-scan span{color:#0303FE}
@@ -1454,7 +1454,7 @@ html,body{height:auto!important;background:#FFFFFF!important}
 html,body{margin:0!important;height:100%!important;overflow:hidden;background:#FFFFFF!important}
 .v2-wrap{height:100svh!important;height:100dvh!important}
 .v2-card{width:var(--cw,1408px)!important;height:calc(var(--cw,1408px)*0.5625)!important}
-.v2-dots{top:calc(var(--cw,1408px)*0.28125)!important}
+.v2-dots{top:calc(var(--cw,1408px)*0.28125 + var(--bh,51px))!important}
 .v2-zoom{zoom:var(--z,.733333)!important}
 .v2-panel{overflow:auto}
 .v2-panel[hidden]{display:none!important}
@@ -1465,7 +1465,7 @@ html,body{margin:0!important;height:100%!important;overflow:hidden;background:#F
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){.v2-track{transition:none!important}}
 @media (max-width:1180px){.v2-dots{display:none!important}}
-@media (max-width:900px){.v2-disc{padding:16px 64px 16px 20px!important;text-align:left!important}.v2-bar{padding:6px 12px 0!important}
+@media (max-width:900px){.v2-disc{padding:16px 64px 16px 20px!important;text-align:left!important}.v2-bar{padding:0 12px 6px!important}
 .v2-bar{flex-wrap:wrap;gap:4px 16px}.v2-name{min-width:0!important}.v2-list{grid-template-columns:1fr!important}.v2-panel{padding:20px!important}.v2-ph h2{font-size:28px!important}}
 @media (max-width:600px){
 .v2-disc{font-size:10px!important}.v2-bar{font-size:11px!important;letter-spacing:.08em!important}.v2-count{display:none}.v2-name{text-align:right!important}}
@@ -1478,7 +1478,10 @@ html,body{margin:0!important;height:100%!important;overflow:hidden;background:#F
 <a class="v2-x" href="../" aria-label="Close case study"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
 <p class="v2-disc"><b>Disclaimer</b>All data in this case study is hypothetical. It does not relate to any real data of any organisation.</p>
 <main id="main" class="v2-stage">
-<div class="v2-card" role="region" aria-roledescription="carousel" aria-label="Transaction search case study">
+<div class="v2-bar">
+<button type="button" class="v2-scan">Don’t have time? Quick scan from here <span aria-hidden="true">→</span></button>
+<div class="v2-nav"><span class="v2-count">01 / 38</span><button type="button" class="v2-arrow" id="v2-prev" aria-label="Previous slide">←</button><span class="v2-name">Intro</span><button type="button" class="v2-arrow" id="v2-next" aria-label="Next slide">→</button></div>
+</div><div class="v2-card" role="region" aria-roledescription="carousel" aria-label="Transaction search case study">
 <div class="v2-zoom"><div class="v2-track">
 <section class="sl dark"><div class="split"><div class="col"><p class="eb">CASE STUDY · TRANSACTION SEARCH</p>
 <h1 class="xl">Search your money<br>the way you<br><em class="hl">remember</em> it.</h1>
@@ -1718,10 +1721,7 @@ html,body{margin:0!important;height:100%!important;overflow:hidden;background:#F
 </div>
 </div>
 <nav class="v2-dots" aria-label="Slides"></nav>
-<div class="v2-bar">
-<button type="button" class="v2-scan">Don’t have time? Quick scan from here <span aria-hidden="true">→</span></button>
-<div class="v2-nav"><span class="v2-count">01 / 38</span><button type="button" class="v2-arrow" id="v2-prev" aria-label="Previous slide">←</button><span class="v2-name">Intro</span><button type="button" class="v2-arrow" id="v2-next" aria-label="Next slide">→</button></div>
-</div>
+
 <p id="v2-live" class="sr" aria-live="polite"></p>
 </main>
 </div>
@@ -1740,7 +1740,7 @@ function fit(){
   var top=stage.getBoundingClientRect().top, bar=$('.v2-bar').offsetHeight+4;
   var availH=window.innerHeight-top-bar-10;
   var w=Math.max(260,Math.min(availW,availH*16/9,2400));
-  root.style.setProperty('--cw',w+'px'); root.style.setProperty('--z',(w/1920).toFixed(5));
+  root.style.setProperty('--cw',w+'px');root.style.setProperty('--bh',$('.v2-bar').offsetHeight+'px'); root.style.setProperty('--z',(w/1920).toFixed(5));
 }
 function render(){
   track.style.transform='translateY('+(-i*1080)+'px)';
