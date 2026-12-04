@@ -118,7 +118,9 @@
     var C1x = sx + VW * 0.82, C1y = By0 + VH * 0.3, C2x = sx + VW * 0.42, C2y = By0 + VH * 0.8;
     var rot = 0.9 * Math.sin(t * 0.9) + t * 0.6, cr = Math.cos(rot), sr = Math.sin(rot);
     var stx = 1 + 0.55 * Math.sin(t * 1.7), sty = 0.6 + 0.35 * Math.cos(t * 1.3);
-    var flying = lq > 0.001 && lq < 0.999, pull = flying ? 0.09 : t0 && now - t0 < 1400 ? 0.012 + 0.05 * intro : 0.1;
+    // no spring: each particle eases straight onto its spot (exponential, frame-rate independent), so it never overshoots
+    var flying = lq > 0.001 && lq < 0.999, rate = flying ? 8 : t0 && now - t0 < 1400 ? 0.8 + 4.5 * intro : 8;
+    var pull = 1 - Math.exp(-dt * rate), fr = dt * 60, keep = Math.exp(-dt * 7);
     var mx = mouse.x, my = mouse.y, R = 90, R2 = R * R;
     buf.fill(0); var sz = Math.max(1, Math.ceil(STEP * dpr));
     for (var k = 0; k < n; k++) {
@@ -136,9 +138,9 @@
         gx += (Tx - gx) * land; gy += (Ty - gy) * land;
       }
       var dx = px[k] - mx, dy = py[k] - my, d2 = dx * dx + dy * dy;
-      if (d2 < R2 && !reduce) { var dd = Math.sqrt(d2) || 1, f = (1 - dd / R) * 2.6; vx[k] += dx / dd * f; vy[k] += dy / dd * f; }
-      vx[k] = (vx[k] + (gx - px[k]) * pull) * 0.86; vy[k] = (vy[k] + (gy - py[k]) * pull) * 0.86;
-      px[k] += vx[k]; py[k] += vy[k];
+      if (d2 < R2 && !reduce) { var dd = Math.sqrt(d2) || 1, f = (1 - dd / R) * 1.2 * fr; vx[k] += dx / dd * f; vy[k] += dy / dd * f; }
+      px[k] += vx[k] * fr; py[k] += vy[k] * fr; vx[k] *= keep; vy[k] *= keep;
+      px[k] += (gx - px[k]) * pull; py[k] += (gy - py[k]) * pull;
       var X = px[k] - sx, Y = py[k] - sy;
       if (X < -4 || Y < -4 || X > VW + 4 || Y > VH + 4) continue;
       var aA = A.a[k], aB = B.a[k], e = ease(qq), alpha = aA + (aB - aA) * e;
