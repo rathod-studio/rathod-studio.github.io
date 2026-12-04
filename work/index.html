@@ -170,7 +170,7 @@ html{scroll-snap-type:y mandatory}
 @keyframes m129{0%{transform:translate(74px,2px)}25%{transform:translate(270px,41px)}50%{transform:translate(4px,-111px)}75%{transform:translate(58px,23px)}100%{transform:translate(74px,2px)}}
 </style>
 
-<style>.hero-photo,img[src$="hero-portrait.png"],img[src$="contact-portrait.png"]{pointer-events:none}@media (hover:hover) and (pointer:fine){html,body,*,a,a *,button,button *,[role=button],label,summary{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 3 L27 12.5 L21.5 14 L25 16.5 L17.5 16.8 L21.5 26 L17.2 27.6 L13.2 18.6 L11.2 24 L9.4 19.8 L5.6 23.2 Z' fill='%23141414' stroke='%23FFFFFF' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='7.2' r='1.1' fill='%23FFFFFF'/%3E%3C/svg%3E") 3 3, auto}.hv-btn,.hv-btn *,.hv-link,.hv-link *{transition:background-color .2s ease,color .2s ease,border-color .2s ease}.hv-btn:not(:disabled):hover{background:#0303FE!important;border-color:#0303FE!important;color:#FFFFFF!important}.hv-btn:not(:disabled):hover *{color:#FFFFFF!important}.hv-link:hover,.hv-link:hover *{color:#0303FE!important}}.cmsg{transition:border-color .2s ease}.cmsg:hover{border-color:rgba(20,20,20,.18)!important}.cmsg:focus{border-color:#0303FE!important}</style><script>(function(){function tag(){var skip='section.sl,[style*="border-radius: 52px"],[aria-label="Show the next photo"],.v2-dot';
+<style>.hero-photo,img[src$="hero-portrait.png"],img[src$="contact-portrait.png"]{pointer-events:none}@media (hover:hover) and (pointer:fine){html,body,*,a,a *,button,button *,[role=button],label,summary{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 3 L27 12.5 L21.5 14 L25 16.5 L17.5 16.8 L21.5 26 L17.2 27.6 L13.2 18.6 L11.2 24 L9.4 19.8 L5.6 23.2 Z' fill='%23141414' stroke='%23FFFFFF' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='7.2' r='1.1' fill='%23FFFFFF'/%3E%3C/svg%3E") 3 3, auto}.hv-btn,.hv-btn *,.hv-link,.hv-link *{transition:background-color .2s ease,color .2s ease,border-color .2s ease}.hv-btn:not(:disabled):hover{background:#0303FE!important;border-color:#0303FE!important;color:#FFFFFF!important}.hv-btn:not(:disabled):hover *{color:#FFFFFF!important}.hv-link:hover,.hv-link:hover *{color:#0303FE!important}}.cmsg{transition:border-color .2s ease}.cmsg:hover{border-color:rgba(20,20,20,.18)!important}.cmsg:focus{border-color:#0303FE!important}.mail-fb{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(20,20,20,.12)}.mail-fb[hidden]{display:none}.mail-fb-t{margin:0;font-size:14px;color:#515154}.mail-fb-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.mail-fb-a{font-size:15px;color:#141414;margin-right:auto}.mail-fb button{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(20,20,20,.18);background:#FFFFFF;color:#141414;cursor:pointer}.mail-fb button:hover{background:#0303FE;border-color:#0303FE;color:#FFFFFF}</style><script>(function(){function tag(){var skip='section.sl,[style*="border-radius: 52px"],[aria-label="Show the next photo"],.v2-dot';
 [].forEach.call(document.querySelectorAll('a,button,[role=button]'),function(e){if(e.closest(skip)||e.classList.contains('hv-btn')||e.classList.contains('hv-link'))return;
 var c=getComputedStyle(e),bg=c.backgroundColor,boxed=(bg&&bg!=='transparent'&&!/rgba\([^)]*,\s*0\)$/.test(bg))||parseFloat(c.borderTopWidth)>0;
 if(e.classList.contains('v2-row'))boxed=false;e.classList.add(boxed?'hv-btn':'hv-link')})}
@@ -179,7 +179,22 @@ function up(){var t=document.querySelector('textarea.cmsg');if(!t)return;var b=e
 [].forEach.call(document.querySelectorAll('a[href^="mailto:"]'),function(a){
 a.href=a.href.replace(/([?&]body=)[^&]*/,'$1'+b)})}
 document.addEventListener('input',function(e){if(e.target.matches&&e.target.matches('textarea.cmsg'))up()},true);
-['pointerdown','keydown','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.target.closest&&e.target.closest('a'))up()},true)});})();</script>
+['pointerdown','keydown','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.target.closest&&e.target.closest('a'))up()},true)});
+/* fallback: if no mail app opens (the page keeps focus), offer to copy the address and the message */
+var EMAIL='yrathod.id@gmail.com',left=false;
+window.addEventListener('blur',function(){left=true});document.addEventListener('visibilitychange',function(){if(document.hidden)left=true});
+function copy(txt,btn){function ok(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1600)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fb()})}else fb();
+function fb(){var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(t)}}
+function panel(a){var row=a.parentNode,box=row.parentNode.querySelector('.mail-fb');if(box){box.hidden=false;return}
+box=document.createElement('div');box.className='mail-fb';box.setAttribute('role','status');
+box.innerHTML='<p class="mail-fb-t">No mail app opened? Copy these into any email.</p><div class="mail-fb-r"><span class="mail-fb-a">'+EMAIL+'</span><button type="button" data-copy="email">Copy email</button><button type="button" data-copy="msg">Copy message</button></div>';
+row.parentNode.insertBefore(box,row.nextSibling);
+box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=document.querySelector('textarea.cmsg');
+copy(b.getAttribute('data-copy')==='email'?EMAIL:(t&&t.value.trim())||'',b)})}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a)return;left=false;
+setTimeout(function(){if(!left&&document.hasFocus())panel(a)},1200)});
+})();</script>
 </head>
 <body>
 <div id="dc-app"></div>
