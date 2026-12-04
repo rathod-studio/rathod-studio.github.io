@@ -7,7 +7,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 180000, STEP = 0.923;
   var img, buf, BW, BH, folds, cv, ctx, dpr, VW, VH, n = 0, S = [], px, py, vx, vy, lag, ph, fox, foy;
-  var hist = [], DELAY = 400, q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
+  var FL = null, wasFlying = false, lastType = -1, hist = [], DELAY = 400, q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); }
   function ramp(x, zero, one) { return clamp((x - zero) / (one - zero)); }
@@ -86,6 +86,24 @@
     hide.textContent = 'img[src$="hero-portrait.png"],img[src$="contact-portrait.png"],#work-title>span,#about-title>span,#contact-title>span{opacity:0!important}';
     return true;
   }
+  // Murmuration: every flight gets a new flock shape, path and spin, so no two glides look alike.
+  function newFlock() {
+    var type; do { type = Math.floor(Math.random() * 6); } while (type === lastType); lastType = type;
+    var r = Math.random() * 6.283;
+    for (var k = 0; k < n; k++) {
+      var u = Math.random() * 2 - 1, a = Math.random() * 6.283, side = k % 2 ? -1 : 1, x, y;
+      if (type === 0) { x = gauss() * 150; y = gauss() * 70; }                                        // cloud
+      else if (type === 1) { x = u * 330; y = Math.sin(u * 3.4 + r) * 70 + gauss() * 14; }            // ribbon
+      else if (type === 2) { var rr = 115 + gauss() * 20; x = Math.cos(a) * rr * 1.5; y = Math.sin(a) * rr * 0.7; } // ring
+      else if (type === 3) { var c = Math.pow(Math.random(), 1.6); x = 170 - c * 420; y = gauss() * (8 + c * 80); } // comet
+      else if (type === 4) { x = side * 170 + gauss() * 70; y = side * 35 + gauss() * 45; }            // two flocks
+      else { x = u * 290; y = Math.sin(u * 6 + r) * 40 + gauss() * 26; }                               // wave sheet
+      fox[k] = x; foy[k] = y;
+    }
+    FL = { c1x: 0.55 + Math.random() * 0.35, c1y: 0.1 + Math.random() * 0.35, c2x: 0.2 + Math.random() * 0.45, c2y: 0.55 + Math.random() * 0.35,
+           spin: (Math.random() < 0.5 ? -1 : 1) * (0.3 + Math.random() * 0.6), rot0: Math.random() * 6.283,
+           sx: 0.4 + Math.random() * 0.5, sy: 0.25 + Math.random() * 0.4, wave: 12 + Math.random() * 22 };
+  }
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2); VW = window.innerWidth; VH = window.innerHeight;
     cv.width = VW * dpr; cv.height = VH * dpr; cv.style.width = VW + 'px'; cv.style.height = VH + 'px';
@@ -115,11 +133,13 @@
     var t = now / 1000, intro = ease((now - t0) / 1400);
     // flock path: leave shape A, loop across the destination screen, land on shape B
     var Ax = Ax0 + A.cx, Ay = Ay0 + A.cy, Bx = Bx0 + B.cx, By = By0 + B.cy;
-    var C1x = sx + VW * 0.82, C1y = By0 + VH * 0.3, C2x = sx + VW * 0.42, C2y = By0 + VH * 0.8;
-    var rot = 0.9 * Math.sin(t * 0.9) + t * 0.6, cr = Math.cos(rot), sr = Math.sin(rot);
-    var stx = 1 + 0.55 * Math.sin(t * 1.7), sty = 0.6 + 0.35 * Math.cos(t * 1.3);
+    var flying = lq > 0.001 && lq < 0.999;
+    if (!FL || (flying && !wasFlying)) newFlock(); wasFlying = flying;
+    var C1x = sx + VW * FL.c1x, C1y = By0 + VH * FL.c1y, C2x = sx + VW * FL.c2x, C2y = By0 + VH * FL.c2y;
+    var rot = FL.rot0 + 0.7 * Math.sin(t * 0.9) + t * FL.spin, cr = Math.cos(rot), sr = Math.sin(rot);
+    var stx = 1 + FL.sx * Math.sin(t * 1.7), sty = 0.75 + FL.sy * Math.cos(t * 1.3);
     // no spring: each particle eases straight onto its spot (exponential, frame-rate independent), so it never overshoots
-    var flying = lq > 0.001 && lq < 0.999, rate = flying ? 8 : t0 && now - t0 < 1400 ? 0.8 + 4.5 * intro : 8;
+    var rate = flying ? 8 : t0 && now - t0 < 1400 ? 0.8 + 4.5 * intro : 8;
     var pull = 1 - Math.exp(-dt * rate), fr = dt * 60, keep = Math.exp(-dt * 7);
     var mx = mouse.x, my = mouse.y, R = 90, R2 = R * R;
     buf.fill(0); var sz = Math.max(1, Math.ceil(STEP * dpr));
@@ -132,7 +152,7 @@
         var u = ease(qq), iu = 1 - u;
         var cx = iu * iu * iu * Ax + 3 * iu * iu * u * C1x + 3 * iu * u * u * C2x + u * u * u * Bx;
         var cy = iu * iu * iu * Ay + 3 * iu * iu * u * C1y + 3 * iu * u * u * C2y + u * u * u * By;
-        var ox = fox[k] * stx, oy = foy[k] * sty + 22 * Math.sin(fox[k] * 0.025 + t * 4 + ph[k] * 0.2);
+        var ox = fox[k] * stx, oy = foy[k] * sty + FL.wave * Math.sin(fox[k] * 0.025 + t * 4 + ph[k] * 0.2);
         var Fx = cx + ox * cr - oy * sr, Fy = cy + ox * sr + oy * cr, leave = ease(qq / 0.3), land = ease((qq - 0.7) / 0.3);
         gx = Hx + (Fx - Hx) * leave; gy = Hy + (Fy - Hy) * leave;
         gx += (Tx - gx) * land; gy += (Ty - gy) * land;
