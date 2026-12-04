@@ -7,7 +7,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 180000, STEP = 0.923;
   var img, buf, BW, BH, folds, cv, ctx, dpr, VW, VH, n = 0, S = [], px, py, vx, vy, lag, ph, fox, foy;
-  var FL = null, wasFlying = false, lastType = -1, hist = [], DELAY = 400, q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
+  var FL = null, wasFlying = false, prevQ = 0, dir = 1, lastType = -1, hist = [], DELAY = 400, q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); }
   function ramp(x, zero, one) { return clamp((x - zero) / (one - zero)); }
@@ -87,7 +87,7 @@
     return true;
   }
   // Murmuration: every flight gets a new flock shape, path and spin, so no two glides look alike.
-  function newFlock() {
+  function newFlock(d) {
     var type; do { type = Math.floor(Math.random() * 6); } while (type === lastType); lastType = type;
     var r = Math.random() * 6.283;
     for (var k = 0; k < n; k++) {
@@ -102,7 +102,7 @@
     }
     FL = { c1x: 0.55 + Math.random() * 0.35, c1y: 0.1 + Math.random() * 0.35, c2x: 0.2 + Math.random() * 0.45, c2y: 0.55 + Math.random() * 0.35,
            spin: (Math.random() < 0.5 ? -1 : 1) * (0.3 + Math.random() * 0.6), rot0: Math.random() * 6.283,
-           sx: 0.4 + Math.random() * 0.5, sy: 0.25 + Math.random() * 0.4, wave: 12 + Math.random() * 22 };
+           sx: 0.4 + Math.random() * 0.5, sy: 0.25 + Math.random() * 0.4, wave: 12 + Math.random() * 22, dir: d };
   }
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2); VW = window.innerWidth; VH = window.innerHeight;
@@ -134,8 +134,12 @@
     // flock path: leave shape A, loop across the destination screen, land on shape B
     var Ax = Ax0 + A.cx, Ay = Ay0 + A.cy, Bx = Bx0 + B.cx, By = By0 + B.cy;
     var flying = lq > 0.001 && lq < 0.999;
-    if (!FL || (flying && !wasFlying)) newFlock(); wasFlying = flying;
-    var C1x = sx + VW * FL.c1x, C1y = By0 + VH * FL.c1y, C2x = sx + VW * FL.c2x, C2y = By0 + VH * FL.c2y;
+    // a new flock for every flight, both down and up; turning back mid-flight starts a new one too
+    if (Math.abs(q - prevQ) > 0.0002) dir = q > prevQ ? 1 : -1; prevQ = q;
+    if (!FL || (flying && (!wasFlying || dir !== FL.dir))) newFlock(dir); wasFlying = flying;
+    // the loop happens on the screen you are heading to: the lower fold going down, the upper fold going up
+    var Ly = FL.dir > 0 ? By0 : Ay0;
+    var C1x = sx + VW * FL.c1x, C1y = Ly + VH * FL.c1y, C2x = sx + VW * FL.c2x, C2y = Ly + VH * FL.c2y;
     var rot = FL.rot0 + 0.7 * Math.sin(t * 0.9) + t * FL.spin, cr = Math.cos(rot), sr = Math.sin(rot);
     var stx = 1 + FL.sx * Math.sin(t * 1.7), sty = 0.75 + FL.sy * Math.cos(t * 1.3);
     // no spring: each particle eases straight onto its spot (exponential, frame-rate independent), so it never overshoots
