@@ -120,7 +120,7 @@
     var stx = 1 + 0.55 * Math.sin(t * 1.7), sty = 0.6 + 0.35 * Math.cos(t * 1.3);
     // no spring: each particle eases straight onto its spot (exponential, frame-rate independent), so it never overshoots
     var flying = lq > 0.001 && lq < 0.999, rate = flying ? 8 : t0 && now - t0 < 1400 ? 0.8 + 4.5 * intro : 8;
-    var pull = 1 - Math.exp(-dt * rate), glideOut = 1 - Math.exp(-dt * 5), glideBack = 1 - Math.exp(-dt * 1.8);
+    var pull = 1 - Math.exp(-dt * rate), fr = dt * 60, keep = Math.exp(-dt * 7);
     var mx = mouse.x, my = mouse.y, R = 90, R2 = R * R;
     buf.fill(0); var sz = Math.max(1, Math.ceil(STEP * dpr));
     for (var k = 0; k < n; k++) {
@@ -138,13 +138,10 @@
         gx += (Tx - gx) * land; gy += (Ty - gy) * land;
       }
       var dx = px[k] - mx, dy = py[k] - my, d2 = dx * dx + dy * dy;
-      // hover: vx/vy hold a soft offset. It glides out from the cursor, then glides back and settles (no spring, no bounce).
-      var tox = 0, toy = 0;
-      if (d2 < R2 && !reduce) { var dd = Math.sqrt(d2) || 1, f = (R - dd) * 0.55; tox = dx / dd * f; toy = dy / dd * f; }
-      var og = d2 < R2 ? glideOut : glideBack;
-      vx[k] += (tox - vx[k]) * og; vy[k] += (toy - vy[k]) * og;
+      if (d2 < R2 && !reduce) { var dd = Math.sqrt(d2) || 1, f = (1 - dd / R) * 1.2 * fr; vx[k] += dx / dd * f; vy[k] += dy / dd * f; }
+      px[k] += vx[k] * fr; py[k] += vy[k] * fr; vx[k] *= keep; vy[k] *= keep;
       px[k] += (gx - px[k]) * pull; py[k] += (gy - py[k]) * pull;
-      var X = px[k] + vx[k] - sx, Y = py[k] + vy[k] - sy;
+      var X = px[k] - sx, Y = py[k] - sy;
       if (X < -4 || Y < -4 || X > VW + 4 || Y > VH + 4) continue;
       var aA = A.a[k], aB = B.a[k], e = ease(qq), alpha = aA + (aB - aA) * e;
       if (flying && qq > 0 && qq < 1) alpha = Math.max(alpha, 0.35 * Math.sin(qq * Math.PI));
