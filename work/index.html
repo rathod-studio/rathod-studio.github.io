@@ -176,7 +176,7 @@ var c=getComputedStyle(e),bg=c.backgroundColor,boxed=(bg&&bg!=='transparent'&&!/
 if(e.classList.contains('v2-row'))boxed=false;e.classList.add(boxed?'hv-btn':'hv-link')})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tag);else tag();setTimeout(tag,1500)})();</script><script>(function(){
 function up(){var t=document.querySelector('textarea.cmsg');if(!t)return;var b=encodeURIComponent(t.value.trim()||t.defaultValue);
-[].forEach.call(document.querySelectorAll('a[href^="mailto:"],a[href*="mail.google.com"],a[href*="outlook.office.com"]'),function(a){
+[].forEach.call(document.querySelectorAll('a[href^="mailto:"]'),function(a){
 a.href=a.href.replace(/([?&]body=)[^&]*/,'$1'+b)})}
 document.addEventListener('input',function(e){if(e.target.matches&&e.target.matches('textarea.cmsg'))up()},true);
 ['pointerdown','keydown','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.target.closest&&e.target.closest('a'))up()},true)});})();</script>
