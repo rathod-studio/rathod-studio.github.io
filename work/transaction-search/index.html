@@ -1433,7 +1433,8 @@ html,body{height:auto!important;background:#FFFFFF!important}
 .v2-bar{display:flex;justify-content:space-between;align-items:center;margin-top:0;padding:16px 80px 8px 64px;border-bottom:1px solid rgba(20,20,20,.12);font-family:'DM Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#515154}
 .v2-bar button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;gap:8px}
 .v2-scan{color:#141414!important}
-.v2-scan span{color:#0303FE}
+.v2-scan{gap:8px}
+.v2-cta{color:#0303FE;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .v2-nav{display:flex;align-items:center;gap:16px}
 .v2-arrow{width:48px;justify-content:center;border-radius:10px!important;border:1px solid rgba(20,20,20,.15)!important;color:#141414!important;font-size:16px!important}
 .v2-count{color:#8A8A8E}
@@ -1467,7 +1468,7 @@ html,body{margin:0!important;height:100%!important;overflow:hidden;background:#F
 @media (max-width:900px){.v2-disc{padding:16px!important}.v2-bar{padding:16px 80px 8px 16px!important}
 .v2-bar{flex-wrap:wrap;gap:8px 16px}.v2-name{min-width:0!important}.v2-list{grid-template-columns:1fr!important}.v2-panel{padding:24px!important}.v2-ph h2{font-size:28px!important}}
 @media (max-width:600px){
-.v2-disc{font-size:10px!important}.v2-bar{font-size:11px!important;letter-spacing:.08em!important}.v2-count{display:none}.v2-name{text-align:right!important}}
+.v2-disc{font-size:10px!important}.v2-bar{font-size:11px!important;letter-spacing:.08em!important}.v2-count{display:none}.v2-scan{display:block!important;text-align:left;padding:8px 0!important}.v2-name{text-align:right!important}}
 </style>
 <style>.hero-photo,img[src$="hero-portrait.png"],img[src$="contact-portrait.png"]{pointer-events:none}@media (hover:hover) and (pointer:fine){html,body,*,a,a *,button,button *,[role=button],label,summary{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 3 L27 12.5 L21.5 14 L25 16.5 L17.5 16.8 L21.5 26 L17.2 27.6 L13.2 18.6 L11.2 24 L9.4 19.8 L5.6 23.2 Z' fill='%23141414' stroke='%23FFFFFF' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='7.2' r='1.1' fill='%23FFFFFF'/%3E%3C/svg%3E") 3 3, auto}.hv-btn,.hv-btn *,.hv-link,.hv-link *{transition:background-color .2s ease,color .2s ease,border-color .2s ease}.hv-btn:not(:disabled):hover{background:#0303FE!important;border-color:#0303FE!important;color:#FFFFFF!important}.hv-btn:not(:disabled):hover *{color:#FFFFFF!important}.hv-link:hover,.hv-link:hover *{color:#0303FE!important}}.cmsg{transition:border-color .2s ease}.cmsg:hover{border-color:rgba(20,20,20,.18)!important}.cmsg:focus{border-color:#0303FE!important}.mail-fb{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(20,20,20,.12)}.mail-fb[hidden]{display:none}.mail-fb-t{margin:0;font-size:14px;color:#515154}.mail-fb-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.mail-fb-a{font-size:15px;color:#141414;margin-right:auto}.mail-fb button{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(20,20,20,.18);background:#FFFFFF;color:#141414;cursor:pointer}.mail-fb button:hover{background:#0303FE;border-color:#0303FE;color:#FFFFFF}</style><script>(function(){function tag(){var skip='section.sl,[style*="border-radius: 52px"],[aria-label="Show the next photo"],.v2-dot';
 [].forEach.call(document.querySelectorAll('a,button,[role=button]'),function(e){if(e.closest(skip)||e.classList.contains('hv-btn')||e.classList.contains('hv-link'))return;
@@ -1501,7 +1502,7 @@ setTimeout(function(){if(!left&&document.hasFocus())panel(a)},1200)});
 <a class="v2-x" href="../../" aria-label="Close case study"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
 <main id="main" class="v2-stage">
 <div class="v2-bar">
-<button type="button" class="v2-scan">Don’t have time? Quick scan from here <span aria-hidden="true">→</span></button>
+<button type="button" class="v2-scan">Short on time? <span class="v2-cta">Click for the quick version →</span></button>
 <div class="v2-nav"><span class="v2-count">01 / 38</span><button type="button" class="v2-arrow" id="v2-prev" aria-label="Previous slide">←</button><span class="v2-name">Intro</span><button type="button" class="v2-arrow" id="v2-next" aria-label="Next slide">→</button></div>
 </div><div class="v2-card" role="region" aria-roledescription="carousel" aria-label="Transaction search case study">
 <div class="v2-zoom"><div class="v2-track">
