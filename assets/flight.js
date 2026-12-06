@@ -5,6 +5,7 @@
    The mouse scatters them wherever they are ("wave at me"). */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return; // reduced motion: no particles, the still portrait and titles stay
   var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 180000, STEP = 0.923;
   var img, buf, BW, BH, folds, cv, ctx, dpr, VW, VH, n = 0, S = [], px, py, vx, vy, lag, ph, fox, foy;
   var FL = null, wasFlying = false, prevQ = 0, dir = 1, lastType = -1, hist = [], DELAY = 400, q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
@@ -57,7 +58,7 @@
   function setup() {
     var heroImg = document.querySelector('img[src$="hero-portrait.png"]'), conImg = document.querySelector('img[src$="contact-portrait.png"]');
     var shapes = [
-      portrait(heroImg, folds[0], function (u, v) { return ramp(v, 0.94, 0.62) * ramp(u, 0.08, 0.42); }),
+      portrait(heroImg, folds[0], function (u, v) { return ramp(v, 0.94, 0.62) * ramp(u, 0.24, 0.48); }),
       words(document.getElementById('work-title'), folds[1]),
       words(document.getElementById('about-title'), folds[2]),
       words(document.getElementById('contact-title'), folds[3]).concat(portrait(conImg, folds[3], function (u, v) { return ramp(v, 0.96, 0.62); }))
