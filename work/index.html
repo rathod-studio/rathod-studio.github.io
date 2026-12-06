@@ -12,30 +12,49 @@
 :root{--header-h:88px}
 *{box-sizing:border-box}
 html,body{margin:0;background:#FFFFFF;color:#141414;font-family:'DM Sans',-apple-system,system-ui,sans-serif;font-size:17px;line-height:1.5;font-variant-numeric:lining-nums}
-.wrap{max-width:1200px;margin:0 auto;padding:0 round(clamp(24px,5vw,64px),8px)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 round(clamp(16px,5vw,64px),8px)}
 .show-sm{display:none}
-.intro{padding:72px 0 48px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap}
+.intro{padding:72px 0 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap}
 .eb{margin:0 0 16px;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#515154}
 h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:-.025em}
-.lead{margin:0;max-width:24em;font-size:20px;font-weight:300;color:#3A3A3C}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:0;padding:0;font-size:16px}
+.filters .fl{color:#515154;margin-right:8px}
+.filters .sep{color:#C7C7CC}
+.fbtn{font:inherit;font-size:16px;font-weight:400;color:#515154;background:none;border:0;padding:0 8px;min-height:44px;cursor:pointer;border-radius:8px}
+.fbtn[aria-pressed="true"]{color:#141414;font-weight:500;text-decoration:underline;text-decoration-color:#0303FE;text-decoration-thickness:2px;text-underline-offset:8px}
+.fbtn:hover{color:#0303FE}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-bottom:96px}
-.card{display:flex;flex-direction:column;border:1px solid rgba(20,20,20,.08);border-radius:24px;overflow:hidden;background:#FFFFFF}
-.pic{display:flex;justify-content:center;align-items:flex-start;height:360px;overflow:hidden;background:#F2F2F0;padding-top:40px}
-.pic img.phone{width:216px;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(20,20,20,.16))}
-.pic img.shot{width:auto;height:440px;display:block;margin-top:-40px}
+.card{position:relative;background:#F2F2F0;border-radius:40px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:opacity .24s ease}
+.card.wide{grid-column:1 / -1;display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch;min-height:400px}
+.card.tall{min-height:640px}
+.pic{display:flex;justify-content:center;align-items:flex-start;overflow:hidden;padding-top:40px}
+.tall .pic{height:320px}
+.wide .pic{order:2;height:100%;padding-top:48px}
+.pic img.phone{width:200px;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(20,20,20,.16))}
+.wide .pic img.phone{width:232px}
+.pic img.shot{width:auto;height:400px;display:block;margin-top:-40px}
+.wide .pic img.shot{height:520px;margin-top:-48px}
 .body{display:flex;flex-direction:column;gap:16px;padding:32px 40px 40px;flex:1}
+.wide .body{padding:48px;justify-content:center}
 .lab{margin:0;display:flex;gap:16px;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#515154}
 .lab .no{color:#0303FE}
 .card h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:32px;line-height:40px;letter-spacing:-.01em}
+.wide h2{font-size:40px;line-height:48px}
 .proof{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-top:1px solid rgba(20,20,20,.1);border-bottom:1px solid rgba(20,20,20,.1);margin-top:8px}
 .proof .n{font-family:'Playfair Display',Georgia,serif;font-size:40px;line-height:48px;white-space:nowrap}
 .proof .nl{font-size:16px;color:#3A3A3C;font-weight:300}
 .role{margin:0;font-size:16px;font-weight:300;color:#3A3A3C}
 .role .rl{display:block;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#515154;margin-bottom:8px}
 .btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;background:#141414;color:#FFFFFF;font-size:15px;font-weight:500;text-decoration:none}
-a:focus-visible{outline:2px solid #0303FE;outline-offset:3px}
-@media (max-width:900px){.grid{grid-template-columns:1fr}}
-@media (max-width:600px){.hide-sm{display:none}.show-sm{display:inline}.site-nav{display:none!important}.site-header{grid-template-columns:1fr auto!important}.intro{padding:40px 0 32px}.body{padding:24px}.pic{height:296px}.card h2{font-size:26px;line-height:32px}.proof{flex-direction:column;gap:0}.hdr-sayhi{display:none!important}}
+.wide .btn{margin-top:16px}
+.card.sample{min-height:400px!important;border:2px dashed rgba(20,20,20,.16);background:#FFFFFF;align-items:center;justify-content:center;text-align:center}
+.card.sample .smp{margin:0;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#515154}.card.sample .cs{margin:16px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:36px;color:#6E6E73}
+.card.sample.wide{display:flex}.card[hidden]{display:none!important}
+.empty{grid-column:1 / -1;margin:0;color:#515154}
+a:focus-visible,button:focus-visible{outline:2px solid #0303FE;outline-offset:3px}
+@media (max-width:900px){.card.wide{grid-template-columns:1fr;min-height:0}.wide .pic{order:0;height:360px}.wide .body{padding:32px 40px 40px}.wide h2{font-size:32px;line-height:40px}.card.tall{min-height:0}}
+@media (max-width:900px){.grid{grid-template-columns:1fr;gap:24px}.card.sample{min-height:200px!important}.card,.card.wide{grid-column:auto}}
+@media (max-width:600px){.hide-sm{display:none}.show-sm{display:inline}.site-nav{display:none!important}.site-header{grid-template-columns:1fr auto!important}.intro{padding:40px 0 24px}.card{border-radius:32px}.body,.wide .body{padding:24px}.pic,.tall .pic,.wide .pic{height:296px}.pic img.phone,.wide .pic img.phone{width:168px}.pic img.shot,.wide .pic img.shot{height:360px}.card h2,.wide h2{font-size:28px;line-height:36px}.proof .n{font-size:32px;line-height:40px}.filters{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style>.hero-photo,img[src$="hero-portrait.png"],img[src$="contact-portrait.png"]{pointer-events:none}@media (hover:hover) and (pointer:fine){html,body,*,a,a *,button,button *,[role=button],label,summary{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 3 L27 12.5 L21.5 14 L25 16.5 L17.5 16.8 L21.5 26 L17.2 27.6 L13.2 18.6 L11.2 24 L9.4 19.8 L5.6 23.2 Z' fill='%23141414' stroke='%23FFFFFF' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='7.2' r='1.1' fill='%23FFFFFF'/%3E%3C/svg%3E") 3 3, auto}.hv-btn,.hv-btn *,.hv-link,.hv-link *{transition:background-color .2s ease,color .2s ease,border-color .2s ease}.hv-btn:not(:disabled):hover{background:#0303FE!important;border-color:#0303FE!important;color:#FFFFFF!important}.hv-btn:not(:disabled):hover *{color:#FFFFFF!important}.hv-link:hover,.hv-link:hover *{color:#0303FE!important}}.cmsg{transition:border-color .2s ease}.cmsg:hover{border-color:rgba(20,20,20,.18)!important}.cmsg:focus{border-color:#0303FE!important}.mail-fb{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(20,20,20,.12)}.mail-fb[hidden]{display:none}.mail-fb-t{margin:0;font-size:14px;color:#515154}.mail-fb-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.mail-fb-a{font-size:15px;color:#141414;margin-right:auto}.mail-fb button{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(20,20,20,.18);background:#FFFFFF;color:#141414;cursor:pointer}.mail-fb button:hover{background:#0303FE;border-color:#0303FE;color:#FFFFFF}</style>
@@ -44,6 +63,7 @@ a:focus-visible{outline:2px solid #0303FE;outline-offset:3px}
 var c=getComputedStyle(e),bg=c.backgroundColor,boxed=(bg&&bg!=='transparent'&&!/rgba\([^)]*,\s*0\)$/.test(bg))||parseFloat(c.borderTopWidth)>0;
 if(e.classList.contains('v2-row'))boxed=false;e.classList.add(boxed?'hv-btn':'hv-link')})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tag);else tag();setTimeout(tag,1500)})();</script>
+
 </head>
 <body>
 <div class="wrap">
@@ -58,29 +78,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <main id="main">
 <section class="intro" aria-labelledby="aw-title">
 <div><p class="eb">All work · 02 case studies</p><h1 id="aw-title">All work.</h1></div>
-<p class="lead">Every project here shipped, and each one has a story.</p>
+<div role="group" aria-label="Filter projects" class="filters"><span class="fl" aria-hidden="true">Filters :</span><button type="button" class="fbtn" data-cat="all" aria-pressed="true">All</button><span class="sep" aria-hidden="true">/</span><button type="button" class="fbtn" data-cat="Design &amp; develop" aria-pressed="false">Design &amp; develop</button><span class="sep" aria-hidden="true">/</span><button type="button" class="fbtn" data-cat="Design" aria-pressed="false">Design</button><span class="sep" aria-hidden="true">/</span><button type="button" class="fbtn" data-cat="Graphic design" aria-pressed="false">Graphic design</button></div>
 </section>
+<p id="aw-live" class="sr" aria-live="polite" style="margin:0;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
 <div class="grid">
-<article class="card">
-<a class="pic" href="transaction-search/" tabindex="-1" aria-hidden="true"><img class="phone" src="img/bank-phone.png" alt=""></a>
-<div class="body">
-<p class="lab"><span class="no">01</span>Live · Transaction search for a top US bank</p>
-<h2>You open the app to find one transaction. You can’t. So you call the bank.</h2>
-<div class="proof"><span class="n">52.4%</span><span class="nl">fewer calls asking “what is this transaction?”</span></div>
-<p class="role"><span class="rl">My role</span>Design lead. I owned the search, from first research to launch.</p>
-<a class="btn" href="transaction-search/">See how I solved it →</a>
-</div></article>
-<article class="card">
-<a class="pic" href="angio-app/" tabindex="-1" aria-hidden="true"><img class="shot" src="img/angio-final.jpg" alt=""></a>
-<div class="body">
-<p class="lab"><span class="no">02</span>Live · Angio App for Narayana Health</p>
-<h2>A heart report took 1.5 days. Surgery had to wait.</h2>
-<div class="proof"><span class="n">Under 5 min</span><span class="nl">to make an angiogram report, down from 1.5 days</span></div>
-<p class="role"><span class="rl">My role</span>Research, ideas, design language, final screens and testing with doctors.</p>
-<a class="btn" href="angio-app/">See how I solved it →</a>
-</div></article>
+<article class="card" data-cat="Design"><a class="pic" href="transaction-search/" tabindex="-1" aria-hidden="true"><img class="phone" src="img/bank-phone.png" alt=""></a><div class="body"><p class="lab"><span class="no">01</span>Live · Transaction search for a top US bank</p><h2>You open the app to find one transaction. You can’t. So you call the bank.</h2><div class="proof"><span class="n">52.4%</span><span class="nl">fewer calls asking “what is this transaction?”</span></div><p class="role"><span class="rl">My role</span>Design lead. I owned the search, from first research to launch.</p><a class="btn" href="transaction-search/">See how I solved it →</a></div></article><article class="card" data-cat="Design"><a class="pic" href="angio-app/" tabindex="-1" aria-hidden="true"><img class="shot" src="img/angio-final.jpg" alt=""></a><div class="body"><p class="lab"><span class="no">02</span>Live · Angio App for Narayana Health</p><h2>A heart report took 1.5 days. Surgery had to wait.</h2><div class="proof"><span class="n">Under 5 min</span><span class="nl">to make an angiogram report, down from 1.5 days</span></div><p class="role"><span class="rl">My role</span>Research, ideas, design language, final screens and testing with doctors.</p><a class="btn" href="angio-app/">See how I solved it →</a></div></article><article class="card sample" data-cat="Design &amp; develop"><p class="smp">Coming soon · Design &amp; develop</p><p class="cs">More work is on its way.</p></article><article class="card sample" data-cat="Graphic design"><p class="smp">Coming soon · Graphic design</p><p class="cs">More work is on its way.</p></article><article class="card sample" data-cat="Design &amp; develop"><p class="smp">Coming soon · Design &amp; develop</p><p class="cs">More work is on its way.</p></article><article class="card sample" data-cat="Graphic design"><p class="smp">Coming soon · Graphic design</p><p class="cs">More work is on its way.</p></article>
+<p class="empty" hidden>No projects here yet. Try All.</p>
 </div>
 </main>
 </div>
+<script>
+(function(){
+var grid=document.querySelector('.grid'),cards=[].slice.call(grid.querySelectorAll('.card')),btns=[].slice.call(document.querySelectorAll('.fbtn')),empty=grid.querySelector('.empty');
+function layout(){var vis=cards.filter(function(c){return !c.hidden}),k=0;
+  /* rhythm: one wide card, then two tall cards; a tall card left alone goes wide */
+  while(k<vis.length){vis[k].className=vis[k].className.replace(/ (wide|tall)/g,'')+' wide';k++;
+    if(k<vis.length){if(k+1<vis.length){vis[k].className=vis[k].className.replace(/ (wide|tall)/g,'')+' tall';vis[k+1].className=vis[k+1].className.replace(/ (wide|tall)/g,'')+' tall';k+=2}
+      else{vis[k].className=vis[k].className.replace(/ (wide|tall)/g,'')+' wide';k++}}}
+  if(empty)empty.hidden=vis.length>0;
+  var live=document.getElementById('aw-live');if(live){var f=btns.filter(function(b){return b.getAttribute('aria-pressed')==='true'})[0],real=vis.filter(function(c){return !c.classList.contains('sample')}).length,inn=f&&f.dataset.cat!=='all'?' in '+f.textContent:'';live.textContent=real?real+(real===1?' project':' projects')+inn:'Coming soon'+inn}}
+btns.forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.cat;
+  btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  cards.forEach(function(card){card.hidden=!(c==='all'||card.dataset.cat===c)});layout()})});
+layout();
+})();
+</script>
 </body>
 </html>
