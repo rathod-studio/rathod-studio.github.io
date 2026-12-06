@@ -341,8 +341,14 @@ body{font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 .sugg{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 0}
 .sres{margin:16px 4px 0;font-size:13px;line-height:18px;font-weight:600;color:var(--ink-muted)}
 .sres[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0)}
 .snone{margin:24px 4px 0;font-size:15px;line-height:22px;color:var(--ink-muted)}
 .snone[hidden],[data-hide]{display:none!important}
+.off,.off *{cursor:default!important}
+.pane .off{pointer-events:none}
+.pane .acard{cursor:pointer}
+.pane .nw-chip{position:relative}
+.pane .nw-chip::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,42px);height:42px;transform:translate(-50%,-50%)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid #0303FE;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.pane.go{transition:none}}
 
@@ -880,7 +886,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 </div>
 <script>
 (function(){
-var F2I={"HomeHero.dc.html": "home", "Account.dc.html": "account", "CardForward.dc.html": "txns", "TxnDetailTimeline.dc.html": "detail", "ReportProblem.dc.html": "report", "Receipt.dc.html": "receipt"}, START='home', panes={}, stack=[START], busy=false;
+var F2I={"HomeHero.dc.html": "home", "Account.dc.html": "account", "CardForward.dc.html": "txns", "TxnDetailTimeline.dc.html": "detail", "ReportProblem.dc.html": "report", "Receipt.dc.html": "receipt"}, START='txns', PATH=['home','account','txns'], panes={}, stack=PATH.slice(), busy=false;
 var reduce=matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('.pane').forEach(function(p){panes[p.dataset.s]=p;});
 function show(id){var p=panes[id];p.hidden=false;p.inert=false;p.style.transform='';}
@@ -917,19 +923,19 @@ var tx=panes.txns, input=tx.querySelector('input[type=search]'), rows=[].slice.c
 var SUG=['Dining in April','Over $100','Metrohop refund','Travel in April'];
 var ON="<button type=\"button\" class=\"nw nw-chip\" aria-pressed=\"true\"><svg class=\"nw-icon s16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"></path></svg>LBL</button>", OFF="<button type=\"button\" class=\"nw nw-chip\" aria-pressed=\"false\">LBL</button>";
 var box=document.createElement('div');box.className='sugg';box.setAttribute('role','group');box.setAttribute('aria-label','Try a search');
-var res=document.createElement('p');res.className='sres';res.setAttribute('aria-live','polite');res.hidden=true;
-var none=document.createElement('p');none.className='snone';none.hidden=true;none.textContent='No matches. Try a suggestion above.';
-var srch=tx.querySelector('.nw-search');srch.after(box);box.after(res);res.after(none);
+var res=document.createElement('p');res.className='sres';res.setAttribute('aria-hidden','true');res.hidden=true;
+var live=document.createElement('p');live.className='sr';live.setAttribute('aria-live','polite');
+var none=document.createElement('p');none.className='snone';none.hidden=true;none.textContent='No transactions found. Try a suggestion above.';
+var srch=tx.querySelector('.nw-search');srch.after(box);box.after(res);res.after(none);none.after(live);
 function drawChips(){box.innerHTML=SUG.map(function(s){return ((input.value.toLowerCase()===s.toLowerCase())?ON:OFF).replace('LBL',s);}).join('');
   [].forEach.call(box.children,function(b,i){b.addEventListener('click',function(){input.value=(input.value.toLowerCase()===SUG[i].toLowerCase())?'':SUG[i];run();});});}
 var CATS={'food & drink':['dining','food','eat','eating','restaurant','restaurants','coffee','cafe','café','lunch','dinner','breakfast','drink','drinks'],'travel':['travel','trip','trips','hotel','hotels','flight','flights','resort','holiday'],'groceries':['grocery','groceries','supermarket','market'],'transport':['transport','ride','rides','cab','cabs','taxi','fuel','gas','uber'],'bills':['bills','bill','subscription','subscriptions','phone','music','streaming'],'shopping':['shopping','shop','store','online'],'payment':['payment','payments']};
-var STOP=['in','the','my','at','for','from','a','an','of','on','to','me','show','find','all','last','this','month','april','2025','transaction','transactions','spent','spend','what','did','i','was','charge','charges'];
+var STOP=['january','february','march','may','june','july','august','september','october','november','december','in','the','my','at','for','from','a','an','of','on','to','me','show','find','all','last','this','month','april','2025','transaction','transactions','spent','spend','what','did','i','was','charge','charges'];
 function rowMatch(r,q){
   var words=q.toLowerCase().replace(/[^a-z0-9$.&é ]/g,' ').split(/\s+/).filter(Boolean), amt=parseFloat(r.dataset.amt)||0;
   var cat=(r.dataset.cat||'').toLowerCase(), name=(r.dataset.m||'').toLowerCase(), credit=r.dataset.dir==='credit'||r.dataset.tag==='refunded';
   var m=q.toLowerCase().match(/(over|above|more than|>)\s*\$?\s*(\d+(?:\.\d+)?)/); if(m&&!(amt>parseFloat(m[2])))return false;
   var u=q.toLowerCase().match(/(under|below|less than|<)\s*\$?\s*(\d+(?:\.\d+)?)/); if(u&&!(amt<parseFloat(u[2])))return false;
-  if(/\bmarch\b|\bmay\b|\bjune\b|\bjan|\bfeb/.test(q.toLowerCase()))return false;
   for(var i=0;i<words.length;i++){var w=words[i];
     if(STOP.indexOf(w)>=0||/^\$?\d/.test(w)||['over','above','under','below','more','less','than'].indexOf(w)>=0)continue;
     if(['refund','refunds','refunded','credit','credits','money','back'].indexOf(w)>=0){if(!credit)return false;continue;}
@@ -943,12 +949,21 @@ function run(){var q=input.value.trim(),n=0;
   tx.querySelectorAll('.nw-group').forEach(function(g){var vis=g.querySelector('.nw-row:not([data-hide])');
     var head=g.previousElementSibling; if(g.dataset.group){vis?g.removeAttribute('data-hide'):g.setAttribute('data-hide','');}
     else{vis?g.removeAttribute('data-hide'):g.setAttribute('data-hide','');if(head&&head.querySelector('h2')){vis?head.removeAttribute('data-hide'):head.setAttribute('data-hide','');}}});
-  res.hidden=!q;res.textContent=n+(n===1?' result':' results');none.hidden=!(q&&!n);drawChips();}
+  res.hidden=!q;res.textContent=n+(n===1?' result':' results');live.textContent=q?res.textContent+' for '+q:'';none.hidden=!(q&&!n);drawChips();}
 input.addEventListener('input',run);
 tx.querySelector('form, .nw-search').addEventListener('submit',function(e){e.preventDefault();});
 drawChips();
-window.nwReset=function(){Object.keys(panes).forEach(function(k){panes[k].scrollTop=0;hideP(k);});stack=[START];busy=false;show(START);
+window.nwReset=function(){Object.keys(panes).forEach(function(k){panes[k].scrollTop=0;hideP(k);});stack=PATH.slice();busy=false;show(START);
   input.value='';run();setSent(false);if(form)form.reset();};
+function isBack(a){return /^\s*back\b/i.test((a.getAttribute('aria-label')||'')+' '+a.textContent);}
+document.querySelectorAll('.pane a[href], .pane button').forEach(function(el){
+  var live=false;
+  if(el.tagName==='A'){live=!!F2I[el.getAttribute('href')]||isBack(el);}
+  else{live=!!el.closest('.sugg')||el.type==='submit';}
+  if(!live){el.setAttribute('tabindex','-1');el.setAttribute('aria-disabled','true');el.classList.add('off');}
+});
+document.querySelectorAll('[data-s=home] .acard').forEach(function(c){var a=c.querySelector('a.acard-top');if(!a)return;
+  c.addEventListener('click',function(e){if(e.target.closest('a,button,.act'))return;a.click();});});
 Object.keys(panes).forEach(hideP);show(START);
 })();
 </script>
