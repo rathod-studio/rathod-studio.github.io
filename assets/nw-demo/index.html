@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Northwake bank app demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Northwake Bank — generated from tokens.json */
+:root {
+  --surface-0: #f3f6f7; --surface-1: #ffffff; --surface-2: #e9eef1;
+  --line: #dfe6ea; --line-strong: #7a8e9b;
+  --ink: #0b2233; --ink-muted: #4d6170;
+  --brand: #0b6e8e; --brand-strong: #08566f; --on-brand: #ffffff; --brand-tint: #dcf0f6;
+  --deep: #0b2233; --on-deep: #ffffff; --on-deep-muted: #a9bccb;
+  --accent: #c94e1a; --accent-tint: #fde7dc;
+  --positive: #11734f; --positive-tint: #ddf2e8;
+  --pending: #8a5300; --pending-tint: #fff1d9;
+  --negative: #b42330; --negative-tint: #fbe3e4;
+  --focus: var(--brand);
+  --shadow-card: 0 1px 2px rgba(11,34,51,0.06), 0 4px 16px rgba(11,34,51,0.06);
+  --shadow-pop: 0 8px 32px rgba(11,34,51,0.16);
+}
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px; --radius-xl: 28px; --radius-pill: 999px;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* Northwake Bank components. Every colour, space and radius comes from tokens.css. */
+.nw { font-family: var(--font-sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.nw *, .nw *::before, .nw *::after { box-sizing: border-box; }
+.nw-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.nw-focus:focus-visible, .nw-btn:focus-visible, .nw-row:focus-visible, .nw-chip:focus-visible, .nw-switch:focus-visible, .nw-iconbtn:focus-visible, .nw-field input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.nw-icon { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.nw-icon.s16 { width: 16px; height: 16px; }
+
+/* Button */
+.nw-btn { font-family: var(--font-sans); font-size: 15px; font-weight: 600; line-height: 20px; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-md); border: 1.5px solid transparent; cursor: pointer; transition: background-color .15s ease, transform .1s ease; }
+.nw-btn:active { transform: scale(.98); }
+.nw-btn.sm { min-height: 44px; padding: 0 var(--space-4); font-size: 14px; }
+.nw-btn.full { width: 100%; }
+.nw-btn.primary { background: var(--brand); color: var(--on-brand); }
+.nw-btn.primary:hover { background: var(--brand-strong); }
+.nw-btn.secondary { background: var(--surface-1); color: var(--ink); border-color: var(--line-strong); }
+.nw-btn.secondary:hover { background: var(--surface-2); }
+.nw-btn.ghost { background: transparent; color: var(--brand); }
+.nw-btn.ghost:hover { background: var(--brand-tint); }
+.nw-btn.danger { background: transparent; color: var(--negative); border-color: var(--negative); }
+.nw-btn.danger:hover { background: var(--negative-tint); }
+.nw-btn[disabled] { background: var(--surface-2); color: var(--ink-muted); border-color: transparent; cursor: not-allowed; transform: none; }
+
+/* Icon button */
+.nw-iconbtn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-pill); border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.nw-iconbtn:hover { background: var(--surface-2); }
+
+/* Amount */
+.nw-amount { font-family: var(--font-sans); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.nw-amount.m { font-size: 16px; line-height: 22px; }
+.nw-amount.s { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink-muted); }
+.nw-amount.l { font-size: 22px; line-height: 28px; font-weight: 700; }
+.nw-amount.hero { font-family: var(--font-display); font-size: 36px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+.nw-amount.credit { color: var(--positive); }
+.nw-amount .cents { font-size: .62em; vertical-align: .55em; margin-left: 1px; }
+
+/* Badge */
+.nw-badge { display: inline-flex; align-items: center; gap: var(--space-1); height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+.nw-badge.pending { background: var(--pending-tint); color: var(--pending); }
+.nw-badge.posted { background: var(--surface-2); color: var(--ink-muted); }
+.nw-badge.declined { background: var(--negative-tint); color: var(--negative); }
+.nw-badge.refunded { background: var(--positive-tint); color: var(--positive); }
+.nw-badge.scheduled { background: var(--brand-tint); color: var(--brand-strong); }
+.nw-badge.rewards { background: var(--accent-tint); color: var(--accent); }
+
+/* Transaction row */
+.nw-row { width: 100%; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); min-height: 68px; background: var(--surface-1); border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.nw-row:hover { background: var(--surface-0); }
+a.nw-row { text-decoration: none; box-sizing: border-box; }
+.nw-row + .nw-row { box-shadow: inset 0 1px 0 var(--line); }
+.nw-avatar { width: 44px; height: 44px; border-radius: var(--radius-pill); display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--brand-tint); color: var(--brand-strong); font-size: 14px; font-weight: 700; }
+.nw-avatar.pending { background: var(--pending-tint); color: var(--pending); }
+.nw-avatar.cat { background: var(--surface-2); color: var(--ink); }
+.nw-avatar.logo { background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.nw-avatar.cat.pending { background: var(--pending-tint); color: var(--pending); }
+.nw-avatar.logo img { width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.nw-row-main { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.nw-row-title { font-size: 15px; line-height: 22px; font-weight: 600; white-space: normal; overflow-wrap: break-word; }
+.nw-row-detail { font-size: 14px; line-height: 20px; color: var(--ink); white-space: normal; overflow-wrap: break-word; }
+.nw-row-tag { display: flex; padding: 2px 0; }
+.nw-row-sub { font-size: 13px; line-height: 18px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nw-row-end { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.nw-row-chev { color: var(--ink-muted); }
+
+/* Group */
+.nw-group { background: var(--surface-1); border-radius: var(--radius-lg); overflow: hidden; }
+.nw-group-head { display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) var(--space-4); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.nw-group-head.pending { background: var(--pending-tint); color: var(--pending); }
+
+/* Account switcher */
+.nw-switch { width: 100%; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); border: 0; background: var(--surface-1); font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.nw-switch.on-deep { background: transparent; color: var(--on-deep); padding: 0; }
+.nw-cardart { width: 56px; height: 36px; border-radius: 6px; background: var(--deep); position: relative; flex-shrink: 0; overflow: hidden; }
+.nw-cardart::before { content: ""; position: absolute; right: -14px; bottom: -14px; width: 36px; height: 36px; border-radius: 50%; border: 4px solid var(--brand); }
+.nw-cardart::after { content: ""; position: absolute; left: 7px; top: 13px; width: 10px; height: 8px; border-radius: 2px; background: var(--accent); }
+.nw-switch-label { font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.nw-switch.on-deep .nw-switch-label { color: var(--on-deep-muted); }
+.nw-switch-name { font-size: 16px; line-height: 22px; font-weight: 600; }
+
+/* Search field */
+.nw-search { display: flex; gap: var(--space-2); }
+.nw-field { flex: 1 1 auto; display: flex; align-items: center; gap: var(--space-2); height: 48px; padding: 0 var(--space-4); border-radius: var(--radius-md); background: var(--surface-2); color: var(--ink-muted); }
+.nw-field input { border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--ink); width: 100%; min-width: 0; border-radius: 4px; }
+.nw-field input::placeholder { color: var(--ink-muted); }
+.nw-filterbtn { position: relative; width: 48px; height: 48px; border-radius: var(--radius-md); border: 1.5px solid var(--line-strong); background: var(--surface-1); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.nw-filterbtn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.nw-dot { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--radius-pill); background: var(--brand); color: var(--on-brand); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+/* Chip */
+.nw-chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 1.5px solid var(--line-strong); background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.nw-chip[aria-pressed="true"] { background: var(--brand-tint); border-color: var(--brand); color: var(--brand-strong); font-weight: 600; }
+
+/* Balance card */
+.nw-balance { background: var(--deep); color: var(--on-deep); border-radius: var(--radius-xl); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+.nw-balance-top { display: flex; justify-content: space-between; align-items: center; }
+.nw-balance-label { font-size: 13px; line-height: 18px; color: var(--on-deep-muted); }
+.nw-balance .nw-amount { color: var(--on-deep); }
+.nw-balance .nw-iconbtn { color: var(--on-deep); }
+.nw-balance .nw-iconbtn:hover { background: rgba(255,255,255,0.08); }
+.nw-balance-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.nw-balance-meta > div { display: flex; flex-direction: column; gap: 2px; }
+.nw-meter { height: 6px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.16); overflow: hidden; }
+.nw-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--brand); }
+
+[data-s="home"]{margin:0}
+[data-s="home"] a{color:#0b6e8e}
+[data-s="home"] a:hover{color:#08566f}
+[data-s="home"] .svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[data-s="home"] .hbtn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;background:rgba(255,255,255,0.08);color:var(--on-deep);border-radius:999px;position:relative;cursor:pointer}
+[data-s="home"] .pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--surface-1);box-shadow:0 1px 2px rgba(11,34,51,.08);color:var(--brand);font:inherit;font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0}
+[data-s="home"] .pill .svg,[data-s="home"] .pill .nw-icon{width:20px;height:20px}
+[data-s="home"] .acard{display:flex;flex-direction:column;background:var(--surface-1);border-radius:var(--radius-xl);overflow:hidden}
+[data-s="home"] .acard-top{display:flex;align-items:center;gap:14px;padding:18px 18px 0 18px;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+[data-s="home"] .acard-info{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+[data-s="home"] .acard-name{font-size:16px;line-height:22px;font-weight:600}
+[data-s="home"] .acard-type{font-size:13px;line-height:18px;color:var(--ink-muted)}
+[data-s="home"] .acard-bal{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px 18px 18px 18px}
+[data-s="home"] .lbl{font-size:12px;line-height:16px;color:#647784}
+[data-s="home"] .cimg{width:72px;height:46px;border-radius:7px;position:relative;flex-shrink:0;overflow:hidden;box-shadow:0 2px 6px rgba(11,34,51,0.18)}
+[data-s="home"] .cimg::before{content:"";position:absolute;right:-16px;bottom:-16px;width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,0.35)}
+[data-s="home"] .cimg .chip{position:absolute;left:9px;top:15px;width:12px;height:9px;border-radius:2px;background:#d8c38a}
+[data-s="home"] .cimg .num{position:absolute;left:9px;bottom:5px;font-size:8px;line-height:10px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,0.85)}
+[data-s="home"] .cimg .kind{position:absolute;right:7px;top:6px;font-size:7px;line-height:9px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,0.85)}
+[data-s="home"] .act{display:flex;align-items:center;gap:12px;margin:0 10px 10px 10px;padding:12px 12px 12px 14px;border-radius:var(--radius-lg);background:var(--pending-tint);color:var(--pending)}
+[data-s="home"] .act .nw-btn{flex-shrink:0}
+[data-s="home"] .hero .nw-amount{color:var(--on-deep)}
+[data-s="home"] .hero .nw-iconbtn{color:var(--on-deep);background:rgba(255,255,255,0.08)}
+[data-s="home"] .sec-h{margin:0;font-family:var(--font-display);font-size:22px;line-height:28px;font-weight:700}
+[data-s="home"] .group{background:var(--surface-1);border-radius:var(--radius-lg);overflow:hidden}
+[data-s="home"] .lrow{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:64px;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;box-sizing:border-box}
+[data-s="home"] .lrow+.lrow{box-shadow:inset 0 1px 0 var(--line)}
+[data-s="home"] .lico{width:40px;height:40px;border-radius:20px;background:var(--brand-tint);color:var(--brand-strong);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-s="home"] .lmain{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+[data-s="home"] .ltitle{font-size:15px;line-height:22px;font-weight:600}
+[data-s="home"] .lsub{font-size:13px;line-height:18px;color:var(--ink-muted)}
+[data-s="home"] .lend{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+[data-s="home"] .chev{color:var(--ink-muted);display:flex}
+[data-s="home"] .promo{flex:0 0 280px;display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:var(--radius-xl);box-sizing:border-box}
+[data-s="home"] .offer{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:var(--radius-lg);background:var(--surface-0);position:relative;text-align:center}
+[data-s="home"] .mlogo{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#ffffff}
+[data-s="home"] .addbtn{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--surface-1);color:var(--brand);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+[data-s="home"] .newtag{position:absolute;top:8px;left:8px;font-size:10px;line-height:14px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--brand-tint);color:var(--brand-strong)}
+[data-s="home"] .tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border:0;background:transparent;color:var(--ink-muted);font:inherit;font-size:11px;line-height:14px;font-weight:600;cursor:pointer}
+[data-s="home"] .tab.on{color:var(--brand)}
+[data-s="home"] a.pill,[data-s="home"] a.tab,[data-s="home"] a.qa,[data-s="home"] a.act,[data-s="home"] a.hbtn,[data-s="home"] a.lrow,[data-s="home"] a.nw-btn{text-decoration:none}
+[data-s="account"]{margin:0}
+[data-s="account"] a{color:#0b6e8e}
+[data-s="account"] a:hover{color:#08566f}
+[data-s="account"] .svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[data-s="account"] .backlink{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;color:var(--ink);text-decoration:none}
+[data-s="account"] .card{background:var(--surface-1);border-radius:var(--radius-xl);overflow:hidden}
+[data-s="account"] .lbl{font-size:12px;line-height:16px;color:#647784}
+[data-s="account"] .muted{font-size:13px;line-height:18px;color:var(--ink-muted)}
+[data-s="account"] .sec-h{margin:0;font-family:var(--font-display);font-size:22px;line-height:28px;font-weight:700}
+[data-s="account"] .kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;line-height:20px}
+[data-s="account"] .kv b{font-weight:600;font-variant-numeric:tabular-nums}
+[data-s="account"] .qa{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 2px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;line-height:18px;font-weight:600;text-align:center;cursor:pointer;text-decoration:none}
+[data-s="account"] .qa-ico{width:52px;height:52px;border-radius:26px;background:var(--surface-1);color:var(--brand);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(11,34,51,.08)}
+[data-s="account"] .qa-ico.primary{background:var(--brand);color:var(--on-brand)}
+[data-s="account"] .lrow{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:64px;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;box-sizing:border-box;text-decoration:none}
+[data-s="account"] .lrow+.lrow{box-shadow:inset 0 1px 0 var(--line)}
+[data-s="account"] .lico{width:40px;height:40px;border-radius:20px;background:var(--brand-tint);color:var(--brand-strong);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-s="account"] .lmain{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+[data-s="account"] .ltitle{font-size:15px;line-height:22px;font-weight:600;color:var(--ink)}
+[data-s="account"] .lend{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+[data-s="account"] .chev{color:var(--ink-muted);display:flex}
+[data-s="account"] .meter{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+[data-s="account"] .meter span{display:block;height:100%;border-radius:inherit;background:var(--brand)}
+[data-s="account"] .nw-group .nw-row{min-height:80px;padding:16px 20px;gap:16px}
+[data-s="account"] .nw-group .nw-row-chev{margin-left:-12px}
+[data-s="account"] .nw-row-end .nw-amount.s{font-weight:400;font-size:12px;line-height:16px;color:#647784}
+[data-s="account"] .nw-row-end .nw-amount.m{color:var(--brand)}
+[data-s="account"] .nw-row-end .nw-amount.m.credit{color:var(--negative)}
+[data-s="account"] .lnkbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);font-size:14px;font-weight:600;text-decoration:none;box-sizing:border-box}
+[data-s="account"] .offer{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:var(--radius-lg);background:var(--surface-0);position:relative;text-align:center}
+[data-s="account"] .mlogo{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:700;font-size:13px}
+[data-s="account"] .addbtn{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--surface-1);color:var(--brand);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+[data-s="account"] .newtag{position:absolute;top:8px;left:8px;font-size:10px;line-height:14px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--brand-tint);color:var(--brand-strong)}
+[data-s="account"] a.pill,[data-s="account"] a.tab,[data-s="account"] a.qa,[data-s="account"] a.act,[data-s="account"] a.hbtn,[data-s="account"] a.lrow,[data-s="account"] a.nw-btn{text-decoration:none}
+[data-s="txns"]{margin:0}
+[data-s="txns"] a{color:#0b6e8e}
+[data-s="txns"] a:hover{color:#08566f}
+[data-s="txns"] .nw-group .nw-row{min-height:80px;padding:16px 20px;gap:16px}
+[data-s="txns"] .nw-group{padding:0}
+[data-s="txns"] .nw-group .nw-row-chev{margin-left:-12px}
+[data-s="txns"] .nw-row-end .nw-amount.s{font-weight:400;font-size:12px;line-height:16px;color:#647784}
+[data-s="txns"] .nw-row-end .nw-amount.m{color:var(--brand)}
+[data-s="txns"] .nw-row-end .nw-amount.m.credit{color:var(--negative)}
+[data-s="detail"]{margin:0}
+[data-s="detail"] a{color:#0b6e8e}
+[data-s="detail"] a:hover{color:#08566f}
+[data-s="detail"] .svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[data-s="detail"] .card{background:var(--surface-1);border-radius:var(--radius-xl);overflow:hidden}
+[data-s="detail"] .sec-h{margin:0;font-size:17px;line-height:24px;font-weight:600}
+[data-s="detail"] .muted{font-size:13px;line-height:18px;color:var(--ink-muted)}
+[data-s="detail"] .tile{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:var(--radius-lg);background:var(--surface-0);min-width:0}
+[data-s="detail"] .tile .k{font-size:12px;line-height:16px;color:#647784}
+[data-s="detail"] .tile .v{font-size:14px;line-height:20px;font-weight:600;overflow-wrap:anywhere}
+[data-s="detail"] .step{display:flex;gap:14px}
+[data-s="detail"] .step .rail{display:flex;flex-direction:column;align-items:center;width:28px;flex-shrink:0}
+[data-s="detail"] .step .dot{width:28px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+[data-s="detail"] .step .line{flex:1 1 auto;width:2px;background:var(--line);margin:4px 0}
+[data-s="detail"] .act{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px;border:0;border-radius:var(--radius-lg);background:var(--surface-1);color:var(--ink);font:inherit;font-size:13px;line-height:18px;font-weight:600;cursor:pointer}
+[data-s="detail"] .act .ico{width:44px;height:44px;border-radius:22px;background:var(--brand-tint);color:var(--brand-strong);display:flex;align-items:center;justify-content:center}
+[data-s="detail"] .hero .nw-iconbtn{color:var(--on-deep);background:rgba(255,255,255,0.08)}
+[data-s="detail"] a.pill,[data-s="detail"] a.tab,[data-s="detail"] a.qa,[data-s="detail"] a.act,[data-s="detail"] a.hbtn,[data-s="detail"] a.lrow,[data-s="detail"] a.nw-btn{text-decoration:none}
+[data-s="report"]{margin:0}
+[data-s="report"] a{color:#0b6e8e}
+[data-s="report"] a:hover{color:#08566f}
+[data-s="report"] .svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[data-s="report"] .top{display:flex;align-items:center;margin:0 -10px}
+[data-s="report"] .back{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:22px;color:var(--ink);text-decoration:none}
+[data-s="report"] .ttl{margin:0;flex-grow:1;text-align:center;font-size:17px;line-height:24px;font-weight:600}
+[data-s="report"] .h1{margin:0;font-family:var(--font-display);font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.02em}
+[data-s="report"] .sec-h{margin:0;font-family:var(--font-display);font-size:20px;line-height:26px;font-weight:700}
+[data-s="report"] .gh{margin:0;padding:28px 4px 10px 4px;font-size:13px;line-height:18px;font-weight:600;color:var(--ink-muted)}
+[data-s="report"] .card{background:var(--surface-1);border-radius:var(--radius-xl);overflow:hidden}
+[data-s="report"] .muted{font-size:13px;line-height:18px;color:var(--ink-muted)}
+[data-s="report"] .lbl{font-size:12px;line-height:16px;color:#647784}
+[data-s="report"] .num{font-variant-numeric:tabular-nums}
+[data-s="report"] .row{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:64px;border:0;background:transparent;font:inherit;color:var(--ink);text-align:left;text-decoration:none;box-sizing:border-box;cursor:pointer}
+[data-s="report"] .row+.row{box-shadow:inset 0 1px 0 var(--line)}
+[data-s="report"] .ico{width:40px;height:40px;border-radius:20px;background:var(--brand-tint);color:var(--brand-strong);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-s="report"] .main{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+[data-s="report"] .t{font-size:15px;line-height:22px;font-weight:600}
+[data-s="report"] .end{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+[data-s="report"] .chev{color:var(--ink-muted);display:flex}
+[data-s="report"] .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:var(--radius-md);background:var(--brand);color:var(--on-brand);font:inherit;font-size:16px;font-weight:600;text-decoration:none;border:0;cursor:pointer;box-sizing:border-box}
+[data-s="report"] .btn:hover{color:var(--on-brand);background:var(--brand-strong)}
+[data-s="report"] .btn.sec{background:var(--surface-1);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+[data-s="report"] .btn.danger{background:var(--negative);color:#ffffff}
+[data-s="report"] .kv{display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-size:15px;line-height:22px}
+[data-s="report"] .kv+.kv{box-shadow:inset 0 1px 0 var(--line)}
+[data-s="report"] .kv .k{color:var(--ink-muted)}
+[data-s="report"] .kv .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+[data-s="report"] .tabbar{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 8px 22px 8px;background:var(--surface-1);box-shadow:0 -1px 0 var(--line)}
+[data-s="report"] .tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;color:var(--ink-muted);font-size:11px;line-height:14px;font-weight:600;text-decoration:none}
+[data-s="report"] .tab[aria-current="page"]{color:var(--brand)}
+[data-s="report"] .radio{display:flex;align-items:center;gap:14px;padding:16px;min-height:64px;cursor:pointer;box-sizing:border-box}
+[data-s="report"] .radio+.radio{box-shadow:inset 0 1px 0 var(--line)}
+[data-s="report"] .radio input{width:22px;height:22px;accent-color:var(--brand);margin:0;flex-shrink:0}
+[data-s="report"] .meter{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+[data-s="report"] .meter span{display:block;height:100%;border-radius:inherit;background:var(--brand)}
+[data-s="report"] .switch{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:16px;background:var(--line-strong);position:relative;cursor:pointer;margin:0;flex-shrink:0}
+[data-s="report"] .switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:13px;background:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+[data-s="report"] .switch:checked{background:var(--brand)}
+[data-s="report"] .switch:checked::after{left:23px}
+[data-s="report"] .switch:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+[data-s="report"] .field{display:flex;flex-direction:column;gap:6px}
+[data-s="report"] .field label{font-size:13px;line-height:18px;color:var(--ink-muted)}
+[data-s="report"] .input{min-height:48px;padding:12px 14px;border-radius:var(--radius-md);border:1.5px solid var(--line-strong);background:var(--surface-1);color:var(--ink);font:inherit;font-size:15px;box-sizing:border-box;width:100%}
+[data-s="receipt"]{margin:0}
+[data-s="receipt"] a{color:#0b6e8e}
+[data-s="receipt"] a:hover{color:#08566f}
+[data-s="receipt"] .svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[data-s="receipt"] .top{display:flex;align-items:center;margin:0 -10px}
+[data-s="receipt"] .back{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:22px;color:var(--ink);text-decoration:none}
+[data-s="receipt"] .ttl{margin:0;flex-grow:1;text-align:center;font-size:17px;line-height:24px;font-weight:600}
+[data-s="receipt"] .h1{margin:0;font-family:var(--font-display);font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.02em}
+[data-s="receipt"] .sec-h{margin:0;font-family:var(--font-display);font-size:20px;line-height:26px;font-weight:700}
+[data-s="receipt"] .gh{margin:0;padding:28px 4px 10px 4px;font-size:13px;line-height:18px;font-weight:600;color:var(--ink-muted)}
+[data-s="receipt"] .card{background:var(--surface-1);border-radius:var(--radius-xl);overflow:hidden}
+[data-s="receipt"] .muted{font-size:13px;line-height:18px;color:var(--ink-muted)}
+[data-s="receipt"] .lbl{font-size:12px;line-height:16px;color:#647784}
+[data-s="receipt"] .num{font-variant-numeric:tabular-nums}
+[data-s="receipt"] .row{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:64px;border:0;background:transparent;font:inherit;color:var(--ink);text-align:left;text-decoration:none;box-sizing:border-box;cursor:pointer}
+[data-s="receipt"] .row+.row{box-shadow:inset 0 1px 0 var(--line)}
+[data-s="receipt"] .ico{width:40px;height:40px;border-radius:20px;background:var(--brand-tint);color:var(--brand-strong);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-s="receipt"] .main{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+[data-s="receipt"] .t{font-size:15px;line-height:22px;font-weight:600}
+[data-s="receipt"] .end{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+[data-s="receipt"] .chev{color:var(--ink-muted);display:flex}
+[data-s="receipt"] .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:var(--radius-md);background:var(--brand);color:var(--on-brand);font:inherit;font-size:16px;font-weight:600;text-decoration:none;border:0;cursor:pointer;box-sizing:border-box}
+[data-s="receipt"] .btn:hover{color:var(--on-brand);background:var(--brand-strong)}
+[data-s="receipt"] .btn.sec{background:var(--surface-1);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+[data-s="receipt"] .btn.danger{background:var(--negative);color:#ffffff}
+[data-s="receipt"] .kv{display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-size:15px;line-height:22px}
+[data-s="receipt"] .kv+.kv{box-shadow:inset 0 1px 0 var(--line)}
+[data-s="receipt"] .kv .k{color:var(--ink-muted)}
+[data-s="receipt"] .kv .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+[data-s="receipt"] .tabbar{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 8px 22px 8px;background:var(--surface-1);box-shadow:0 -1px 0 var(--line)}
+[data-s="receipt"] .tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;color:var(--ink-muted);font-size:11px;line-height:14px;font-weight:600;text-decoration:none}
+[data-s="receipt"] .tab[aria-current="page"]{color:var(--brand)}
+[data-s="receipt"] .radio{display:flex;align-items:center;gap:14px;padding:16px;min-height:64px;cursor:pointer;box-sizing:border-box}
+[data-s="receipt"] .radio+.radio{box-shadow:inset 0 1px 0 var(--line)}
+[data-s="receipt"] .radio input{width:22px;height:22px;accent-color:var(--brand);margin:0;flex-shrink:0}
+[data-s="receipt"] .meter{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+[data-s="receipt"] .meter span{display:block;height:100%;border-radius:inherit;background:var(--brand)}
+[data-s="receipt"] .switch{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:16px;background:var(--line-strong);position:relative;cursor:pointer;margin:0;flex-shrink:0}
+[data-s="receipt"] .switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:13px;background:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+[data-s="receipt"] .switch:checked{background:var(--brand)}
+[data-s="receipt"] .switch:checked::after{left:23px}
+[data-s="receipt"] .switch:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+[data-s="receipt"] .field{display:flex;flex-direction:column;gap:6px}
+[data-s="receipt"] .field label{font-size:13px;line-height:18px;color:var(--ink-muted)}
+[data-s="receipt"] .input{min-height:48px;padding:12px 14px;border-radius:var(--radius-md);border:1.5px solid var(--line-strong);background:var(--surface-1);color:var(--ink);font:inherit;font-size:15px;box-sizing:border-box;width:100%}
+
+html,body{margin:0;height:100%;overflow:hidden;background:var(--surface-0)}
+body{font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:390px;height:100%;overflow:hidden}
+.pane{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--surface-0);will-change:transform;scrollbar-width:none}
+.pane::-webkit-scrollbar{display:none}
+.pane[hidden]{display:block!important;visibility:hidden}
+.pane .nw-root{height:auto!important;min-height:100%;overflow:visible!important}
+.pane.go{transition:transform 240ms cubic-bezier(.2,.7,.2,1)}
+[data-if][hidden]{display:none!important}
+.pane a.nw-btn{box-sizing:border-box}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 0}
+.sres{margin:16px 4px 0;font-size:13px;line-height:18px;font-weight:600;color:var(--ink-muted)}
+.sres[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0)}
+.snone{margin:24px 4px 0;font-size:15px;line-height:22px;color:var(--ink-muted)}
+.snone[hidden],[data-hide]{display:none!important}
+.off,.off *{cursor:default!important}
+.pane .off{pointer-events:none}
+.pane .acard{cursor:pointer}
+.pane .nw-chip{position:relative}
+.pane .nw-chip::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,42px);height:42px;transform:translate(-50%,-50%)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid #0303FE;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.pane.go{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="stage">
+<section class="pane" data-s="home" aria-label="Home" hidden><div class="nw-root" style="width: 390px; box-sizing: border-box; background: var(--surface-0); font-family: var(--font-sans); color: var(--ink); display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <div class="hero" style="background: var(--deep); color: var(--on-deep); padding: 8px 16px 24px 16px; border-radius: 0 0 var(--radius-xl) var(--radius-xl); display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; align-items: center; gap: 8px; padding-top: 4px">
+      <button type="button" class="hbtn" aria-label="Messages"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V8a2 2 0 012-2z"></path><path d="M18 9h2a2 2 0 012 2v5a2 2 0 01-2 2h-1"></path></svg></button>
+      <button type="button" class="hbtn" aria-label="Add card to wallet"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v5"></path><path d="M3 7v11h9"></path><path d="M3 11h18"></path><path d="M18 15v6"></path><path d="M15 18h6"></path></svg></button>
+      <span style="flex-grow: 1"></span>
+      <a class="hbtn" href="Profile.dc.html" aria-label="Profile, 1 new notification"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="10" r="3"></circle><path d="M6.5 18a6 6 0 0111 0"></path></svg><span style="position: absolute; top: 8px; right: 8px; width: 10px; height: 10px; border-radius: 5px; background: var(--brand); box-shadow: 0 0 0 2px var(--deep)"></span></a>
+    </header>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-family: var(--font-display); font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em">Good morning</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--on-deep-muted)">April 28, 2025</p>
+    </div>
+    <div style="display: flex; align-items: flex-end; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; line-height: 18px; color: var(--on-deep-muted)">In your bank accounts</span>
+        <span class="nw nw-amount hero" aria-label="$33,272.55">$33,272<span class="cents">.55</span></span>
+      </div>
+      <button type="button" class="nw-iconbtn" aria-label="Hide amounts"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"></path></svg></button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12)">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; line-height: 18px; color: var(--on-deep-muted)">Owed on cards</span>
+        <span class="nw nw-amount l" aria-label="$6,502.83">$6,502.83</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; line-height: 18px; color: var(--on-deep-muted)">Next payment due</span>
+        <span style="font-size: 22px; line-height: 28px; font-weight: 700">May 15</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 20px 16px 120px 16px; display: flex; flex-direction: column">
+    <div style="display: flex; gap: 8px; margin-right: -16px; overflow: hidden">
+      <a class="pill" href="PayMove.dc.html" aria-label="Pay and move" style="padding: 0 12px"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+      <a class="pill" href="Statements.dc.html"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5"></path><path d="M10 13h6M10 17h6"></path></svg>See statements</a>
+      <a class="pill" href="PaymentActivity.dc.html"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path d="M12 7v5l3 2"></path></svg>Payment history</a>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 32px 0 12px 0">
+      <h2 class="sec-h" style="font-size: 24px; line-height: 30px">Accounts</h2>
+      <button type="button" class="nw-iconbtn" aria-label="Account options"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3"><path d="M5 12h.01"></path><path d="M12 12h.01"></path><path d="M19 12h.01"></path></svg></button>
+    </div>
+    <div style="display: flex; gap: 8px; padding-bottom: 14px">
+      <button type="button" class="nw nw-chip" aria-pressed="true"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>All (4)</button>
+      <button type="button" class="nw nw-chip" aria-pressed="false">Cards (2)</button>
+      <button type="button" class="nw nw-chip" aria-pressed="false">Bank (2)</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div class="acard">
+        <a class="acard-top" href="Account.dc.html" style="text-decoration: none">
+          <span class="cimg" style="background: var(--deep)" aria-hidden="true"><span class="kind">CREDIT</span><span class="chip"></span><span class="num">···4417</span></span>
+          <span class="acard-info"><span class="acard-name">Horizon Rewards</span><span class="acard-type">Credit card ···4417</span></span>
+          <span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+        </a>
+        <div class="acard-bal">
+          <div style="display: flex; flex-direction: column; gap: 2px"><span class="nw nw-amount l" aria-label="$5,318.74">$5,318.74</span><span class="lbl">Current balance</span></div>
+        </div>
+        <div class="act" role="status">
+          <svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path d="M12 7.5v5.5"></path><path d="M12 16.5v.01"></path></svg>
+          <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-size: 14px; line-height: 20px; font-weight: 600">Payment due May 15</span><span style="font-size: 13px; line-height: 18px">Minimum $40.00</span></span>
+          <a class="nw-btn primary sm" href="PayCard.dc.html">Pay now</a>
+        </div>
+      </div>
+
+      <div class="acard">
+        <a class="acard-top" href="Account.dc.html" style="text-decoration: none">
+          <span class="cimg" style="background: var(--accent)" aria-hidden="true"><span class="kind">CREDIT</span><span class="chip"></span><span class="num">···5678</span></span>
+          <span class="acard-info"><span class="acard-name">Everyday Cash</span><span class="acard-type">Credit card ···5678</span></span>
+          <span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+        </a>
+        <div class="acard-bal">
+          <div style="display: flex; flex-direction: column; gap: 2px"><span class="nw nw-amount l" aria-label="$1,184.09">$1,184.09</span><span class="lbl">Current balance</span></div>
+        </div>
+      </div>
+
+      <div class="acard">
+        <a class="acard-top" href="Account.dc.html" style="text-decoration: none">
+          <span class="cimg" style="background: var(--brand)" aria-hidden="true"><span class="kind">DEBIT</span><span class="chip"></span><span class="num">···4321</span></span>
+          <span class="acard-info"><span class="acard-name">Harbor Checking</span><span class="acard-type">Checking ···4321</span></span>
+          <span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+        </a>
+        <div class="acard-bal">
+          <div style="display: flex; flex-direction: column; gap: 2px"><span class="nw nw-amount l" aria-label="$8,412.55">$8,412.55</span><span class="lbl">Available balance</span></div>
+        </div>
+      </div>
+
+      <div class="acard">
+        <a class="acard-top" href="Account.dc.html" style="text-decoration: none">
+          <span class="cimg" style="background: #0e5e5a" aria-hidden="true"><span class="kind">DEBIT</span><span class="chip"></span><span class="num">···8765</span></span>
+          <span class="acard-info"><span class="acard-name">Tidepool Savings</span><span class="acard-type">Savings ···8765</span></span>
+          <span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+        </a>
+        <div class="acard-bal">
+          <div style="display: flex; flex-direction: column; gap: 2px"><span class="nw nw-amount l" aria-label="$24,860.00">$24,860.00</span><span class="lbl">Available balance</span></div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" style="margin-top: 16px; height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius-lg); border: 1.5px dashed var(--line-strong); background: transparent; color: var(--brand); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Open an account</button>
+
+    <button type="button" style="margin-top: 16px; display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: var(--radius-lg); border: 0; background: var(--brand-tint); font: inherit; color: inherit; text-align: left; cursor: pointer">
+      <span style="width: 40px; height: 40px; border-radius: 20px; background: var(--surface-1); color: var(--brand-strong); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"></path><path d="M4 10h16"></path><path d="M8 3v4"></path><path d="M16 3v4"></path></svg></span>
+      <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-size: 15px; line-height: 22px; font-weight: 600">Today’s Snapshot · 1 min read</span><span style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">Your April in review is here. See where your money went.</span></span>
+      <span style="color: var(--brand-strong); display: flex"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+    </button>
+
+    <div style="display: flex; flex-direction: column; gap: 2px; padding: 36px 4px 12px 4px">
+      <h2 class="sec-h">You’re pre-approved</h2>
+      <span class="lsub">As of April 28, 2025</span>
+    </div>
+    <div class="group">
+      <button type="button" class="lrow"><span class="lico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg></span><span class="lmain"><span class="ltitle">Get a credit card</span></span><span class="lend"><span class="nw nw-amount m" aria-label="$12,500.00">$12,500.00</span><span class="lbl">Credit line</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+      <button type="button" class="lrow"><span class="lico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg></span><span class="lmain"><span class="ltitle">Buy a home</span><span class="lsub">Anchor Home Loans</span></span><span class="lend"><span class="nw nw-amount m" aria-label="$450,000.00">$450,000.00</span><span class="lbl">Loan amount</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+      <button type="button" class="lrow"><span class="lico"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V9.5L7 5h10l2 4.5V16"></path><path d="M4 16h16v2H4z"></path><path d="M7.5 18v2"></path><path d="M16.5 18v2"></path><path d="M5 10h14"></path></svg></span><span class="lmain"><span class="ltitle">Buy a car</span></span><span class="lend"><span class="nw nw-amount m" aria-label="$28,000.00">$28,000.00</span><span class="lbl">Vehicle price</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+    </div>
+
+    <h2 class="sec-h" style="padding: 36px 4px 12px 4px">Rewards</h2>
+    <div class="group">
+      <button type="button" class="lrow"><span class="lico" style="background: var(--accent-tint); color: var(--accent)"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg></span><span class="lmain"><span class="ltitle">Horizon Points</span><span class="lsub">Horizon Rewards ···4417</span></span><span class="lend"><span style="font-size: 16px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums">24,600</span><span class="lbl">points</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+      <div style="padding: 0 8px 8px 8px; box-shadow: inset 0 1px 0 var(--line)"><button type="button" class="nw nw-btn ghost sm">Learn how to earn more</button></div>
+    </div>
+
+    <h2 class="sec-h" style="padding: 36px 4px 12px 4px">Tools for you</h2>
+    <div class="group">
+      <button type="button" class="lrow"><span class="lico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="M8 11l4 4 4-4"></path><path d="M4 17v3h16v-3"></path></svg></span><span class="lmain"><span class="ltitle">Auto-save</span><span class="lsub">Set money aside automatically</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+      <button type="button" class="lrow"><span class="lico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 109 9h-9z"></path><path d="M15 3.5A9 9 0 0120.5 9H15z"></path></svg></span><span class="lmain"><span class="ltitle">Spending &amp; budgeting</span><span class="lsub">Set a budget and track your spending</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+      <button type="button" class="lrow"><span class="lico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0116 0"></path><path d="M12 16l4-5"></path></svg></span><span class="lmain"><span class="ltitle">Credit Compass</span><span class="lsub">See your free credit score and tips</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+      <button type="button" class="lrow"><span class="lico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg></span><span class="lmain"><span class="ltitle">Anchor Home Hub</span><span class="lsub">Home values, rates and insights</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+      <button type="button" class="lrow"><span class="lico"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V9.5L7 5h10l2 4.5V16"></path><path d="M4 16h16v2H4z"></path><path d="M7.5 18v2"></path><path d="M16.5 18v2"></path><path d="M5 10h14"></path></svg></span><span class="lmain"><span class="ltitle">Drive Hub</span><span class="lsub">Shop, finance and manage your car</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+      <button type="button" class="lrow"><span class="lico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-8"></path><path d="M15 7h5v5"></path></svg></span><span class="lmain"><span class="ltitle">Northwake Invest</span><span class="lsub">Invest on your own or with an advisor</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+    </div>
+
+    <div style="display: flex; gap: 12px; margin: 36px -16px 0 0; overflow: hidden">
+      <div class="promo" style="background: var(--surface-1)">
+        <span class="lico" style="background: var(--brand-tint)"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg></span>
+        <span style="font-size: 17px; line-height: 24px; font-weight: 600">Ready to buy a home?</span>
+        <span class="lsub">Save up to $2,500 on closing costs and get pre-qualified in minutes.</span>
+        <span style="padding-top: 4px"><button type="button" class="nw nw-btn primary sm">Learn more</button></span>
+      </div>
+      <div class="promo" style="background: var(--accent-tint)">
+        <span class="lico" style="background: var(--surface-1); color: var(--accent)"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="7" rx="6" ry="3"></ellipse><path d="M6 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"></path><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path></svg></span>
+        <span style="font-size: 17px; line-height: 24px; font-weight: 600">Earn a $300 savings bonus</span>
+        <span class="lsub">Open Tidepool Savings and turn on Auto-save. Terms apply.</span>
+        <span style="padding-top: 4px"><button type="button" class="nw nw-btn primary sm">Open an account</button></span>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; padding: 36px 4px 4px 4px">
+      <h2 class="sec-h">Northwake Offers</h2>
+      <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: var(--on-brand); background: var(--brand); border-radius: 10px; padding: 2px 8px">3 new</span>
+    </div>
+    <p class="lsub" style="margin: 0; padding: 0 4px 12px 4px">Add deals, shop and earn statement credits on Horizon Rewards ···4417.</p>
+    <div class="group" style="padding: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div class="offer"><span class="newtag">New</span><button type="button" class="addbtn" aria-label="Add Greenbasket offer"><svg class="svg" viewBox="0 0 24 24" style="width: 16px; height: 16px" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><span class="mlogo" style="background: #11734f; margin-top: 14px">GB</span><span style="font-size: 15px; line-height: 20px; font-weight: 700">8% back</span><span class="lbl">21 days left</span></div>
+      <div class="offer"><button type="button" class="addbtn" aria-label="Add Altair Airways offer"><svg class="svg" viewBox="0 0 24 24" style="width: 16px; height: 16px" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><span class="mlogo" style="background: #0b2233; margin-top: 14px">AA</span><span style="font-size: 15px; line-height: 20px; font-weight: 700">5% back</span><span class="lbl">14 days left</span></div>
+      <div class="offer"><span class="newtag">New</span><button type="button" class="addbtn" aria-label="Add Voltix Electronics offer"><svg class="svg" viewBox="0 0 24 24" style="width: 16px; height: 16px" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><span class="mlogo" style="background: #c94e1a; margin-top: 14px">VE</span><span style="font-size: 15px; line-height: 20px; font-weight: 700">12% back</span><span class="lbl">9 days left</span></div>
+    </div>
+
+    <h2 class="sec-h" style="padding: 36px 4px 12px 4px">Visit us</h2>
+    <div class="group">
+      <button type="button" class="lrow"><span class="lico"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"></path><path d="M4 10h16"></path><path d="M8 3v4"></path><path d="M16 3v4"></path></svg></span><span class="lmain"><span class="ltitle">Book an appointment</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+      <button type="button" class="lrow"><span class="lico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span><span class="lmain"><span class="ltitle">Find an ATM or branch</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 36px 4px 0 4px">
+      <h2 style="margin: 0; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted)">Disclosures</h2>
+      <p style="margin: 0; font-size: 13px; line-height: 19px; color: var(--ink-muted)">Northwake Bank is a fictional bank created for design demonstration. All names, products, offers, rates and figures shown are sample data. Not a real financial institution.</p>
+      <a href="#" style="font-size: 13px; line-height: 18px; font-weight: 600; text-decoration: none">Read full disclosures ›</a>
+      <div style="margin-top: 6px; padding: 14px; border-radius: var(--radius-md); background: var(--surface-2); font-size: 12px; line-height: 17px; font-weight: 700; color: var(--ink)">SAMPLE INVESTMENT DISCLOSURE: NOT A DEPOSIT · NOT INSURED · MAY LOSE VALUE. Shown for layout only.</div>
+      <a href="#" style="align-self: center; padding-top: 10px; font-size: 13px; line-height: 18px; font-weight: 600; text-decoration: none">Legal information ›</a>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="position: sticky; left: 0; right: 0; bottom: 0; margin-top: auto; z-index: 3; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 8px 22px 8px; background: var(--surface-1); box-shadow: 0 -1px 0 var(--line)">
+    <a class="tab on" href="HomeHero.dc.html" aria-current="page"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Home</a>
+    <a class="tab" href="PayMove.dc.html"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3"></path><path d="M20 16H6l3 3"></path></svg>Pay &amp; move</a>
+    <a class="tab" href="Plan.dc.html"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5z"></path><path d="M9 10h6M9 14h4"></path></svg>Plan</a>
+    <a class="tab" href="Perks.dc.html"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>Perks</a>
+    <a class="tab" href="Invest.dc.html"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-8"></path><path d="M15 7h5v5"></path></svg>Invest</a>
+  </nav>
+</div>
+</section>
+<section class="pane" data-s="account" aria-label="Horizon Rewards account" hidden><div class="nw-root" style="width: 390px; box-sizing: border-box; background: var(--surface-0); font-family: var(--font-sans); color: var(--ink); display: flex; flex-direction: column; padding: 8px 16px 48px 16px; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 4px; margin: 0 -10px">
+    <a class="backlink" href="HomeHero.dc.html" aria-label="Back to home"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span style="flex-grow: 1"></span>
+    <button type="button" class="nw-iconbtn" aria-label="Account options"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3"><path d="M5 12h.01"></path><path d="M12 12h.01"></path><path d="M19 12h.01"></path></svg></button>
+  </header>
+
+  <div style="display: flex; align-items: center; gap: 14px; padding: 8px 0 20px 0">
+    <span style="width: 72px; height: 46px; border-radius: 7px; background: var(--deep); position: relative; overflow: hidden; flex-shrink: 0; box-shadow: 0 2px 6px rgba(11,34,51,0.18)" aria-hidden="true"><span style="position: absolute; left: 9px; top: 15px; width: 12px; height: 9px; border-radius: 2px; background: #d8c38a"></span><span style="position: absolute; right: 7px; top: 6px; font-size: 7px; line-height: 9px; font-weight: 700; letter-spacing: .1em; color: rgba(255,255,255,0.85)">CREDIT</span><span style="position: absolute; left: 9px; bottom: 5px; font-size: 8px; line-height: 10px; font-weight: 700; letter-spacing: .08em; color: rgba(255,255,255,0.85)">···4417</span></span>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <h1 style="margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em">Horizon Rewards</h1>
+      <span class="muted">Credit card ···4417</span>
+    </div>
+  </div>
+
+  <section class="card" aria-label="Balance and payment">
+    <div style="padding: 20px 20px 16px 20px; display: flex; flex-direction: column; gap: 2px">
+      <span class="lbl">Current balance</span>
+      <span class="nw nw-amount hero" aria-label="$5,318.74">$5,318<span class="cents">.74</span></span>
+      <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px">
+        <div class="meter" role="meter" aria-label="Credit used" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><span style="width: 35%"></span></div>
+        <div style="display: flex; justify-content: space-between"><span class="lbl">Available credit <b style="color: var(--ink); font-weight: 600">$9,681.26</b></span><span class="lbl">Limit $15,000.00</span></div>
+      </div>
+    </div>
+    <div style="margin: 0 10px 10px 10px; padding: 14px; border-radius: var(--radius-lg); background: var(--pending-tint); color: var(--pending); display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path d="M12 7.5v5.5"></path><path d="M12 16.5v.01"></path></svg>
+        <span style="font-size: 15px; line-height: 22px; font-weight: 600; flex-grow: 1">Your payment is due May 15, 2025</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; color: var(--ink)">
+        <div class="kv"><span>Minimum payment</span><b>$40.00</b></div>
+        <div class="kv"><span>Statement balance</span><b>$2,906.12</b></div>
+      </div>
+      <a class="nw-btn primary full" href="PayCard.dc.html">Pay card</a>
+    </div>
+    <div style="display: flex; justify-content: center; padding: 0 0 8px 0">
+      <button type="button" class="nw nw-btn ghost sm"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>Show details</button>
+    </div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 20px 0 8px 0">
+    <a class="qa" href="PayCard.dc.html"><span class="qa-ico primary"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path><path d="M7 15h4"></path></svg></span>Pay card</a>
+    <a class="qa" href="PaymentActivity.dc.html"><span class="qa-ico"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path d="M12 7v5l3 2"></path></svg></span>Payment activity</a>
+    <a class="qa" href="LockCard.dc.html"><span class="qa-ico"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12a1 1 0 011 1v8a1 1 0 01-1 1H6a1 1 0 01-1-1v-8a1 1 0 011-1z"></path><path d="M8 11V8a4 4 0 018 0v3"></path></svg></span>Lock card</a>
+    <a class="qa" href="Statements.dc.html"><span class="qa-ico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5"></path><path d="M10 13h6M10 17h6"></path></svg></span>Statements</a>
+  </div>
+
+  <div class="card" style="margin-top: 16px">
+    <a class="lrow" href="ManageAccount.dc.html"><span class="lico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"></path></svg></span><span class="lmain"><span class="ltitle">Manage account</span><span class="muted">Card controls, autopay, alerts and more</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 36px 4px 12px 4px">
+    <h2 class="sec-h">Recent transactions</h2>
+    <a href="CardForward.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none; padding: 12px 0">See all</a>
+  </div>
+  <div class="nw-group">
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Parcelly Pay " data-cat="Shopping" data-amt="42.18" data-dir="" data-tag="pending" data-date="Apr 26"><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12.5a1 1 0 01-1 .5H7a1 1 0 01-1-.5z"></path><path d="M9 8a3 3 0 016 0"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Parcelly Pay</span><span class="nw-row-tag"><span class="nw nw-badge pending"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path d="M12 7v5l3 2"></path></svg>Pending</span></span><span class="nw-row-sub">Shopping · Apr 26</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$42.18">$42.18</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Tapwise Pay Bean &amp; Bloom Café" data-cat="Food &amp; Drink" data-amt="18.64" data-dir="" data-tag="" data-date="Apr 25"><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 002 2 2 2 0 002-2V3"></path><path d="M8 12v9"></path><path d="M17 3c-2 0-3 2-3 5s1 4 3 4v9"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Tapwise Pay</span><span class="nw-row-detail">Bean &amp; Bloom Café</span><span class="nw-row-sub">Food &amp; Drink · Apr 25</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$18.64">$18.64</span><span class="nw nw-amount s" aria-label="Bal $484.62">Bal $484.62</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Seacliff Resort &amp; Spa " data-cat="Travel" data-amt="214.50" data-dir="" data-tag="" data-date="Apr 25"><span class="nw-avatar logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCA4OCI+PGNpcmNsZSBjeD0iNDQiIGN5PSI0NCIgcj0iNDQiIGZpbGw9IiMwYjIyMzMiPjwvY2lyY2xlPjxwYXRoIGQ9Ik0yMiA1NGEyMiAyMiAwIDAgMSA0NCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3ZmNkZTQiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48L3BhdGg+PHBhdGggZD0iTTMyIDU0YTEyIDEyIDAgMCAxIDI0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjwvcGF0aD48cGF0aCBkPSJNMTggNjRoNTIiIHN0cm9rZT0iIzdmY2RlNCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjwvcGF0aD48L3N2Zz4=" alt=""></span><span class="nw-row-main"><span class="nw-row-title">Seacliff Resort &amp; Spa</span><span class="nw-row-sub">Travel · Apr 25</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$214.50">$214.50</span><span class="nw nw-amount s" aria-label="Bal $503.26">Bal $503.26</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 12px">
+    <a class="lnkbtn" href="Statements.dc.html" style="border: 1.5px solid var(--line-strong); color: var(--ink)">See statements</a>
+    <a class="lnkbtn" href="CardForward.dc.html" style="background: var(--brand-tint); color: var(--brand-strong)">All transactions</a>
+  </div>
+
+  <h2 class="sec-h" style="padding: 36px 4px 12px 4px">Rewards &amp; benefits</h2>
+  <div class="card">
+    <div style="padding: 18px 18px 14px 18px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 16px; line-height: 22px; font-weight: 600">Horizon Boost · 5% back on dining</span>
+        <span class="nw nw-badge refunded"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l-4-4 4-4"></path><path d="M5 10h9a5 5 0 010 10h-2"></path></svg>Activated</span>
+      </div>
+      <span class="muted">Current quarter · Apr 01 – Jun 30, 2025</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px 18px; box-shadow: inset 0 1px 0 var(--line)">
+      <div style="display: flex; flex-direction: column; gap: 2px; box-shadow: inset -1px 0 0 var(--line)"><span class="lbl">Available points</span><span style="font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 700; font-variant-numeric: tabular-nums">24,600</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px; padding-left: 18px"><span class="lbl">Pending points</span><span style="font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 700; font-variant-numeric: tabular-nums">1,180</span></div>
+    </div>
+    <div style="padding: 0 8px 8px 8px"><button type="button" class="nw nw-btn ghost sm"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"></path></svg>Redeem points</button></div>
+  </div>
+
+  <div class="card" style="margin-top: 12px">
+    <button type="button" class="lrow"><span class="lico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0116 0"></path><path d="M12 16l4-5"></path></svg></span><span class="lmain"><span class="ltitle">Credit Compass</span><span class="muted">Check your free credit score</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+    <button type="button" class="lrow"><span class="lico"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"></path><path d="M4 10h16"></path><path d="M8 3v4"></path><path d="M16 3v4"></path></svg></span><span class="lmain"><span class="ltitle">Pay over time</span><span class="muted">Split big purchases into monthly payments</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 2px; padding: 36px 4px 12px 4px">
+    <h2 class="sec-h">You’re pre-approved</h2>
+    <span class="muted">As of April 28, 2025</span>
+  </div>
+  <div class="card">
+    <button type="button" class="lrow"><span class="lico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg></span><span class="lmain"><span class="ltitle">Raise your credit line</span></span><span class="lend"><span class="nw nw-amount m" aria-label="$18,500.00">$18,500.00</span><span class="lbl">New limit</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+    <button type="button" class="lrow"><span class="lico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg></span><span class="lmain"><span class="ltitle">Buy a home</span><span class="muted">Anchor Home Loans</span></span><span class="lend"><span class="nw nw-amount m" aria-label="$450,000.00">$450,000.00</span><span class="lbl">Loan amount</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+    <button type="button" class="lrow"><span class="lico"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V9.5L7 5h10l2 4.5V16"></path><path d="M4 16h16v2H4z"></path><path d="M7.5 18v2"></path><path d="M16.5 18v2"></path><path d="M5 10h14"></path></svg></span><span class="lmain"><span class="ltitle">Buy a car</span></span><span class="lend"><span class="nw nw-amount m" aria-label="$28,000.00">$28,000.00</span><span class="lbl">Vehicle price</span></span><span class="chev"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+  </div>
+
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; padding: 36px 4px 4px 4px">
+    <h2 class="sec-h">Northwake Offers</h2>
+    <span style="font-size: 12px; line-height: 16px; font-weight: 700; color: var(--on-brand); background: var(--brand); border-radius: 10px; padding: 2px 8px">3 new</span>
+  </div>
+  <p class="muted" style="margin: 0; padding: 0 4px 12px 4px">Add deals, shop and earn statement credits on this card.</p>
+  <div class="card" style="padding: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <div class="offer"><span class="newtag">New</span><button type="button" class="addbtn" aria-label="Add Greenbasket offer"><svg class="svg" viewBox="0 0 24 24" style="width: 16px; height: 16px" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><span class="mlogo" style="background: #11734f; margin-top: 14px">GB</span><span style="font-size: 15px; line-height: 20px; font-weight: 700">8% back</span><span class="lbl">21 days left</span></div>
+    <div class="offer"><button type="button" class="addbtn" aria-label="Add Altair Airways offer"><svg class="svg" viewBox="0 0 24 24" style="width: 16px; height: 16px" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><span class="mlogo" style="background: #0b2233; margin-top: 14px">AA</span><span style="font-size: 15px; line-height: 20px; font-weight: 700">5% back</span><span class="lbl">14 days left</span></div>
+    <div class="offer"><span class="newtag">New</span><button type="button" class="addbtn" aria-label="Add Voltix Electronics offer"><svg class="svg" viewBox="0 0 24 24" style="width: 16px; height: 16px" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><span class="mlogo" style="background: #c94e1a; margin-top: 14px">VE</span><span style="font-size: 15px; line-height: 20px; font-weight: 700">12% back</span><span class="lbl">9 days left</span></div>
+  </div>
+</div>
+</section>
+<section class="pane" data-s="txns" aria-label="Transactions" hidden><div class="nw-root" style="width: 390px; box-sizing: border-box; background: var(--surface-0); font-family: var(--font-sans); color: var(--ink); display: flex; flex-direction: column; padding: 8px 16px 40px 16px; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; margin: 0 -10px">
+    <a href="Account.dc.html" aria-label="Back to account" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; color: var(--ink); text-decoration: none"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <button type="button" class="nw-iconbtn" aria-label="More options"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3"><path d="M5 12h.01"></path><path d="M12 12h.01"></path><path d="M19 12h.01"></path></svg></button>
+  </header>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px 0 32px 0">
+    <h1 style="margin: 0; font-family: var(--font-display); font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em">Transactions</h1>
+    <button type="button" aria-haspopup="listbox" aria-label="Change account, Horizon Rewards ending 4417" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -11px 0 -11px -4px; padding: 0 8px 0 4px; border: 0; border-radius: var(--radius-sm); background: transparent; font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 500; color: var(--ink-muted); cursor: pointer">Horizon Rewards ···4417<svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+  </div>
+
+  <div class="nw nw-search" role="search"><label class="nw-field" for="search-b"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14z"></path><path d="M20 20l-3.5-3.5"></path></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search transactions</span><input id="search-b" type="search" placeholder="Dining in March"></label><button type="button" class="nw-filterbtn" aria-label="Filters"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9"></path><path d="M17 7h3"></path><path d="M4 17h3"></path><path d="M11 17h9"></path><path d="M15 9a2 2 0 100-4 2 2 0 000 4z"></path><path d="M9 19a2 2 0 100-4 2 2 0 000 4z"></path></svg></button></div>
+
+  <div style="height: 32px"></div>
+  <section class="nw nw-group" aria-label="Pending (1)" data-group="1"><div class="nw-group-head pending"><span>Pending (1)</span><span class="nw nw-amount s nw-group-total" aria-label="$42.18">$42.18</span></div>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Parcelly Pay " data-cat="Shopping" data-amt="42.18" data-dir="" data-tag="" data-date="04/26/2025"><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12.5a1 1 0 01-1 .5H7a1 1 0 01-1-.5z"></path><path d="M9 8a3 3 0 016 0"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Parcelly Pay</span><span class="nw-row-sub">Shopping · 04/26/2025</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$42.18">$42.18</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+  </section>
+  <div style="height: 32px"></div>
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 12px 4px">
+    <h2 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted)">April 25, 2025</h2>
+    <button type="button" class="nw nw-btn ghost sm"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l4-4 4 4"></path><path d="M8 15l4 4 4-4"></path></svg>Recent</button>
+  </div>
+  <div class="nw-group">
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Tapwise Pay Bean &amp; Bloom Café" data-cat="Food &amp; Drink" data-amt="18.64" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 002 2 2 2 0 002-2V3"></path><path d="M8 12v9"></path><path d="M17 3c-2 0-3 2-3 5s1 4 3 4v9"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Tapwise Pay</span><span class="nw-row-detail">Bean &amp; Bloom Café</span><span class="nw-row-sub">Food &amp; Drink</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$18.64">$18.64</span><span class="nw nw-amount s" aria-label="Bal $484.62">Bal $484.62</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Seacliff Resort &amp; Spa " data-cat="Travel" data-amt="214.50" data-dir="" data-tag="" data-date=""><span class="nw-avatar logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCA4OCI+PGNpcmNsZSBjeD0iNDQiIGN5PSI0NCIgcj0iNDQiIGZpbGw9IiMwYjIyMzMiPjwvY2lyY2xlPjxwYXRoIGQ9Ik0yMiA1NGEyMiAyMiAwIDAgMSA0NCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3ZmNkZTQiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48L3BhdGg+PHBhdGggZD0iTTMyIDU0YTEyIDEyIDAgMCAxIDI0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjwvcGF0aD48cGF0aCBkPSJNMTggNjRoNTIiIHN0cm9rZT0iIzdmY2RlNCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjwvcGF0aD48L3N2Zz4=" alt=""></span><span class="nw-row-main"><span class="nw-row-title">Seacliff Resort &amp; Spa</span><span class="nw-row-sub">Travel</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$214.50">$214.50</span><span class="nw nw-amount s" aria-label="Bal $503.26">Bal $503.26</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Metrohop Rides " data-cat="Transport" data-amt="12.80" data-dir="credit" data-tag="" data-date=""><span class="nw-avatar logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCA4OCI+PGNpcmNsZSBjeD0iNDQiIGN5PSI0NCIgcj0iNDQiIGZpbGw9IiNjOTRlMWEiPjwvY2lyY2xlPjxwYXRoIGQ9Ik0yOCA2MGMwLTE0IDMyLTE4IDMyLTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxIDExIj48L3BhdGg+PGNpcmNsZSBjeD0iMjgiIGN5PSI2MCIgcj0iNyIgZmlsbD0iI2ZmZmZmZiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iNjAiIGN5PSIyOCIgcj0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjUiPjwvY2lyY2xlPjwvc3ZnPg==" alt=""></span><span class="nw-row-main"><span class="nw-row-title">Metrohop Rides</span><span class="nw-row-sub">Transport</span></span><span class="nw-row-end"><span class="nw nw-amount m credit" aria-label="Credit $12.80">+$12.80</span><span class="nw nw-amount s" aria-label="Bal $717.76">Bal $717.76</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Larkwood Home Furnishings " data-cat="Shopping" data-amt="1286.40" data-dir="" data-tag="" data-date=""><span class="nw-avatar logo" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCA4OCI+PGNpcmNsZSBjeD0iNDQiIGN5PSI0NCIgcj0iNDQiIGZpbGw9IiNkY2YwZjYiPjwvY2lyY2xlPjxyZWN0IHg9IjI0IiB5PSIzMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjE4IiByeD0iNyIgZmlsbD0iIzBiNmU4ZSI+PC9yZWN0PjxyZWN0IHg9IjE4IiB5PSI0MiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjE2IiByeD0iNiIgZmlsbD0iIzA4NTY2ZiI+PC9yZWN0PjxyZWN0IHg9IjI0IiB5PSI1OCIgd2lkdGg9IjUiIGhlaWdodD0iOCIgcng9IjIiIGZpbGw9IiMwODU2NmYiPjwvcmVjdD48cmVjdCB4PSI1OSIgeT0iNTgiIHdpZHRoPSI1IiBoZWlnaHQ9IjgiIHJ4PSIyIiBmaWxsPSIjMDg1NjZmIj48L3JlY3Q+PC9zdmc+" alt=""></span><span class="nw-row-main"><span class="nw-row-title">Larkwood Home Furnishings</span><span class="nw-row-sub">Shopping</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$1,286.40">$1,286.40</span><span class="nw nw-amount s" aria-label="Bal $704.96">Bal $704.96</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+  </div>
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 32px 4px 12px 4px">
+    <h2 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted)">April 24, 2025</h2>
+  </div>
+  <div class="nw-group">
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Greenbasket Market " data-cat="Groceries" data-amt="64.18" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 002 2 2 2 0 002-2V3"></path><path d="M8 12v9"></path><path d="M17 3c-2 0-3 2-3 5s1 4 3 4v9"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Greenbasket Market</span><span class="nw-row-sub">Groceries</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$64.18">$64.18</span><span class="nw nw-amount s" aria-label="Bal $1,991.36">Bal $1,991.36</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Northstar Fuel " data-cat="Transport" data-amt="48.20" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V9.5L7 5h10l2 4.5V16"></path><path d="M4 16h16v2H4z"></path><path d="M7.5 18v2"></path><path d="M16.5 18v2"></path><path d="M5 10h14"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Northstar Fuel</span><span class="nw-row-sub">Transport</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$48.20">$48.20</span><span class="nw nw-amount s" aria-label="Bal $2,055.54">Bal $2,055.54</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Streamloft " data-cat="Bills" data-amt="15.49" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z"></path><path d="M10 8h4"></path><path d="M10 12h4"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Streamloft</span><span class="nw-row-sub">Bills</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$15.49">$15.49</span><span class="nw nw-amount s" aria-label="Bal $2,103.74">Bal $2,103.74</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+  </div>
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 32px 4px 12px 4px">
+    <h2 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted)">April 22, 2025</h2>
+  </div>
+  <div class="nw-group">
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Altair Airways " data-cat="Travel" data-amt="412.60" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5l19-6.5-2.6-1.9-5.6 1.9-5.9-4.7-2 .9 3.8 5.4-4.6 1.6-1.8-.9z"></path><path d="M3 20h18"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Altair Airways</span><span class="nw-row-sub">Travel</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$412.60">$412.60</span><span class="nw nw-amount s" aria-label="Bal $2,119.23">Bal $2,119.23</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Payment received " data-cat="Payment" data-amt="1200.00" data-dir="credit" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l8-8h8v8l-8 8z"></path><path d="M16 8v.01"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Payment received</span><span class="nw-row-sub">Payment</span></span><span class="nw-row-end"><span class="nw nw-amount m credit" aria-label="Credit $1,200.00">+$1,200.00</span><span class="nw nw-amount s" aria-label="Bal $2,531.83">Bal $2,531.83</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+  </div>
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 32px 4px 12px 4px">
+    <h2 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted)">April 20, 2025</h2>
+  </div>
+  <div class="nw-group">
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Brightcart " data-cat="Shopping" data-amt="89.73" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12.5a1 1 0 01-1 .5H7a1 1 0 01-1-.5z"></path><path d="M9 8a3 3 0 016 0"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Brightcart</span><span class="nw-row-sub">Shopping</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$89.73">$89.73</span><span class="nw nw-amount s" aria-label="Bal $1,331.83">Bal $1,331.83</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Pacer Cabs " data-cat="Transport" data-amt="18.45" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V9.5L7 5h10l2 4.5V16"></path><path d="M4 16h16v2H4z"></path><path d="M7.5 18v2"></path><path d="M16.5 18v2"></path><path d="M5 10h14"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Pacer Cabs</span><span class="nw-row-sub">Transport</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$18.45">$18.45</span><span class="nw nw-amount s" aria-label="Bal $1,421.56">Bal $1,421.56</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Salsa Verde Kitchen " data-cat="Food &amp; Drink" data-amt="13.85" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 002 2 2 2 0 002-2V3"></path><path d="M8 12v9"></path><path d="M17 3c-2 0-3 2-3 5s1 4 3 4v9"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Salsa Verde Kitchen</span><span class="nw-row-sub">Food &amp; Drink</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$13.85">$13.85</span><span class="nw nw-amount s" aria-label="Bal $1,440.01">Bal $1,440.01</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+  </div>
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 32px 4px 12px 4px">
+    <h2 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted)">April 18, 2025</h2>
+  </div>
+  <div class="nw-group">
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Hearthstay " data-cat="Travel" data-amt="286.00" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5l19-6.5-2.6-1.9-5.6 1.9-5.9-4.7-2 .9 3.8 5.4-4.6 1.6-1.8-.9z"></path><path d="M3 20h18"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Hearthstay</span><span class="nw-row-sub">Travel</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$286.00">$286.00</span><span class="nw nw-amount s" aria-label="Bal $1,453.86">Bal $1,453.86</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Tunewell " data-cat="Bills" data-amt="10.99" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z"></path><path d="M10 8h4"></path><path d="M10 12h4"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Tunewell</span><span class="nw-row-sub">Bills</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$10.99">$10.99</span><span class="nw nw-amount s" aria-label="Bal $1,739.86">Bal $1,739.86</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Parcelly " data-cat="Shopping" data-amt="34.99" data-dir="credit" data-tag="refunded" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12.5a1 1 0 01-1 .5H7a1 1 0 01-1-.5z"></path><path d="M9 8a3 3 0 016 0"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Parcelly</span><span class="nw-row-tag"><span class="nw nw-badge refunded"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l-4-4 4-4"></path><path d="M5 10h9a5 5 0 010 10h-2"></path></svg>Refund</span></span><span class="nw-row-sub">Shopping</span></span><span class="nw-row-end"><span class="nw nw-amount m credit" aria-label="Credit $34.99">+$34.99</span><span class="nw nw-amount s" aria-label="Bal $1,750.85">Bal $1,750.85</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+  </div>
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 32px 4px 12px 4px">
+    <h2 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted)">April 15, 2025</h2>
+  </div>
+  <div class="nw-group">
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Bulkbarn Warehouse " data-cat="Groceries" data-amt="156.32" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 002 2 2 2 0 002-2V3"></path><path d="M8 12v9"></path><path d="M17 3c-2 0-3 2-3 5s1 4 3 4v9"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Bulkbarn Warehouse</span><span class="nw-row-sub">Groceries</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$156.32">$156.32</span><span class="nw nw-amount s" aria-label="Bal $1,715.86">Bal $1,715.86</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Bean &amp; Bloom Café " data-cat="Food &amp; Drink" data-amt="6.45" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 002 2 2 2 0 002-2V3"></path><path d="M8 12v9"></path><path d="M17 3c-2 0-3 2-3 5s1 4 3 4v9"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Bean &amp; Bloom Café</span><span class="nw-row-sub">Food &amp; Drink</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$6.45">$6.45</span><span class="nw nw-amount s" aria-label="Bal $1,872.18">Bal $1,872.18</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Skyline Mobile " data-cat="Bills" data-amt="85.00" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z"></path><path d="M10 8h4"></path><path d="M10 12h4"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Skyline Mobile</span><span class="nw-row-sub">Bills</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$85.00">$85.00</span><span class="nw nw-amount s" aria-label="Bal $1,878.63">Bal $1,878.63</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+  </div>
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 32px 4px 12px 4px">
+    <h2 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-muted)">April 12, 2025</h2>
+  </div>
+  <div class="nw-group">
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Voltix Electronics " data-cat="Shopping" data-amt="249.99" data-dir="" data-tag="" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12.5a1 1 0 01-1 .5H7a1 1 0 01-1-.5z"></path><path d="M9 8a3 3 0 016 0"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Voltix Electronics</span><span class="nw-row-sub">Shopping</span></span><span class="nw-row-end"><span class="nw nw-amount m" aria-label="$249.99">$249.99</span><span class="nw nw-amount s" aria-label="Bal $1,963.63">Bal $1,963.63</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    <a href="TxnDetailTimeline.dc.html" class="nw nw-row" data-m="Wanderly Travel " data-cat="Travel" data-amt="75.00" data-dir="credit" data-tag="refunded" data-date=""><span class="nw-avatar cat" aria-hidden="true"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 15.5l19-6.5-2.6-1.9-5.6 1.9-5.9-4.7-2 .9 3.8 5.4-4.6 1.6-1.8-.9z"></path><path d="M3 20h18"></path></svg></span><span class="nw-row-main"><span class="nw-row-title">Wanderly Travel</span><span class="nw-row-tag"><span class="nw nw-badge refunded"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l-4-4 4-4"></path><path d="M5 10h9a5 5 0 010 10h-2"></path></svg>Refund</span></span><span class="nw-row-sub">Travel</span></span><span class="nw-row-end"><span class="nw nw-amount m credit" aria-label="Credit $75.00">+$75.00</span><span class="nw nw-amount s" aria-label="Bal $2,213.62">Bal $2,213.62</span></span><svg class="nw-icon s16 nw-row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+  </div>
+
+  <div style="display: flex; justify-content: center; padding-top: 28px">
+    <button type="button" class="nw nw-btn ghost sm">Activity since last statement</button>
+  </div>
+</div>
+</section>
+<section class="pane" data-s="detail" aria-label="Transaction details" hidden><div class="nw-root" style="width: 390px; box-sizing: border-box; background: var(--surface-0); font-family: var(--font-sans); color: var(--ink); display: flex; flex-direction: column; overflow: hidden">
+  <div class="hero" style="background: var(--deep); color: var(--on-deep); padding: 8px 16px 28px 16px; border-radius: 0 0 var(--radius-xl) var(--radius-xl); display: flex; flex-direction: column; align-items: center; gap: 10px">
+    <header style="display: flex; align-items: center; width: 100%; margin: 0 -10px">
+      <a href="CardForward.dc.html" aria-label="Back to transactions" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 22px; color: var(--on-deep); background: rgba(255,255,255,0.08); text-decoration: none"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+      <h1 style="margin: 0; flex-grow: 1; text-align: center; font-size: 16px; line-height: 22px; font-weight: 600">Transaction details</h1>
+      <button type="button" class="nw-iconbtn" aria-label="More options"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3"><path d="M5 12h.01"></path><path d="M12 12h.01"></path><path d="M19 12h.01"></path></svg></button>
+    </header>
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCA4OCI+PGNpcmNsZSBjeD0iNDQiIGN5PSI0NCIgcj0iNDQiIGZpbGw9IiNjOTRlMWEiPjwvY2lyY2xlPjxwYXRoIGQ9Ik0yOCA2MGMwLTE0IDMyLTE4IDMyLTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxIDExIj48L3BhdGg+PGNpcmNsZSBjeD0iMjgiIGN5PSI2MCIgcj0iNyIgZmlsbD0iI2ZmZmZmZiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iNjAiIGN5PSIyOCIgcj0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjUiPjwvY2lyY2xlPjwvc3ZnPg==" alt="" width="64" height="64" style="width: 64px; height: 64px; border-radius: 32px; margin-top: 4px">
+    <span style="font-size: 17px; line-height: 24px; font-weight: 600">Metrohop Rides</span>
+    <span style="font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #ff8f80">+$12.80</span>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <span class="nw nw-badge refunded"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l-4-4 4-4"></path><path d="M5 10h9a5 5 0 010 10h-2"></path></svg>Refund</span>
+      <span style="font-size: 13px; line-height: 18px; color: var(--on-deep-muted)">Horizon Rewards ···4417</span>
+    </div>
+  </div>
+
+  <div style="padding: 16px 16px 48px 16px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <a class="act" href="Receipt.dc.html"><span class="ico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z"></path><path d="M10 8h4M10 12h4"></path></svg></span>Receipt</a>
+      <button type="button" class="act"><span class="ico"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></span>Add memo</button>
+      <button type="button" class="act"><span class="ico"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V9.5L7 5h10l2 4.5V16"></path><path d="M4 16h16v2H4z"></path><path d="M7.5 18v2"></path><path d="M16.5 18v2"></path><path d="M5 10h14"></path></svg></span>Category</button>
+      <a class="act" href="ReportProblem.dc.html"><span class="ico" style="background: var(--negative-tint); color: var(--negative)"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path d="M12 7.5v5.5"></path><path d="M12 16.5v.01"></path></svg></span>Report</a>
+    </div>
+
+    <section class="card" style="padding: 18px 20px" aria-label="Status">
+      <h2 class="sec-h" style="padding-bottom: 14px">Status</h2>
+      <div class="step"><span class="rail"><span class="dot" style="background: var(--surface-2); color: var(--ink-muted)"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="line"></span></span><span style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 16px"><span style="font-size: 15px; line-height: 22px; font-weight: 600">Original ride charged</span><span class="muted">Apr 21, 2025 · $12.80</span></span></div>
+      <div class="step"><span class="rail"><span class="dot" style="background: var(--surface-2); color: var(--ink-muted)"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="line"></span></span><span style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 16px"><span style="font-size: 15px; line-height: 22px; font-weight: 600">Refund issued by merchant</span><span class="muted">Apr 24, 2025</span></span></div>
+      <div class="step"><span class="rail"><span class="dot" style="background: var(--positive-tint); color: var(--positive)"><svg class="nw-icon s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l-4-4 4-4"></path><path d="M5 10h9a5 5 0 010 10h-2"></path></svg></span></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 22px; font-weight: 600">Refund posted to your card</span><span class="muted">Apr 25, 2025 · 13 points reversed</span></span></div>
+    </section>
+
+    <section class="card" style="padding: 18px 16px 16px 16px" aria-label="Details">
+      <h2 class="sec-h" style="padding: 0 4px 12px 4px">Details</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <div class="tile"><span class="k">Type</span><span class="v">Refund</span></div>
+        <div class="tile"><span class="k">Method</span><span class="v">In app</span></div>
+        <div class="tile"><span class="k">Transaction date</span><span class="v">April 24, 2025</span></div>
+        <div class="tile"><span class="k">Posted date</span><span class="v">April 25, 2025</span></div>
+        <div class="tile"><span class="k">Card</span><span class="v">Horizon Rewards ···4417</span></div>
+        <div class="tile"><span class="k">Location</span><span class="v">Port Ellery, CA</span></div>
+        <div class="tile"><span class="k">Merchant type</span><span class="v">Ride services</span></div>
+        <div class="tile"><span class="k">Also known as</span><span class="v">Metrohop Rides</span></div>
+        <div class="tile" style="grid-column: span 2"><span class="k">Description</span><span class="v">METROHOP*RIDE 4471</span></div>
+        <button type="button" class="tile" style="grid-column: span 2; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; flex-direction: row; align-items: center; justify-content: space-between" aria-haspopup="listbox"><span style="display: flex; flex-direction: column; gap: 4px"><span class="k">Category · assigned automatically, tap to change</span><span class="v" style="display: flex; align-items: center; gap: 8px"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V9.5L7 5h10l2 4.5V16"></path><path d="M4 16h16v2H4z"></path><path d="M7.5 18v2"></path><path d="M16.5 18v2"></path><path d="M5 10h14"></path></svg>Transport</span></span><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+        <div class="tile" style="grid-column: span 2; flex-direction: row; align-items: center; justify-content: space-between"><span style="display: flex; flex-direction: column; gap: 4px"><span class="k">Reference number</span><span class="v" style="font-variant-numeric: tabular-nums">7310 4482 0915 3366</span></span><button type="button" class="nw-iconbtn" aria-label="Copy reference number"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v10H9z"></path><path d="M5 15V5h10"></path></svg></button></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 4px 0 4px">
+        <label for="memo-tl" style="font-size: 13px; line-height: 18px; color: var(--ink-muted)">Memo (optional)</label>
+        <input id="memo-tl" placeholder="What’s it for?" style="min-height: 48px; padding: 0 14px; border-radius: var(--radius-md); border: 1.5px solid var(--line-strong); background: var(--surface-1); color: var(--ink); font: inherit; font-size: 15px; box-sizing: border-box; width: 100%">
+      </div>
+    </section>
+
+    <section class="card" aria-label="Location">
+      <div style="position: relative; height: 140px; background: var(--surface-2)" role="img" aria-label="Map showing 220 Lantern Way, Port Ellery">
+        <svg viewBox="0 0 390 140" width="100%" height="140" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0">
+          <path d="M0 100 C 90 84, 150 116, 230 92 S 350 74, 390 82 L 390 140 L 0 140 Z" fill="var(--brand-tint)"></path>
+          <path d="M0 42 H390 M0 72 H280 M110 0 V140 M210 0 V100 M320 0 V86" stroke="var(--surface-1)" stroke-width="8" fill="none"></path>
+        </svg>
+        <span style="position: absolute; left: 50%; top: 38%; transform: translate(-50%, -100%) rotate(-45deg); width: 34px; height: 34px; border-radius: 17px 17px 17px 4px; background: var(--brand); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(11,34,51,0.3)"><span style="width: 12px; height: 12px; border-radius: 6px; background: var(--on-brand)"></span></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px 14px 20px">
+        <span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><span style="font-size: 15px; line-height: 22px; font-weight: 600">220 Lantern Way</span><span class="muted">Port Ellery, CA 94012</span></span>
+        <button type="button" class="nw nw-btn ghost sm">Directions</button>
+      </div>
+    </section>
+
+    <section class="card" style="padding: 18px 20px 20px 20px; display: flex; flex-direction: column; gap: 8px" aria-label="Digital receipt">
+      <h2 class="sec-h">Digital receipt</h2>
+      <p class="muted" style="margin: 0; font-size: 14px; line-height: 20px">We found a receipt in your library that matches this transaction.</p>
+      <span style="align-self: flex-end; padding-top: 4px"><a class="nw-btn secondary sm" href="Receipt.dc.html">See receipt</a></span>
+    </section>
+
+    <section class="card" style="padding: 18px 20px 16px 20px; display: flex; flex-direction: column; gap: 10px" aria-label="Rewards">
+      <h2 class="sec-h">Rewards for this transaction</h2>
+      <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 22px"><span style="color: var(--ink-muted)">1 point per $1 on all purchases</span><span style="font-weight: 500; font-variant-numeric: tabular-nums">−13 pts</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 22px; padding-top: 10px; box-shadow: inset 0 1px 0 var(--line)"><span style="font-weight: 600">Total points</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">−13 pts</span></div>
+      <p class="muted" style="margin: 0">Points earned on the original ride were reversed with this refund.</p>
+    </section>
+
+    <section class="card" style="padding: 18px 20px 20px 20px; display: flex; flex-direction: column; gap: 10px" aria-label="Help">
+      <h2 class="sec-h">Something not right?</h2>
+      <p class="muted" style="margin: 0; font-size: 14px; line-height: 20px">If you don’t recognise this transaction, tell us and we’ll look into it.</p>
+      <a class="nw-btn secondary full" href="ReportProblem.dc.html"><svg class="nw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path d="M12 7.5v5.5"></path><path d="M12 16.5v.01"></path></svg>Report a problem</a>
+    </section>
+
+    <p class="muted" style="margin: 0; padding: 0 4px; font-size: 12px; line-height: 17px">Details shown here may be incomplete and can differ from your statement, which is the official record of your account. Sample content for a fictional bank.</p>
+  </div>
+</div>
+</section>
+<section class="pane" data-s="report" aria-label="Report a problem" hidden><div class="nw-root" style="width: 390px; box-sizing: border-box; background: var(--surface-0); font-family: var(--font-sans); color: var(--ink); display: flex; flex-direction: column; padding: 8px 16px 48px 16px; overflow: hidden; position: relative">
+  <header class="top">
+    <a class="back" href="TxnDetailTimeline.dc.html" aria-label="Back to transaction"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <h1 class="ttl">Report a problem</h1>
+    <span style="width: 44px"></span>
+  </header>
+
+  <div class="card" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 16px">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCA4OCI+PGNpcmNsZSBjeD0iNDQiIGN5PSI0NCIgcj0iNDQiIGZpbGw9IiNjOTRlMWEiPjwvY2lyY2xlPjxwYXRoIGQ9Ik0yOCA2MGMwLTE0IDMyLTE4IDMyLTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxIDExIj48L3BhdGg+PGNpcmNsZSBjeD0iMjgiIGN5PSI2MCIgcj0iNyIgZmlsbD0iI2ZmZmZmZiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iNjAiIGN5PSIyOCIgcj0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjUiPjwvY2lyY2xlPjwvc3ZnPg==" alt="" width="40" height="40" style="width: 40px; height: 40px; border-radius: 20px">
+    <span class="main"><span class="t">Metrohop Rides</span><span class="muted">Apr 25, 2025 · Horizon Rewards ···4417</span></span>
+    <span class="t num" style="color: var(--negative)">+$12.80</span>
+  </div>
+  <div data-if="notSent" style="display:contents">
+  <form style="display: flex; flex-direction: column">
+    <h3 class="gh">What went wrong?</h3>
+    <fieldset class="card" style="border: 0; margin: 0; padding: 0"><legend style="position: absolute; width: 1px; height: 1px; overflow: hidden">Reason</legend><label class="radio"><input type="radio" name="reason" checked=""><span class="t" style="font-weight: 500">I don’t recognise this transaction</span></label><label class="radio"><input type="radio" name="reason"><span class="t" style="font-weight: 500">I was charged the wrong amount</span></label><label class="radio"><input type="radio" name="reason"><span class="t" style="font-weight: 500">I was charged more than once</span></label><label class="radio"><input type="radio" name="reason"><span class="t" style="font-weight: 500">I didn’t get what I paid for</span></label><label class="radio"><input type="radio" name="reason"><span class="t" style="font-weight: 500">My card was lost or stolen</span></label></fieldset>
+    <div class="field" style="padding-top: 20px">
+      <label for="details">Tell us more (optional)</label>
+      <textarea id="details" class="input" rows="4" placeholder="Add anything that helps us look into it"></textarea>
+    </div>
+    <p class="muted" style="margin: 0; padding: 14px 4px 0 4px">We’ll review it within 2 business days. You won’t pay for this amount while we look into it.</p>
+    <button type="submit" class="btn" style="margin-top: 24px; width: 100%">Submit report</button>
+  </form>
+  </div>
+  <div data-if="sent" hidden="" style="display:contents">
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 64px 8px 24px 8px; text-align: center">
+    <span style="width: 64px; height: 64px; border-radius: 32px; background: var(--positive-tint); color: var(--positive); display: flex; align-items: center; justify-content: center"><svg class="svg" viewBox="0 0 24 24" style="width: 32px; height: 32px" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+    <h2 class="h1" style="font-size: 24px; line-height: 30px">Report received</h2>
+    <p class="muted" style="margin: 0; font-size: 15px; line-height: 22px">Case NW-20417. We’ll update you in the app within 2 business days.</p>
+  </div>
+  <a class="btn" href="TxnDetailTimeline.dc.html">Back to transaction</a>
+  </div>
+</div>
+</section>
+<section class="pane" data-s="receipt" aria-label="Receipt" hidden><div class="nw-root" style="width: 390px; box-sizing: border-box; background: var(--surface-0); font-family: var(--font-sans); color: var(--ink); display: flex; flex-direction: column; padding: 8px 16px 48px 16px; overflow: hidden; position: relative">
+  <header class="top">
+    <a class="back" href="TxnDetailTimeline.dc.html" aria-label="Back to transaction"><svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <h1 class="ttl">Receipt</h1>
+    <button type="button" class="back" aria-label="Share receipt" style="border: 0; background: transparent; cursor: pointer"><svg class="svg" viewBox="0 0 24 24" style="width: 22px; height: 22px" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"></path></svg></button>
+  </header>
+
+  <div class="card" style="margin-top: 16px; padding: 24px 20px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4OCA4OCI+PGNpcmNsZSBjeD0iNDQiIGN5PSI0NCIgcj0iNDQiIGZpbGw9IiNjOTRlMWEiPjwvY2lyY2xlPjxwYXRoIGQ9Ik0yOCA2MGMwLTE0IDMyLTE4IDMyLTMyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxIDExIj48L3BhdGg+PGNpcmNsZSBjeD0iMjgiIGN5PSI2MCIgcj0iNyIgZmlsbD0iI2ZmZmZmZiI+PC9jaXJjbGU+PGNpcmNsZSBjeD0iNjAiIGN5PSIyOCIgcj0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjUiPjwvY2lyY2xlPjwvc3ZnPg==" alt="" width="56" height="56" style="width: 56px; height: 56px; border-radius: 28px">
+    <span class="t" style="font-size: 17px">Metrohop Rides</span>
+    <span class="muted">Ride receipt · Apr 21, 2025 · 6:42 PM</span>
+  </div>
+  <div class="card" style="margin-top: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; gap: 12px"><span style="display: flex; flex-direction: column; align-items: center; padding-top: 6px"><span style="width: 10px; height: 10px; border-radius: 5px; background: var(--brand)"></span><span style="width: 2px; height: 30px; background: var(--line)"></span><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--ink)"></span></span><span style="display: flex; flex-direction: column; gap: 18px"><span><span class="t">Pier 4 Ferry Terminal</span><br><span class="muted">6:42 PM</span></span><span><span class="t">220 Lantern Way, Port Ellery</span><br><span class="muted">7:01 PM · 4.2 mi</span></span></span></div>
+  </div>
+  <div class="card" style="margin-top: 12px; padding: 4px 20px">
+    <div class="kv"><span class="k">Ride fare</span><span class="v">$10.90</span></div>
+    <div class="kv"><span class="k">Service fee</span><span class="v">$1.90</span></div>
+    <div class="kv"><span class="k" style="color: var(--ink); font-weight: 600">Total charged</span><span class="v">$12.80</span></div>
+    <div class="kv"><span class="k">Refunded Apr 24, 2025</span><span class="v" style="color: var(--negative)">+$12.80</span></div>
+  </div>
+  <p class="muted" style="margin: 0; padding: 14px 4px 0 4px; font-size: 12px">Receipt matched automatically to your Horizon Rewards ···4417 transaction. Sample content for a fictional bank.</p>
+  <div style="flex-grow: 1"></div>
+  <button type="button" class="btn sec" style="margin-top: 20px"><svg class="svg" viewBox="0 0 24 24" style="width: 20px; height: 20px" aria-hidden="true"><path d="M12 4v11"></path><path d="M8 11l4 4 4-4"></path><path d="M5 20h14"></path></svg>Save as PDF</button>
+</div>
+</section>
+</div>
+<script>
+(function(){
+var F2I={"HomeHero.dc.html": "home", "Account.dc.html": "account", "CardForward.dc.html": "txns", "TxnDetailTimeline.dc.html": "detail", "ReportProblem.dc.html": "report", "Receipt.dc.html": "receipt"}, START='txns', PATH=['home','account','txns'], panes={}, stack=PATH.slice(), busy=false;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.pane').forEach(function(p){panes[p.dataset.s]=p;});
+function show(id){var p=panes[id];p.hidden=false;p.inert=false;p.style.transform='';}
+function hideP(id){var p=panes[id];p.hidden=true;p.inert=true;p.classList.remove('go');p.style.transform='';}
+function focusIn(p){var h=p.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}}
+function go(id,back){
+  var cur=stack[stack.length-1]; if(id===cur||busy)return;
+  if(back){stack.pop();}else{stack.push(id);}
+  var a=panes[cur],b=panes[id]; if(!back)b.scrollTop=0;
+  if(reduce.matches){hideP(cur);show(id);focusIn(b);return;}
+  busy=true; show(id);
+  b.style.transform='translateX('+(back?'-30%':'100%')+')'; b.style.zIndex=back?1:2; a.style.zIndex=back?2:1;
+  b.getBoundingClientRect();
+  a.classList.add('go');b.classList.add('go');
+  b.style.transform='translateX(0)'; a.style.transform='translateX('+(back?'100%':'-30%')+')';
+  setTimeout(function(){hideP(cur);b.classList.remove('go');b.style.zIndex='';a.style.zIndex='';busy=false;focusIn(b);},260);
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href]'); if(!a)return;
+  e.preventDefault();
+  var href=a.getAttribute('href'), id=F2I[href];
+  var lbl=(a.getAttribute('aria-label')||'')+' '+a.textContent;
+  if(/^\s*back\b/i.test(lbl)&&stack.length>1){go(stack[stack.length-2],true);return;}
+  if(!id)return; // screens outside the demo: stay put
+  if(stack.length>1&&stack[stack.length-2]===id){go(id,true);return;}
+  go(id,false);
+});
+// Report a problem: submit shows the sent state
+var form=panes.report.querySelector('form');
+if(form)form.addEventListener('submit',function(e){e.preventDefault();setSent(true);});
+function setSent(v){panes.report.querySelectorAll('[data-if]').forEach(function(d){d.hidden=(d.dataset.if==='sent')!==v;});}
+// Transactions: live search + suggestions
+var tx=panes.txns, input=tx.querySelector('input[type=search]'), rows=[].slice.call(tx.querySelectorAll('.nw-row'));
+var SUG=['Dining in April','Over $100','Metrohop refund','Travel in April'];
+var ON="<button type=\"button\" class=\"nw nw-chip\" aria-pressed=\"true\"><svg class=\"nw-icon s16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"></path></svg>LBL</button>", OFF="<button type=\"button\" class=\"nw nw-chip\" aria-pressed=\"false\">LBL</button>";
+var box=document.createElement('div');box.className='sugg';box.setAttribute('role','group');box.setAttribute('aria-label','Try a search');
+var res=document.createElement('p');res.className='sres';res.setAttribute('aria-hidden','true');res.hidden=true;
+var live=document.createElement('p');live.className='sr';live.setAttribute('aria-live','polite');
+var none=document.createElement('p');none.className='snone';none.hidden=true;none.textContent='No transactions found. Try a suggestion above.';
+var srch=tx.querySelector('.nw-search');srch.after(box);box.after(res);res.after(none);none.after(live);
+function drawChips(){box.innerHTML=SUG.map(function(s){return ((input.value.toLowerCase()===s.toLowerCase())?ON:OFF).replace('LBL',s);}).join('');
+  [].forEach.call(box.children,function(b,i){b.addEventListener('click',function(){input.value=(input.value.toLowerCase()===SUG[i].toLowerCase())?'':SUG[i];run();});});}
+var CATS={'food & drink':['dining','food','eat','eating','restaurant','restaurants','coffee','cafe','café','lunch','dinner','breakfast','drink','drinks'],'travel':['travel','trip','trips','hotel','hotels','flight','flights','resort','holiday'],'groceries':['grocery','groceries','supermarket','market'],'transport':['transport','ride','rides','cab','cabs','taxi','fuel','gas','uber'],'bills':['bills','bill','subscription','subscriptions','phone','music','streaming'],'shopping':['shopping','shop','store','online'],'payment':['payment','payments']};
+var STOP=['january','february','march','may','june','july','august','september','october','november','december','in','the','my','at','for','from','a','an','of','on','to','me','show','find','all','last','this','month','april','2025','transaction','transactions','spent','spend','what','did','i','was','charge','charges'];
+function rowMatch(r,q){
+  var words=q.toLowerCase().replace(/[^a-z0-9$.&é ]/g,' ').split(/\s+/).filter(Boolean), amt=parseFloat(r.dataset.amt)||0;
+  var cat=(r.dataset.cat||'').toLowerCase(), name=(r.dataset.m||'').toLowerCase(), credit=r.dataset.dir==='credit'||r.dataset.tag==='refunded';
+  var m=q.toLowerCase().match(/(over|above|more than|>)\s*\$?\s*(\d+(?:\.\d+)?)/); if(m&&!(amt>parseFloat(m[2])))return false;
+  var u=q.toLowerCase().match(/(under|below|less than|<)\s*\$?\s*(\d+(?:\.\d+)?)/); if(u&&!(amt<parseFloat(u[2])))return false;
+  for(var i=0;i<words.length;i++){var w=words[i];
+    if(STOP.indexOf(w)>=0||/^\$?\d/.test(w)||['over','above','under','below','more','less','than'].indexOf(w)>=0)continue;
+    if(['refund','refunds','refunded','credit','credits','money','back'].indexOf(w)>=0){if(!credit)return false;continue;}
+    var hit=false;for(var c in CATS){if(CATS[c].indexOf(w)>=0){hit=true;if(cat!==c)return false;}}
+    if(hit)continue;
+    if(name.indexOf(w)<0&&cat.indexOf(w)<0)return false;}
+  return true;}
+function run(){var q=input.value.trim(),n=0;
+  rows.forEach(function(r){var ok=!q||rowMatch(r,q);if(ok){r.removeAttribute('data-hide');n++;}else r.setAttribute('data-hide','');});
+  // hide empty groups and their date headings
+  tx.querySelectorAll('.nw-group').forEach(function(g){var vis=g.querySelector('.nw-row:not([data-hide])');
+    var head=g.previousElementSibling; if(g.dataset.group){vis?g.removeAttribute('data-hide'):g.setAttribute('data-hide','');}
+    else{vis?g.removeAttribute('data-hide'):g.setAttribute('data-hide','');if(head&&head.querySelector('h2')){vis?head.removeAttribute('data-hide'):head.setAttribute('data-hide','');}}});
+  res.hidden=!q;res.textContent=n+(n===1?' result':' results');live.textContent=q?res.textContent+' for '+q:'';none.hidden=!(q&&!n);drawChips();}
+input.addEventListener('input',run);
+tx.querySelector('form, .nw-search').addEventListener('submit',function(e){e.preventDefault();});
+drawChips();
+window.nwReset=function(){Object.keys(panes).forEach(function(k){panes[k].scrollTop=0;hideP(k);});stack=PATH.slice();busy=false;show(START);
+  input.value='';run();setSent(false);if(form)form.reset();};
+function isBack(a){return /^\s*back\b/i.test((a.getAttribute('aria-label')||'')+' '+a.textContent);}
+document.querySelectorAll('.pane a[href], .pane button').forEach(function(el){
+  var live=false;
+  if(el.tagName==='A'){live=!!F2I[el.getAttribute('href')]||isBack(el);}
+  else{live=!!el.closest('.sugg')||el.type==='submit';}
+  if(!live){el.setAttribute('tabindex','-1');el.setAttribute('aria-disabled','true');el.classList.add('off');}
+});
+document.querySelectorAll('[data-s=home] .acard').forEach(function(c){var a=c.querySelector('a.acard-top');if(!a)return;
+  c.addEventListener('click',function(e){if(e.target.closest('a,button,.act'))return;a.click();});});
+Object.keys(panes).forEach(hideP);show(START);
+})();
+</script>
+</body>
+</html>
