@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visitor insights · Yogesh Rathod</title>
+<link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&amp;family=DM+Mono:wght@400&amp;display=swap">
+<script>try{localStorage.setItem('rs_owner','1')}catch(e){}</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#FFFFFF;color:#141414;font-family:'DM Sans',-apple-system,system-ui,sans-serif;font-size:17px;line-height:1.5}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+.card{width:100%;max-width:560px;padding:48px 40px;border-radius:24px;background:#F2F2F0;display:flex;flex-direction:column;gap:24px}
+.logo{display:inline-flex;width:40px;height:40px}
+.logo img{width:40px;height:40px}
+.eb{margin:0;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#515154}
+h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(40px,6vw,56px);line-height:1.08;letter-spacing:-.02em}
+p{margin:0;color:#515154}
+.btn{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;background:#141414;color:#FFFFFF;font-weight:500;text-decoration:none;transition:background .2s}
+.btn:hover,.btn:focus-visible{background:#0303FE;outline:none}
+.me{font-size:14px}
+.me button{font:inherit;font-weight:500;color:#141414;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.me button:hover,.me button:focus-visible{color:#0303FE;outline:none}
+@media (max-width:600px){.card{padding:40px 24px;gap:24px}.btn{align-self:stretch;justify-content:center}}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <a class="logo" href="/" aria-label="Home"><img src="../assets/logo-mark.svg" alt=""></a>
+    <p class="eb">Just for me</p>
+    <h1>Who dropped by</h1>
+    <p>The numbers and visit replays live in PostHog, behind my login.</p>
+    <a class="btn" href="https://eu.posthog.com" target="_blank" rel="noopener">Open dashboard →</a>
+    <p class="me" id="me">This browser won't show up in the numbers. <button type="button" id="undo">Count it again</button></p>
+  </div>
+</main>
+<script>
+document.getElementById('undo').addEventListener('click',function(){
+  try{localStorage.removeItem('rs_owner')}catch(e){}
+  document.getElementById('me').textContent='This browser counts again. Open this page to leave it out.';
+});
+</script>
+</body>
+</html>
