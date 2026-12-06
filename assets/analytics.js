@@ -1,4 +1,4 @@
-/* Visitor analytics (PostHog, EU). Anonymous visits only.
+/* Visitor analytics (PostHog, US). Anonymous visits only.
    - Skips the owner's own browser (set by visiting /analytics/).
    - Masks every input and the contact message box in replays.
    - Tags visits from ?ref=<name> links and counts case study slides. */
@@ -22,8 +22,8 @@
   else markPrivate();
 
   posthog.init(KEY, {
-    api_host: 'https://eu.i.posthog.com',
-    ui_host: 'https://eu.posthog.com',
+    api_host: 'https://us.i.posthog.com',
+    ui_host: 'https://us.posthog.com',
     person_profiles: 'identified_only',
     persistence: 'localStorage',
     capture_pageview: true,
