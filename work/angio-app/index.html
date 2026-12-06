@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angio App: angiogram reports in minutes · Yogesh Rathod</title>
+<meta name="description" content="Case study by Yogesh Rathod: a mobile app that helps cardiologists make an angiogram report in a few minutes.">
+<link rel="icon" href="../../assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&amp;family=DM+Mono:wght@400&amp;display=swap">
+<style>
+html,body{background:#FFFFFF}
+.sl{font-variant-numeric:lining-nums;position:relative;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;padding:120px 128px 104px;display:flex;flex-direction:column;
+ font-family:'DM Sans',-apple-system,system-ui,sans-serif;font-weight:300;color:#141414;background:#FFFFFF}
+.sl.light{background:#F2F2F0}
+.sl p,.sl li{font-size:32px;line-height:48px;color:#3A3A3C;margin:0 0 24px}
+.sl h1{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:88px;line-height:96px;letter-spacing:-.02em;margin:0 0 48px;color:#141414}
+.sl h1.xl{font-size:136px;line-height:144px}
+.sl h2{font-family:'DM Mono',ui-monospace,monospace;font-weight:400;font-size:20px;line-height:32px;letter-spacing:.14em;text-transform:uppercase;color:#0303FE;margin:40px 0 16px}
+.sl h2.red{color:#B3261E}.sl h2.ok{color:#0303FE}
+.sl b{font-weight:500;color:#141414}
+.eb{font-family:'DM Mono',ui-monospace,monospace;font-size:20px;line-height:32px;letter-spacing:.14em;text-transform:uppercase;color:#515154;margin:0 0 48px}
+.hl{color:#0303FE;font-style:normal}
+.muted{color:#6E6E73!important}
+.lead{font-size:40px!important;line-height:56px!important;color:#141414!important}
+.big{font-family:'Playfair Display',Georgia,serif;font-size:56px!important;line-height:72px!important;color:#141414!important}
+.big2 li{font-size:40px!important;line-height:56px!important}
+ul.dash{list-style:none;padding:0;margin:0}
+ul.dash li{position:relative;padding-left:40px}
+ul.dash li::before{content:'';position:absolute;left:0;top:23px;width:24px;height:2px;background:#0303FE}
+.mid{margin:auto 0;align-self:center;width:100%}
+.mid.narrow{max-width:1240px}
+.mid.c{text-align:center}
+.bot{margin-top:auto!important}
+/* split: words left, warm-grey panel right (full bleed) */
+.split{display:flex;gap:80px;flex:1;min-height:0;align-items:stretch}
+.split .col{flex:0 0 680px;display:flex;flex-direction:column;justify-content:center}
+.split .panel{position:absolute;top:0;right:0;bottom:0;width:960px;background:#F2F2F0;display:flex;align-items:center;justify-content:center}
+.center{display:flex;justify-content:center;align-items:center}
+img.phone{height:816px;width:auto;display:block;border-radius:40px;box-shadow:0 0 0 1px rgba(20,20,20,.06),0 32px 64px rgba(20,20,20,.12)}
+img.sheetimg{width:704px;height:auto;display:block;box-shadow:0 0 0 1px rgba(20,20,20,.06),0 24px 48px rgba(20,20,20,.08)}
+.panel.fin{align-items:flex-end;justify-content:flex-start;padding-left:64px}
+img.finalimg{height:1080px;width:auto;display:block}
+/* intro */
+.introcard{display:flex;gap:64px;align-items:flex-start;margin:auto 0;max-width:1480px}
+img.lg{width:128px;height:auto;flex:none;margin-top:32px}
+.intro .introcard h2{margin-top:48px}
+/* hero */
+.hero2{flex-direction:row;padding-right:0}
+.hero2 .col{flex:0 0 720px;display:flex;flex-direction:column;justify-content:center}
+.hero2 .who{font-family:'DM Mono',ui-monospace,monospace;font-size:24px!important;letter-spacing:.08em;text-transform:uppercase;color:#0303FE!important;margin-bottom:48px}
+.hero2 .bleed{position:absolute;top:0;right:0;bottom:0;width:960px}
+.hero2 .bleed img{width:100%;height:100%;object-fit:cover;display:block}
+/* grief */
+.grief{padding:96px 128px}
+.grief figure{position:relative;margin:auto 0;height:808px;border-radius:24px;overflow:hidden}
+.grief figure img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.grief figcaption{position:absolute;left:0;right:0;bottom:0;padding:160px 64px 48px;background:linear-gradient(180deg,rgba(20,20,20,0),rgba(20,20,20,.88) 60%)}
+.grief figcaption h2{color:#FFFFFF;margin-top:0}
+.grief figcaption li{color:#FFFFFF;margin-bottom:8px}
+.grief ul.dash li::before{background:#FFFFFF}
+/* person quote */
+.person{display:flex;gap:96px;align-items:center;max-width:1560px}
+.who2{flex:0 0 320px;text-align:center}
+.who2 h2{color:#141414;margin:32px 0 8px}
+.who2 p{font-size:24px!important;line-height:32px!important;margin:0}
+img.av{width:240px;height:240px;border-radius:50%;object-fit:cover;display:block;margin:0 auto}
+blockquote{margin:0;padding:48px 56px;background:#F2F2F0;border-radius:24px;border-left:4px solid #0303FE}
+blockquote p{font-size:30px!important;line-height:48px!important}
+blockquote p:last-child{margin-bottom:0}
+/* flow */
+.flowsl{padding-top:96px}
+.flowsl h1{margin-bottom:40px}
+.fl{display:flex;flex-direction:column;gap:24px;flex:1;justify-content:center}
+.lane{display:grid;grid-template-columns:216px 1fr;gap:24px;align-items:center;padding:24px 0;border-top:1px dashed rgba(3,3,254,.3)}
+.zl{font-family:'DM Mono',ui-monospace,monospace;font-size:18px;line-height:28px;letter-spacing:.1em;text-transform:uppercase;color:#0303FE}
+.steps{display:flex;align-items:stretch;gap:8px;padding-right:48px}
+.fb{flex:1 1 0;min-width:0;background:#F2F2F0;border-radius:16px;padding:16px 24px;font-size:22px;line-height:32px;color:#3A3A3C;box-sizing:border-box;display:flex;align-items:center}
+.fb b{color:#FFFFFF;font-weight:400}
+.fb.end{background:#141414;color:#FFFFFF;display:block}
+.sp{visibility:hidden}.fa{align-self:center;color:#0303FE;font-size:24px;width:24px;text-align:center;flex:none}
+.ask{display:inline-flex;align-items:center;min-height:72px;padding:0 40px;border-radius:16px;background:#141414;color:#FFFFFF!important;font-size:30px;font-weight:500;text-decoration:none;margin-top:16px}
+.ask:hover{background:#0303FE}
+.ask:focus-visible{outline:3px solid #0303FE;outline-offset:4px}
+/* trio */
+.trio{justify-content:flex-start}
+.three{display:flex;gap:96px;justify-content:center;align-items:center;flex:1;background:#F2F2F0;margin:0 -128px -104px;padding:0 128px}
+.three img.phone{height:760px}
+/* design language */
+.lang h1{margin-bottom:32px}.langimg{flex:1;display:flex;justify-content:center;align-items:flex-start;min-height:0}
+.langimg img{height:100%;width:auto;display:block}
+@media (max-width:600px){
+.split .panel,.hero2 .bleed{position:static!important;width:auto!important;padding:24px 0!important}
+.hero2{flex-direction:column!important}
+img.phone{height:auto!important;width:72%!important;margin:0 auto}
+img.sheetimg,img.finalimg,.langimg img{width:100%!important;height:auto!important}
+.panel.fin{padding:0!important}
+.three{margin:0!important;padding:24px 0!important;flex-direction:column!important;gap:24px!important}
+.three img.phone{height:auto!important}
+.person{flex-direction:column!important;gap:24px!important}.who2{flex:none!important}
+blockquote{padding:24px!important}
+.introcard{flex-direction:column!important;gap:24px!important}
+.sl .big{font-size:28px!important;line-height:40px!important}.sl .lead{font-size:20px!important;line-height:28px!important}
+.sl h1.xl{font-size:48px!important;line-height:56px!important}
+.grief figure{height:auto!important}.grief figcaption{position:static!important;padding:24px!important;background:#141414!important}
+.lane{grid-template-columns:1fr!important;gap:8px!important}.steps{flex-direction:column!important}.fb{flex:none!important}.sp{display:none!important}.sl .steps .fa{transform:rotate(90deg)}
+.fb{min-height:0!important;font-size:16px!important;line-height:24px!important;padding:16px!important}
+ul.dash li::before{top:11px!important;width:16px!important}ul.dash li{padding-left:24px!important}
+.v2-track>section.sl h2:not(.x){font-size:12px!important;line-height:16px!important;margin:24px 0 8px!important}
+}
+</style>
+<style>
+:root{--header-h:76px}
+html,body{height:auto!important;background:#FFFFFF!important}
+.v2{font-family:'DM Sans',-apple-system,system-ui,sans-serif;color:#141414;font-size:17px;line-height:1.5}
+.v2-wrap{position:relative;margin:0 auto;padding:0 16px;box-sizing:border-box;height:900px;display:flex;flex-direction:column}
+.v2-disc{position:relative;margin:auto 0 0;padding:16px 64px;border-top:1px solid rgba(20,20,20,.12);text-align:left;font-family:'DM Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6E6E73}
+.v2-disc b{font-weight:400;color:#0303FE;margin-right:8px}
+.v2-stage{position:relative;margin:0 auto}
+.v2-x{position:absolute;top:16px;right:16px;z-index:5;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#141414;text-decoration:none;box-sizing:border-box;background:transparent}
+.v2-x:hover{background:#F2F2F0}
+.show-sm{display:none}
+.v2-card{position:relative;width:1408px;height:792px;overflow:hidden;background:#FFFFFF}
+.v2-zoom{zoom:0.733333;width:1920px;height:1080px;overflow:hidden}
+.v2-track{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.v2-dots{position:absolute;right:24px;top:469px;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px}
+.v2-dot{display:block;width:8px;height:8px;border-radius:50%;pointer-events:none}
+.v2-left{display:flex;align-items:center;gap:24px}
+.v2-logo{display:inline-flex;align-items:center;min-height:48px}
+.v2-logo img{height:24px;width:auto;display:block}
+.v2-bar{display:flex;justify-content:space-between;align-items:center;margin-top:0;padding:16px 80px 8px 64px;border-bottom:1px solid rgba(20,20,20,.12);font-family:'DM Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#515154}
+.v2-bar button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;gap:8px}
+.v2-scan{color:#141414!important}
+.v2-scan{gap:8px}
+.v2-cta{color:#0303FE;text-decoration:none}
+.v2-nav{display:flex;align-items:center;gap:16px}
+.v2-arrow{width:48px;justify-content:center;border-radius:10px!important;border:1px solid rgba(20,20,20,.15)!important;color:#141414!important;font-size:16px!important}
+.v2-count{color:#6E6E73}
+.v2-name{color:#141414;min-width:200px;text-align:center}
+.v2-panel{position:absolute;inset:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);padding:40px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px}
+.v2-ph{display:flex;justify-content:space-between;align-items:baseline}
+.v2-ph h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:40px;letter-spacing:-.02em;line-height:1.1}
+.v2-ph p{margin:8px 0 0;font-size:16px;color:#515154}
+.v2-close{font:500 15px 'DM Sans',sans-serif;border:1px solid rgba(20,20,20,.2);border-radius:10px;background:#fff;padding:0 16px;min-height:48px;cursor:pointer;color:#141414}
+.v2-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.v2-row{display:flex;align-items:center;gap:16px;width:100%;text-align:left;font:inherit;padding:16px;border-radius:16px;border:1px solid rgba(20,20,20,.06);cursor:pointer;color:#141414}
+.v2-row .n{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;color:#0303FE;width:24px}
+.v2-row .t{flex:1;font-size:17px}
+.v2-row .t small{display:block;font-size:13px;color:#8A8A8E;margin-top:0}
+.v2-row .a{font-size:18px;color:#141414}
+
+html,body{margin:0!important;height:100%!important;overflow:hidden;background:#FFFFFF!important}
+.v2-wrap{height:100svh!important;height:100dvh!important;width:var(--cw,1408px);padding:0!important;box-sizing:content-box!important}
+.v2-card{width:var(--cw,1408px)!important;height:calc(var(--cw,1408px)*0.5625)!important}
+.v2-dots{top:calc(var(--cw,1408px)*0.28125 + var(--bh,73px))!important}
+.v2-zoom{zoom:var(--z,.733333)!important}
+.v2-panel{overflow:auto}
+.v2-panel[hidden]{display:none!important}
+.v2-logo:focus-visible,.v2-x:focus-visible,.v2-bar button:focus-visible,.v2-row:focus-visible,.v2-close:focus-visible{outline:2px solid #0303FE;outline-offset:3px}
+.v2-row:hover{background:#F2F2F0!important}
+.v2-arrow:disabled{opacity:.35;cursor:default}
+.v2-stage{width:var(--cw,1408px);margin:0!important}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.v2-track{transition:none!important}}
+@media (max-width:1180px){.v2-dots{display:none!important}}
+@media (max-width:900px){.v2-disc{padding:16px!important}.v2-bar{padding:16px 80px 8px 16px!important}
+.v2-bar{flex-wrap:wrap;gap:8px 16px}.v2-name{min-width:0!important}.v2-list{grid-template-columns:1fr!important}.v2-panel{padding:24px!important}.v2-ph h2{font-size:28px!important}}
+@media (max-width:600px){
+.v2-disc{font-size:10px!important}.v2-bar{font-size:11px!important;letter-spacing:.08em!important}.v2-left{display:contents}.v2-logo{order:1}.v2-nav{order:2;gap:8px!important;margin-left:auto}.v2-scan{order:3;flex-basis:100%;display:block!important;text-align:left;padding:8px 0!important}.v2-name{display:none!important}.v2-count{display:inline!important}}
+/* phone: one column. Same words, same order, screens stacked; the page scrolls, arrows and side swipes change slides */
+@media (max-width:600px){
+html,body{overflow:auto!important;height:auto!important}
+.v2-wrap{height:auto!important;min-height:100dvh;width:100%!important}
+.v2-stage{width:100%!important}
+.v2-card{width:100%!important;height:auto!important;overflow:visible!important}
+.v2-zoom{zoom:1!important;width:100%!important;height:auto!important;overflow:visible!important}
+.v2-track{transform:none!important;transition:none!important}
+.v2-bar{position:fixed!important;top:0;left:0;right:0;z-index:6;background:#FFFFFF}
+.v2-stage{padding-top:var(--bh,104px)!important}
+.v2-x{position:fixed!important;z-index:7}
+.v2-track>section.sl{width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:32px 16px 40px!important;box-sizing:border-box}
+.v2-track>section.sl *:not(.ph *):not(.k *):not(.rc *){max-width:100%;box-sizing:border-box}
+.sl .split,.sl [class*="grid"]:not(.ph *):not(.k *):not(.rc *),.sl [class*="row"]:not(.ph *):not(.k *):not(.rc *),.sl [class*="cols"]:not(.ph *):not(.k *):not(.rc *){flex-direction:column!important;grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+.sl .split .col{max-width:none!important}
+.sl h1.xl{font-size:40px!important;line-height:44px!important}
+.sl h1:not(.ph *):not(.k *):not(.rc *){font-size:32px!important;line-height:38px!important}
+.sl h2:not(.ph *):not(.k *):not(.rc *),.sl h3:not(.ph *):not(.k *):not(.rc *){font-size:22px!important;line-height:30px!important}
+.sl .lead{font-size:20px!important;line-height:28px!important}
+.sl p:not(.ph *):not(.k *):not(.rc *),.sl li:not(.ph *):not(.k *):not(.rc *),.sl .col p:not(.ph *):not(.k *):not(.rc *){font-size:16px!important;line-height:24px!important}
+.sl .eb{font-size:12px!important;margin-bottom:16px!important}
+.sl .chain,.sl .g2,.sl .g3,.sl .g4,.sl .c2,.sl .drafts,.sl .cg{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-template-areas:none!important;gap:16px!important}
+.sl .chain>*,.sl .g2>*,.sl .c2>*,.sl .g3>*,.sl .g4>*,.sl .drafts>*,.sl .cg>*{grid-column:auto!important;grid-row:auto!important;min-width:0!important;width:auto!important}
+.sl .flow,.sl .two{flex-direction:column!important;align-items:center!important;gap:16px!important}
+.sl .fa{transform:rotate(90deg)}
+.sl .ph{zoom:.9;flex:none}
+.sl .co{position:static!important;width:auto!important;display:block!important;margin:16px 0 0!important;text-align:left!important}
+.sl .cd,.sl .cl,.sl .parrow{display:none!important}
+.sl .center{position:static!important;transform:none!important;inset:auto!important;display:flex!important;justify-content:center!important;margin:0 auto!important}
+.v2-panel{position:fixed!important}
+.v2-track>section.sl p.eb:not(.ph *):not(.k *):not(.rc *),.v2-track>section.sl .eb:not(.ph *):not(.k *):not(.rc *){font-size:12px!important;line-height:16px!important}
+.v2-track>section.sl h4:not(.ph *):not(.k *):not(.rc *),.v2-track>section.sl .quad>b{font-size:14px!important;line-height:20px!important}
+}
+</style><style>.hero-photo,img[src$="hero-portrait.png"],img[src$="contact-portrait.png"]{pointer-events:none}@media (hover:hover) and (pointer:fine){html,body,*,a,a *,button,button *,[role=button],label,summary{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 3 L27 12.5 L21.5 14 L25 16.5 L17.5 16.8 L21.5 26 L17.2 27.6 L13.2 18.6 L11.2 24 L9.4 19.8 L5.6 23.2 Z' fill='%23141414' stroke='%23FFFFFF' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='7.2' r='1.1' fill='%23FFFFFF'/%3E%3C/svg%3E") 3 3, auto}.hv-btn,.hv-btn *,.hv-link,.hv-link *{transition:background-color .2s ease,color .2s ease,border-color .2s ease}.hv-btn:not(:disabled):hover{background:#0303FE!important;border-color:#0303FE!important;color:#FFFFFF!important}.hv-btn:not(:disabled):hover *{color:#FFFFFF!important}.hv-link:hover,.hv-link:hover *{color:#0303FE!important}}.cmsg{transition:border-color .2s ease}.cmsg:hover{border-color:rgba(20,20,20,.18)!important}.cmsg:focus{border-color:#0303FE!important}.mail-fb{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(20,20,20,.12)}.mail-fb[hidden]{display:none}.mail-fb-t{margin:0;font-size:14px;color:#515154}.mail-fb-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.mail-fb-a{font-size:15px;color:#141414;margin-right:auto}.mail-fb button{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(20,20,20,.18);background:#FFFFFF;color:#141414;cursor:pointer}.mail-fb button:hover{background:#0303FE;border-color:#0303FE;color:#FFFFFF}</style>
+<script>(function(){function tag(){var skip='section.sl,[style*="border-radius: 52px"],[aria-label="Show the next photo"],.v2-dot';
+[].forEach.call(document.querySelectorAll('a,button,[role=button]'),function(e){if(e.closest(skip)||e.classList.contains('hv-btn')||e.classList.contains('hv-link'))return;
+var c=getComputedStyle(e),bg=c.backgroundColor,boxed=(bg&&bg!=='transparent'&&!/rgba\([^)]*,\s*0\)$/.test(bg))||parseFloat(c.borderTopWidth)>0;
+if(e.classList.contains('v2-row'))boxed=false;e.classList.add(boxed?'hv-btn':'hv-link')})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tag);else tag();setTimeout(tag,1500)})();</script>
+</head>
+<body>
+<div class="v2">
+<div class="v2-wrap">
+<nav aria-label="Close"><a class="v2-x" href="../../" aria-label="Close case study"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a></nav>
+<main id="main" class="v2-stage">
+<div class="v2-bar">
+<div class="v2-left"><a class="v2-logo" href="../../" aria-label="Yogesh Rathod, home"><img src="../../assets/logo-mark.svg" alt=""></a><button type="button" class="v2-scan">Short on time? <span class="v2-cta">Click for the quick scan</span></button></div>
+<div class="v2-nav"><span class="v2-count">01 / 25</span><button type="button" class="v2-arrow" id="v2-prev" aria-label="Previous slide">←</button><span class="v2-name">Intro</span><button type="button" class="v2-arrow" id="v2-next" aria-label="Next slide">→</button></div>
+</div><div class="v2-card" role="region" aria-roledescription="carousel" aria-label="Angio App case study">
+<div class="v2-zoom"><div class="v2-track">
+<section class="sl dark intro"><p class="eb">Case study · Angio App</p>
+<div class="introcard"><img src="img/logo.jpg" class="lg" alt="Angio App logo"><div><h1 class="xl">Angio App</h1>
+<p class="lead">Angio App helps cardiologists make an angiogram report in a few minutes. Report time went from <em class="hl">1.5 days to under 5 minutes</em>.</p>
+<h2>Responsibility :</h2><p>Understand Business Requirement, Ideation &amp; Wire-framing, Define Design Language, High-fidelity, pixel-perfect mock-ups, User Testing, Collaborate with engineering team.</p></div></div>
+<p class="muted bot">Yogesh Rathod</p></section>
+<section class="sl dark hero2"><div class="col"><h1 class="xl">Our <em class="hl">Hero</em></h1>
+<p class="who">- Dr Ramesh D. (Cardiologist)</p>
+<ul class="dash"><li>Performs angiography on heart patients.</li><li>Does 5+ angiographies a day.</li><li>Each one takes 45 minutes to 2 hours.</li></ul></div>
+<div class="bleed"><img src="img/surgery.jpg" class="" alt="Cardiologists performing a procedure"></div></section>
+<section class="sl dark grief"><figure><img src="img/grief.jpg" class="" alt="A woman grieving at a cemetery"><figcaption><h2>Patient died (Human Error)</h2>
+<ul class="dash"><li>Died while waiting for an angiography report.</li><li>Surgery could not happen in time.</li></ul></figcaption></figure></section>
+<section class="sl dark"><h1>Medical Error</h1><div class="mid narrow">
+<h2>Problem</h2><p>It took 6 to 36 hours to get a report after an angiography. Surgery got delayed, and a patient died.</p>
+<ul class="dash"><li>In India 5,20,00,000 patients are dying due to medical error (Like one we have).</li></ul></div></section>
+<section class="sl dark"><h1>Cardiac Surgeon</h1><div class="mid person">
+<div class="who2"><img src="img/shetty.jpg" class="av" alt="Portrait of Dr. Devi Prasad Shetty"><h2>Dr. Devi Prasad Shetty.</h2><p class="muted">Padma Bhushan · Padma Shri</p></div>
+<blockquote><p>You will be surprised to know that <b>every heart Hospital has a battalion of transcribers running from the Cath lab to consultants' office for dictation, correction, and final signature on Angio report which generally takes whole day.</b> In the process, quite a few hospitals, sometimes our own hospitals, discharge patients without the angiogram report. Imagine <b>what happens if this patient gets a heart attack at midnight after the angiogram</b> and there is no angiogram report to help the junior doctor in the emergency room to take decisions.</p></blockquote></div></section>
+<section class="sl dark flowsl"><h1>Going deeper into procedure</h1><div class="fl">
+<div class="lane"><span class="zl">Pre Procedure (25-35 min)</span><div class="steps"><div class="fb ">Patient arrived for angiography.</div><span class="fa" aria-hidden="true">→</span><div class="fb ">Prepare the patient for angiography</div><span class="fa sp"></span><div class="fb sp"></div><span class="fa sp"></span><div class="fb sp"></div><span class="fa sp"></span><div class="fb sp"></div><span class="fa sp"></span><div class="fb sp"></div></div></div>
+<div class="lane"><span class="zl">Procedure Time (45-90 min)</span><div class="steps"><div class="fb ">Insert catheter into main artery through the hand or leg.</div><span class="fa" aria-hidden="true">→</span><div class="fb ">Select heart section to start angiography report.</div><span class="fa" aria-hidden="true">→</span><div class="fb ">Insert dye in each heart section artery, so they can see through X-ray.</div><span class="fa" aria-hidden="true">→</span><div class="fb ">Check amount of dye flow on each arteries system sections.</div><span class="fa" aria-hidden="true">→</span><div class="fb ">Write all findings on piece of paper.</div><span class="fa sp"></span><div class="fb sp"></div></div></div>
+<div class="lane"><span class="zl">After Procedure (6-36 Hours)</span><div class="steps"><div class="fb ">Cardiologist provides finding paper to the typist.</div><span class="fa" aria-hidden="true">→</span><div class="fb ">The typist types the unusual findings into Word or other software; the rest is standard text.</div><span class="fa" aria-hidden="true">→</span><div class="fb ">Print out the report.</div><span class="fa" aria-hidden="true">→</span><div class="fb ">Verify and sign angiography report.</div><span class="fa" aria-hidden="true">→</span><div class="fb ">Provide hard copy to patient's Relatives.</div><span class="fa" aria-hidden="true">→</span><div class="fb end">Proceed for next procedure. <b>Angioplasty, Bypass Surgery, Medication.</b></div></div></div>
+</div></section>
+<section class="sl dark"><h1>Design Brief</h1><div class="mid narrow">
+<h2>Problem</h2><p>From the cardiologist's notes to a signed report took 6 to 36 hours. It was one of the main reasons surgery got delayed.</p>
+<h2>Challenge</h2><p>How might we cut the time to make an angiogram report, so the patient moves straight to the next step (medication, angioplasty or open bypass surgery)?</p></div></section>
+<section class="sl dark"><h1>Hypothesis</h1><div class="mid narrow"><p class="lead">If cardiologists can enter all findings and make the report in a phone app, the report will be ready much sooner.</p></div></section>
+<section class="sl dark"><div class="split"><div class="col"><h1>Idea-01</h1><p>A simple phone app where cardiologists type all their findings.</p></div><div class="panel"><div class="center"><img src="img/idea1.jpg" class="phone" alt="Idea 1: a form to type all findings"></div></div></div></section>
+<section class="sl dark"><div class="split"><div class="col"><h1>Idea-01</h1><p>A simple phone app where cardiologists type all their findings.</p><h2 class="red">Failed</h2><p>Cardiologists didn't like it.</p><ul class="dash"><li>Typing on a phone took longer than writing on paper.</li><li>They get only 10 minutes between patients.</li></ul></div><div class="panel"><div class="center"><img src="img/idea1.jpg" class="phone" alt="Idea 1: a form to type all findings"></div></div></div></section>
+<section class="sl dark"><div class="split"><div class="col"><h1>Idea-02</h1><p>Cardiologists write findings on paper and take a photo in the app. Machine learning reads the photo and fills in the report.</p></div><div class="panel"><div class="center"><img src="img/idea2.jpg" class="phone" alt="Idea 2: take a photo of the paper"></div></div></div></section>
+<section class="sl dark trio"><p class="eb">Idea-02</p><div class="three"><img src="img/idea2-a.jpg" class="phone" alt="Patient report sections"><img src="img/idea2-b.jpg" class="phone" alt="Take a photo screen"><img src="img/idea2-c.jpg" class="phone" alt="Recognised fields to check"></div></section>
+<section class="sl dark"><div class="split"><div class="col"><h1>Idea-02</h1><p>Cardiologists write findings on paper and take a photo in the app. Machine learning reads the photo and fills in the report.</p><h2 class="red">Failed again, this time in engineering</h2><ul class="dash"><li>The system couldn't read cardiologists' handwriting.</li><li>Every cardiologist writes findings their own way.</li></ul></div><div class="panel"><div class="center"><img src="img/handwriting.jpg" class="sheetimg" alt="A cardiologist's handwritten notes"></div></div></div></section>
+<section class="sl dark"><div class="split"><div class="col"><h1>Idea-02: Extension</h1><p>A printed sheet with set options. Cardiologists tick their answers, take a photo, and the app makes the report.</p></div><div class="panel"><div class="center"><img src="img/sheet.jpg" class="sheetimg" alt="A printed sheet with options to mark"></div></div></div></section>
+<section class="sl dark trio"><p class="eb">Idea-02: Extension</p><div class="three"><img src="img/ext-a.jpg" class="phone" alt="Patient report sections"><img src="img/ext-b.jpg" class="phone" alt="Scanning the marked sheet"><img src="img/ext-c.jpg" class="phone" alt="The scan, read sideways"></div></section>
+<section class="sl dark"><div class="split"><div class="col"><h1>Idea-02: Extension</h1><p>A printed sheet with set options. Cardiologists tick their answers, take a photo, and the app makes the report.</p><h2 class="red">Failed again</h2><ul class="dash"><li>Not every field fits a set option.</li><li>Some need free text, and the app couldn't read what doctors wrote.</li></ul></div><div class="panel"><div class="center"><img src="img/sheet.jpg" class="sheetimg" alt="A printed sheet with options to mark"></div></div></div></section>
+<section class="sl dark"><h1>Hope from failing</h1><div class="mid narrow c"><p class="big">The printed sheet still cut doctors' writing by <em class="hl">58%</em>.</p></div></section>
+<section class="sl dark"><div class="split"><div class="col"><h1>Idea-03</h1><p>Cardiologists tap an option for each question and type only the rest.</p></div><div class="panel"><div class="center"><img src="img/idea3.jpg" class="phone" alt="Idea 3: tap options, type the rest"></div></div></div></section>
+<section class="sl dark"><div class="split"><div class="col"><h1>Idea-03</h1><p>Cardiologists tap an option for each question and type only the rest.</p><h2 class="ok">This time it worked</h2><ul class="dash"><li>They entered all angiography findings in a few minutes.</li><li>But it still needed a lot of design work.</li></ul></div><div class="panel"><div class="center"><img src="img/idea3.jpg" class="phone" alt="Idea 3: tap options, type the rest"></div></div></div></section>
+<section class="sl dark"><h1>UX Improvement</h1><div class="mid narrow"><ul class="dash big2"><li>The navigation had to change.</li><li>A design language would make the app look and work the same everywhere.</li></ul></div></section>
+<section class="sl light lang"><h1>Design Language</h1><div class="langimg"><img src="img/language.jpg" class="" alt="Style guide pages: colours, type and components"></div></section>
+<section class="sl dark"><div class="split"><div class="col"><h1>Final Design</h1></div><div class="panel fin"><img src="img/final.jpg" class="finalimg" alt="Final design: patient list and report screens"></div></div></section>
+<section class="sl dark"><h1>Result</h1><div class="mid person">
+<div class="who2"><img src="img/shetty.jpg" class="av" alt="Portrait of Dr. Devi Prasad Shetty"><h2>Dr. Devi Prasad Shetty.</h2><p class="muted">Padma Bhushan · Padma Shri</p></div>
+<blockquote><p>Few days ago, I used the newly released Angio app for the first time, using my name as a dummy patient. <b>In my entire professional life, I have never used an EMR tool which was so intuitive, simple, young, and vibrant.</b> I think your team has got it right, this is what it takes to dazzle doctors.</p>
+<p>Today, with the Angio app, you have ensured that <b>angiogram gets reported soon after it is done and the reports can reach the entire team of doctors treating the patient, in real time,</b> dramatically changing the experience.</p></blockquote></div></section>
+<section class="sl dark"><div class="mid narrow c"><p class="big">The Angio App cut report time from <em class="hl">1.5 days to under 5 minutes</em>. Cardiologists at Narayana Health use it today.</p></div></section>
+<section class="sl dark"><div class="mid c"><h1 class="xl">Any questions?</h1><p><a class="ask" href="../../#contact">Ask me →</a></p></div></section>
+</div></div>
+<div class="v2-panel" role="dialog" aria-label="Quick scan" hidden>
+<div class="v2-ph"><div><h2>Quick scan</h2><p>The whole story in 9 steps. Pick one to jump there.</p></div><button type="button" class="v2-close">Close</button></div>
+<div class="v2-list">
+<button type="button" class="v2-row" data-go="0"><span class="n">01</span><span class="t">Intro<small>Slide 1</small></span><span class="a" aria-hidden="true">→</span></button>
+<button type="button" class="v2-row" data-go="1"><span class="n">02</span><span class="t">Our hero<small>Slides 2–3</small></span><span class="a" aria-hidden="true">→</span></button>
+<button type="button" class="v2-row" data-go="3"><span class="n">03</span><span class="t">The problem<small>Slides 4–6</small></span><span class="a" aria-hidden="true">→</span></button>
+<button type="button" class="v2-row" data-go="6"><span class="n">04</span><span class="t">Brief and hypothesis<small>Slides 7–8</small></span><span class="a" aria-hidden="true">→</span></button>
+<button type="button" class="v2-row" data-go="8"><span class="n">05</span><span class="t">Idea-01<small>Slides 9–10</small></span><span class="a" aria-hidden="true">→</span></button>
+<button type="button" class="v2-row" data-go="10"><span class="n">06</span><span class="t">Idea-02<small>Slides 11–16</small></span><span class="a" aria-hidden="true">→</span></button>
+<button type="button" class="v2-row" data-go="16"><span class="n">07</span><span class="t">Idea-03<small>Slides 17–19</small></span><span class="a" aria-hidden="true">→</span></button>
+<button type="button" class="v2-row" data-go="19"><span class="n">08</span><span class="t">UX improvement<small>Slides 20–22</small></span><span class="a" aria-hidden="true">→</span></button>
+<button type="button" class="v2-row" data-go="22"><span class="n">09</span><span class="t">Result<small>Slides 23–25</small></span><span class="a" aria-hidden="true">→</span></button>
+</div>
+</div>
+</div>
+<div class="v2-dots" aria-hidden="true"></div>
+<p id="v2-live" class="sr" aria-live="polite"></p>
+</main>
+<footer class="v2-disc"><b>Note</b>Patient names and details on the app screens are sample data.</footer>
+</div>
+</div>
+<script>
+(function(){
+var CH=[[1, "Intro"], [2, "Our hero"], [4, "The problem"], [7, "Brief and hypothesis"], [9, "Idea-01"], [11, "Idea-02"], [17, "Idea-03"], [20, "UX improvement"], [23, "Result"]], N=25, i=0, busy=false, quiet=null, lockUntil=0, lastAd=0;
+var $=function(s){return document.querySelector(s)};
+var root=document.documentElement, stage=$('.v2-stage'), track=$('.v2-track'), panel=$('.v2-panel'),
+    dotsEl=$('.v2-dots'), count=$('.v2-count'), name=$('.v2-name'), prev=$('#v2-prev'), next=$('#v2-next'),
+    live=$('#v2-live'), slides=track.querySelectorAll('section.sl');
+function chapterOf(j){var c=0;for(var k=0;k<CH.length;k++)if(j+1>=CH[k][0])c=k;return c}
+function pad(n){return(n<10?'0':'')+n}
+function fit(){
+  var availW=document.documentElement.clientWidth-32;
+  var top=stage.getBoundingClientRect().top, bar=$('.v2-bar').offsetHeight+4;
+  var disc=$('.v2-disc').offsetHeight, availH=window.innerHeight-top-bar-disc-16;
+  var w=Math.max(260,Math.min(availW,availH*16/9,2400));
+  root.style.setProperty('--cw',w+'px');root.style.setProperty('--bh',$('.v2-bar').offsetHeight+'px'); root.style.setProperty('--z',(w/1920).toFixed(5));
+}
+function render(){
+  track.style.transform='translateY('+(-i*1080)+'px)';
+  var nar=narrow();
+  for(var k=0;k<slides.length;k++){var off=!nar&&k!==i;slides[k].setAttribute('aria-hidden',off?'true':'false');slides[k].inert=off}
+  var c=chapterOf(i);
+  count.textContent=pad(i+1)+' / '+N; name.textContent=CH[c][1];
+  prev.disabled=i===0; next.disabled=i===N-1;
+  var start=Math.max(0,Math.min(N-5,i-2)), html='';
+  for(var d=start;d<start+5;d++){var far=Math.abs(d-i);
+    html+='<span class="v2-dot" style="background:'+(far===0?'#141414':far===1?'#6E6E73':'#C7C7CC')+'"></span>'}
+  dotsEl.innerHTML=html;
+  [].forEach.call(document.querySelectorAll('.v2-row'),function(r,k){r.style.background=k===c?'#F2F2F0':'#FFFFFF'});
+  live.textContent='Slide '+(i+1)+' of '+N+', '+CH[c][1];
+  try{history.replaceState(null,'','#slide-'+(i+1))}catch(e){}
+}
+function narrow(){return window.innerWidth<=600}
+function go(j){j=Math.max(0,Math.min(N-1,j)); if(j===i&&!narrow())return; i=j; render();
+  if(narrow()){var bh=$('.v2-bar').offsetHeight;window.scrollTo(0,slides[j].getBoundingClientRect().top+window.pageYOffset-bh)}}
+/* phones: all slides in one scroll; the counter follows the slide under the top bar */
+window.addEventListener('scroll',function(){if(!narrow())return;var y=$('.v2-bar').getBoundingClientRect().bottom+8,c=0;
+  for(var k=0;k<slides.length;k++){if(slides[k].getBoundingClientRect().top<=y)c=k;else break}
+  if(c!==i){i=c;render()}},{passive:true});
+function openScan(){panel.hidden=false; var f=panel.querySelector('.v2-row'); if(f)f.focus()}
+function closeScan(){panel.hidden=true}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-go]'); if(t){go(+t.getAttribute('data-go')); closeScan(); return}
+  if(e.target.closest('#v2-prev'))go(i-1); else if(e.target.closest('#v2-next'))go(i+1);
+  else if(e.target.closest('.v2-scan'))openScan(); else if(e.target.closest('.v2-close'))closeScan();
+});
+window.addEventListener('wheel',function(e){
+  if(!panel.hidden||window.innerWidth<=600)return;
+  e.preventDefault();
+  var d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX, now=Date.now(), ad=Math.abs(d);
+  clearTimeout(quiet); quiet=setTimeout(function(){busy=false},260);
+  /* a new flick: wheel was quiet, or the lock ran out and the delta jumps up again (not the inertia tail) */
+  if(busy&&!(now>lockUntil&&ad>lastAd*1.6&&ad>24)){lastAd=ad;return}
+  lastAd=ad; if(ad<4)return;
+  busy=true; lockUntil=now+700; go(i+(d>0?1:-1));
+},{passive:false});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&!panel.hidden){closeScan();return}
+  if(!panel.hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  var k=e.key;
+  if(k==='ArrowDown'||k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.shiftKey)){e.preventDefault();go(i+1)}
+  else if(k==='ArrowUp'||k==='ArrowLeft'||k==='PageUp'||(k===' '&&e.shiftKey)){e.preventDefault();go(i-1)}
+  else if(k==='Home'){e.preventDefault();go(0)} else if(k==='End'){e.preventDefault();go(N-1)}
+});
+var tx=0,ty=0;
+stage.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',function(e){if(!panel.hidden)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<40)return; if(narrow())return; var d=Math.abs(dx)>Math.abs(dy)?-dx:-dy; go(i+(d>0?1:-1))},{passive:true});
+var m=location.hash.match(/^#slide-(\d+)$/); if(m)i=Math.max(0,Math.min(N-1,(+m[1])-1));
+document.querySelectorAll('img:not([alt])').forEach(function(m){m.setAttribute('alt','')});fit(); render(); if(narrow()&&i>0)setTimeout(function(){go(i)},60);
+window.addEventListener('resize',fit);
+window.addEventListener('hashchange',function(){var m=location.hash.match(/^#slide-(\d+)$/);if(m)go((+m[1])-1)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>
