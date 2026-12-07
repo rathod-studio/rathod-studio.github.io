@@ -165,7 +165,7 @@ setTimeout(function(){if(!left&&document.hasFocus())panel(a)},1200)});
 <button type="button" onClick="{{ shuffle }}" aria-label="Show the next photo" style="font: inherit; position: relative; width: min(280px, 80vw); aspect-ratio: 4 / 5; border: 0; padding: 0; background: none; cursor: pointer;">
 <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: 14px; background: {{ deck.back2 }}; transform: rotate(-7deg) translate(-12px, 6px); box-shadow: 0 6px 18px rgba(20,20,20,0.08);"></span>
 <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: 14px; background: {{ deck.back1 }}; transform: rotate(5deg) translate(10px, 2px); box-shadow: 0 6px 18px rgba(20,20,20,0.08);"></span>
-<span style="position: absolute; inset: 0; border-radius: 14px; background: {{ deck.front }}; transform: rotate({{ deck.tilt }}); box-shadow: 0 18px 44px rgba(20,20,20,0.14); border: 10px solid #FFFFFF; border-bottom-width: 44px; box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; font-size: 13px; color: #515154;">Sample photo {{ deck.num }} of 4</span>
+<span style="position: absolute; inset: 0; border-radius: 14px; background: {{ deck.front }}; transform: rotate({{ deck.tilt }}); box-shadow: 0 18px 44px rgba(20,20,20,0.14); border: 10px solid #FFFFFF; border-bottom-width: 44px; box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; font-size: 13px; color: #515154;" role="img" aria-label="Photo {{ deck.num }} of 3"></span>
 </button>
 <p aria-live="polite" style="margin: 8px 0 0; text-align: center; font-size: 16px; color: #141414;">{{ deck.caption }}</p>
 <p style="margin: -16px 0 0; font-family: 'Caveat', cursive; font-weight: 500; font-size: clamp(20px, 2vw, 26px); color: #0303FE; transform: rotate(-4deg);">go on, shuffle me ↑</p>
@@ -227,18 +227,19 @@ class Component extends DCLogic {
   renderVals() {
     var self = this;
 
-    var photos = [
-      { front: '#E6E6E2', caption: '[Caption for photo 1]' },
-      { front: '#DCE6EE', caption: '[Caption for photo 2]' },
-      { front: '#EEE6DC', caption: '[Caption for photo 3]' },
-      { front: '#E4ECE0', caption: '[Caption for photo 4]' }
+    var PH = [
+      { img: 'assets/about/family-beach.jpg', caption: 'Beach trips with family. The little one runs the sandcastle team.' },
+      { img: 'assets/about/desk.jpg', caption: "My desk. Some days it's designs, weekend it's charts." },
+      { img: 'assets/about/movies.jpg', caption: 'Movie nights. Popcorn first, then a big debate about the ending.' }
     ];
-    var i = this.state.photo % photos.length;
-    var tilts = ['-1.5deg', '1.5deg', '-0.5deg', '2deg'];
+    var photos = PH.map(function (p) { return { front: '#E6E6E2 url(' + p.img + ') center / cover no-repeat', caption: p.caption }; });
+    var n = photos.length;
+    var i = this.state.photo % n;
+    var tilts = ['-1.5deg', '1.5deg', '-0.5deg'];
     var deck = {
       front: photos[i].front,
-      back1: photos[(i + 1) % 4].front,
-      back2: photos[(i + 2) % 4].front,
+      back1: photos[(i + 1) % n].front,
+      back2: photos[(i + 2) % n].front,
       caption: photos[i].caption,
       num: i + 1,
       tilt: tilts[i]
