@@ -51,7 +51,7 @@ window.addEventListener('blur',function(){left=true});document.addEventListener(
 function copy(txt,btn){function ok(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1600)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fb()})}else fb();
 function fb(){var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(t)}}
-function panel(a){var row=a.parentNode,box=row.parentNode.querySelector('.mail-fb');if(box){box.hidden=false;return}
+function panel(a){setTimeout(function(){window.dispatchEvent(new Event('resize'))},60);var row=a.parentNode,box=row.parentNode.querySelector('.mail-fb');if(box){box.hidden=false;return}
 box=document.createElement('div');box.className='mail-fb';box.setAttribute('role','status');
 box.innerHTML='<p class="mail-fb-t">No mail app opened? Copy these into any email.</p><div class="mail-fb-r"><span class="mail-fb-a">'+EMAIL+'</span><button type="button" data-copy="email">Copy email</button><button type="button" data-copy="msg">Copy message</button></div>';
 row.parentNode.insertBefore(box,row.nextSibling);
