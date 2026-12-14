@@ -130,7 +130,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let vw,vh,cams,phone,scale0;
 function camFor(i){ // i: state 0..N
  const aspect=vw/vh;
- if(i===0){let w,h;if(aspect>IW/IH){h=IH;w=h*aspect}else{w=IW;h=w/aspect}return{cx:IW/2,cy:IH/2,w}}
+ if(i===0){let w,h;if(aspect>IW/IH){w=IW;h=w/aspect}else{h=IH;w=h*aspect}return{cx:IW/2,cy:IH/2,w}}
  const s=stops[i-1];
  const w=vw>=900?576:(vw>=600?420:300), h=w/aspect;
  const fx=phone?.5:.28, fy=phone?.3:.5;
