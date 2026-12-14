@@ -338,7 +338,7 @@ body{font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 .pane.go{transition:transform 240ms cubic-bezier(.2,.7,.2,1)}
 [data-if][hidden]{display:none!important}
 .pane a.nw-btn{box-sizing:border-box}
-.sugg{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 0}
+.sugg{display:flex;flex-wrap:nowrap;gap:8px;margin:0 -16px;padding:16px 16px 8px;scroll-padding:0 16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sugg::-webkit-scrollbar{display:none}.sugg .nw-chip{flex:none;white-space:nowrap}
 .sres{margin:16px 4px 0;font-size:13px;line-height:18px;font-weight:600;color:var(--ink-muted)}
 .sres[hidden]{display:none}
 .sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0)}
