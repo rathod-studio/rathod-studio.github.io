@@ -66,8 +66,11 @@ h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-si
 .shot-view img{display:block;width:100%;height:auto}
 .nw-swipe{display:none;margin:0;font-size:13px;line-height:16px;color:#6E6E73;text-align:center}
 @media (hover:none) and (pointer:coarse){.nw-swipe{display:block}}
-.grid>.wd:nth-child(even){background:linear-gradient(180deg,#F2F2F0,#F2F2F0) padding-box,linear-gradient(330deg,rgba(20,20,20,.18),rgba(20,20,20,.05) 45%,rgba(3,3,254,.32)) border-box}
-.grid>.wd:nth-child(even) .wd-n{background:#F2F2F0}.grid>.wd:nth-child(even) .wd-steps li.on .wd-n{background:#141414}
+.wd{--bg:#FFFFFF;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(150deg,rgba(20,20,20,.18),rgba(20,20,20,.05) 45%,rgba(3,3,254,.32)) border-box}
+.grid>.wd:nth-child(even){--bg:#F2F2F0}
+.grid>.wd[data-ind=fintech]{--bg:#E8EEFB}.grid>.wd[data-ind=health]{--bg:#E3F4EC}.grid>.wd[data-ind=web]{--bg:#FBEFE3}
+.wd[data-ind] .wd-k,.wd[data-ind] .wd-d,.wd[data-ind] .wd-role,.wd[data-ind] .wd-note,.wd[data-ind] .wk-lab{color:#55555A}
+.wd .wd-n{background:var(--bg)}.wd .wd-steps li.on .wd-n{background:#141414}
 .card.sample{min-height:200px;border:2px dashed rgba(20,20,20,.16);border-radius:28px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
 .card.sample .smp{margin:0;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#515154}.card.sample .cs{margin:16px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:36px;color:#6E6E73}
 .empty{grid-column:1 / -1;margin:0;color:#515154}
@@ -103,7 +106,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <p id="aw-live" class="sr" aria-live="polite" style="margin:0;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
 <div class="grid">
-<article class="card wd proj" data-cat="Design">
+<article class="card wd proj" data-cat="Design" data-ind="fintech">
 <div class="phone-col"><div class="phone-stack"><p class="phone-note" aria-hidden="true">tap around, try search ↘</p><div class="iph" role="group" aria-label="Clickable demo of the Northwake bank app. Try searching for a transaction."><span class="btn-s" aria-hidden="true" style="left:-3px;top:118px;height:30px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="left:-3px;top:166px;height:56px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="left:-3px;top:232px;height:56px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="right:-3px;top:190px;height:86px;border-radius:0 2px 2px 0"></span><div class="shell"><div class="bez"><div class="scr"><span class="isl" aria-hidden="true"></span><div class="sb" aria-hidden="true"><span>9:41</span><span style="display:inline-flex;gap:5px;align-items:center"><svg width="17" height="11" viewBox="0 0 17 11" fill="#000"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="#000" opacity=".4"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="#000"/><rect x="21.5" y="3.5" width="1.5" height="4" rx="0.7" fill="#000" opacity=".4"/></svg></span></div><div class="nw-view"><iframe class="nw-demo" src="../assets/nw-demo/index.html" title="Northwake bank app demo" loading="lazy" tabindex="0"></iframe></div><span class="home" aria-hidden="true"></span></div></div></div></div><p class="nw-swipe">Swipe outside the phone to keep scrolling</p></div></div>
 <div>
 <p class="wk-lab"><span class="dot" aria-hidden="true"></span>Live · Transaction search for a top US bank</p>
@@ -114,7 +117,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </ol>
 <div class="wd-foot"><p class="wd-role"><b>My role:</b> Design lead. I owned the search, from first research to launch.</p><a class="btn" href="transaction-search/" aria-label="See how I solved transaction search">See how I solved it →</a></div>
 </div></article>
-<article class="card wd proj" data-cat="Design">
+<article class="card wd proj" data-cat="Design" data-ind="health">
 <div class="phone-col"><div class="phone-stack"><div class="iph" ><span class="btn-s" aria-hidden="true" style="left:-3px;top:118px;height:30px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="left:-3px;top:166px;height:56px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="left:-3px;top:232px;height:56px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="right:-3px;top:190px;height:86px;border-radius:0 2px 2px 0"></span><div class="shell"><div class="bez"><div class="scr"><span class="isl" aria-hidden="true"></span><div class="sb" aria-hidden="true"><span>9:41</span><span style="display:inline-flex;gap:5px;align-items:center"><svg width="17" height="11" viewBox="0 0 17 11" fill="#000"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="#000" opacity=".4"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="#000"/><rect x="21.5" y="3.5" width="1.5" height="4" rx="0.7" fill="#000" opacity=".4"/></svg></span></div><div class="shot-view"><img src="img/angio-screen.jpg" alt="Angio App patient list: each patient shows how much of the report is done."></div><span class="home" aria-hidden="true"></span></div></div></div></div></div></div>
 <div>
 <p class="wk-lab"><span class="dot" aria-hidden="true"></span>Live · Angio App for Narayana Health</p>
