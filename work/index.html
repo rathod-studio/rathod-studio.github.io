@@ -73,6 +73,22 @@ h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-si
 .grid>.wd[data-ind=fintech]{--bg:#F6F8FE}.grid>.wd[data-ind=health]{--bg:#F3FAF6}.grid>.wd[data-ind=web]{--bg:#FEF9F4}
 
 .wd .wd-n{background:var(--bg)}.wd .wd-steps li.on .wd-n{background:#141414}
+.more{padding:0 0 96px}
+.more-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 48px;flex-wrap:wrap;margin-bottom:40px;padding-top:64px;border-top:1px solid rgba(20,20,20,.08)}
+.more-head h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:48px;line-height:56px;letter-spacing:-.02em}
+.more-head p.sub{margin:0;max-width:360px;font-size:16px;line-height:24px;color:#6E6E73;font-weight:300}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.tile{display:flex;flex-direction:column;gap:16px;text-decoration:none;color:#141414;min-width:0}
+.tile[hidden]{display:none}
+.th{position:relative;display:block;aspect-ratio:800/626;border-radius:16px;overflow:hidden;background:#F2F2F0;box-shadow:inset 0 0 0 1px rgba(20,20,20,.08)}
+.th img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.th::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(20,20,20,.08);pointer-events:none}
+a.tile:hover .th img{transform:scale(1.03)}a.tile:hover .tt{color:#0303FE}
+.tt{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:18px;line-height:24px;font-weight:500;transition:color .2s}
+.tm{margin-top:-8px;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;color:#6E6E73}
+.soon-tag{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6E6E73;font-weight:400}
+@media (max-width:900px){.tg{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}.more-head h2{font-size:40px;line-height:48px}}
+@media (max-width:600px){.tg{grid-template-columns:1fr;gap:32px}.more-head{padding-top:48px;margin-bottom:32px}.more-head h2{font-size:32px;line-height:40px}.more{padding-bottom:64px}}
 .card.sample{min-height:200px;border:2px dashed rgba(20,20,20,.16);border-radius:28px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
 .card.sample .smp{margin:0;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#515154}.card.sample .cs{margin:16px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:36px;color:#6E6E73}
 .empty{grid-column:1 / -1;margin:0;color:#515154}
@@ -130,20 +146,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </ol>
 <div class="wd-foot"><p class="wd-role"><b>My role:</b> Research, ideas, design language, final screens and testing with doctors.</p><a class="btn" href="angio-app/" aria-label="See how I solved the Angio app">See how I solved it →</a></div>
 </div></article>
-<article class="card sample" data-cat="soon"><p class="smp">Coming soon</p><p class="cs">Being written up. Check back soon.</p></article>
 <p class="empty" hidden>No projects here yet. Try All.</p>
 </div>
+<section class="more" aria-labelledby="more-t">
+<div class="more-head"><div><p class="eb">More projects · 6</p><h2 id="more-t">Earlier work.</h2></div><p class="sub">Apps, websites and branding from my early design years.</p></div>
+<div class="tg">
+<div class="tile" data-cat="Design"><span class="th"><img src="img/thumbs/wuben.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">WuBen<span class="soon-tag">Soon</span></span><span class="tm">Design · Medicine app</span></div>
+<div class="tile" data-cat="Design"><span class="th"><img src="img/thumbs/alcheringa.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">Alcheringa<span class="soon-tag">Soon</span></span><span class="tm">Design · Festival app · 2017</span></div>
+<a class="tile" href="pane-website/" data-cat="Design &amp; develop"><span class="th"><img src="img/thumbs/pane.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">PANE website</span><span class="tm">Design &amp; develop · 2017</span></a>
+<div class="tile" data-cat="Design"><span class="th"><img src="img/thumbs/gsa.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">GSA<span class="soon-tag">Soon</span></span><span class="tm">Design · Web and mobile</span></div>
+<div class="tile" data-cat="Design"><span class="th"><img src="img/thumbs/mamta.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">MAMTA<span class="soon-tag">Soon</span></span><span class="tm">Design · Mother and child app</span></div>
+<div class="tile" data-cat="Graphic design"><span class="th"><img src="img/thumbs/wedding-sutras.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">Wedding Sutras<span class="soon-tag">Soon</span></span><span class="tm">Graphic design · Branding</span></div>
+</div>
+</section>
 </main>
 </div>
 <script>
 (function(){
 var grid=document.querySelector('.grid'),cards=[].slice.call(grid.querySelectorAll('.card')),btns=[].slice.call(document.querySelectorAll('.fbtn')),empty=grid.querySelector('.empty');
 function layout(){var vis=cards.filter(function(c){return !c.hidden});
-  if(empty)empty.hidden=vis.length>0;
-  var live=document.getElementById('aw-live');if(live){var f=btns.filter(function(b){return b.getAttribute('aria-pressed')==='true'})[0],real=vis.filter(function(c){return !c.classList.contains('sample')}).length,inn=f&&f.dataset.cat!=='all'?' in '+f.textContent:'';live.textContent=real?real+(real===1?' project':' projects')+inn:(f&&f.dataset.cat!=='all'?'Nothing in '+f.textContent+' yet. Coming soon.':'Coming soon.')}}
+  if(empty)empty.hidden=vis.length>0||document.querySelectorAll('.tile:not([hidden])').length>0;
+  var live=document.getElementById('aw-live');if(live){var f=btns.filter(function(b){return b.getAttribute('aria-pressed')==='true'})[0],real=vis.filter(function(c){return !c.classList.contains('sample')}).length+document.querySelectorAll('.tile:not([hidden])').length,inn=f&&f.dataset.cat!=='all'?' in '+f.textContent:'';live.textContent=real?real+(real===1?' project':' projects')+inn:(f&&f.dataset.cat!=='all'?'Nothing in '+f.textContent+' yet. Coming soon.':'Coming soon.')}}
 btns.forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.cat;
   btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-  var any=false;cards.forEach(function(card){if(card.dataset.cat==='soon')return;card.hidden=!(c==='all'||card.dataset.cat===c);if(!card.hidden)any=true});cards.forEach(function(card){if(card.dataset.cat==='soon')card.hidden=!(c==='all'||!any)});layout()})});
+  var any=false;cards.forEach(function(card){if(card.dataset.cat==='soon')return;card.hidden=!(c==='all'||card.dataset.cat===c);if(!card.hidden)any=true});cards.forEach(function(card){if(card.dataset.cat==='soon')card.hidden=!(c==='all'||!any)});document.querySelectorAll('.tile').forEach(function(t){t.hidden=!(c==='all'||t.dataset.cat===c)});layout()})});
 layout();
 })();
 </script>
