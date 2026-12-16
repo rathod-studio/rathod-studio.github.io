@@ -89,6 +89,37 @@ a.tile:hover .th img{transform:scale(1.03)}a.tile:hover .tt{color:#0303FE}
 .soon-tag{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6E6E73;font-weight:400}
 @media (max-width:900px){.tg{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}.more-head h2{font-size:40px;line-height:48px}}
 @media (max-width:600px){.tg{grid-template-columns:1fr;gap:32px}.more-head{padding-top:48px;margin-bottom:32px}.more-head h2{font-size:32px;line-height:40px}.more{padding-bottom:64px}}
+#pp{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.84);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .24s ease-out,visibility 0s linear .24s}
+#pp.open{opacity:1;visibility:visible;transition:opacity .24s ease-out}
+html.pp-lock,html.pp-lock body{overflow:hidden}
+#pp .pp-sheet{position:relative;width:1104px;max-width:calc(100% - 160px);margin:48px auto 0;background:#fff;border-radius:16px 16px 0 0;overflow:hidden;transform:translateY(40px);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+#pp.open .pp-sheet{transform:none}
+#pp .pp-prog{position:sticky;top:0;height:0;z-index:3}#pp .pp-prog i{position:absolute;left:0;top:0;height:3px;width:0;background:#0303FE}
+#pp .sl{display:block;width:100%;height:auto;background:#F2F2F0}
+#pp .pp-x{position:fixed;z-index:5;padding:0;display:flex;align-items:center;justify-content:center;top:16px;right:16px;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:32px;line-height:1;cursor:pointer}#pp .pp-x:hover{background:rgba(255,255,255,.12)}
+#pp .pp-nav{position:fixed;z-index:5;top:50%;right:16px;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center}#pp .pp-nav:hover{background:#0303FE}
+#pp .pp-end{padding:96px 64px 64px;text-align:center;border-top:1px solid rgba(20,20,20,.08)}
+#pp .pp-end h2{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:48px;line-height:56px;letter-spacing:-.01em}
+#pp .pp-l{margin:16px auto 0;max-width:560px;font-size:18px;line-height:28px;color:#6E6E73;font-weight:300}
+#pp .pp-cta{display:flex;justify-content:center;gap:16px;margin-top:32px}
+#pp .pb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 24px;border-radius:10px;font:500 16px 'DM Sans',sans-serif;text-decoration:none;border:1px solid #141414;white-space:nowrap}
+#pp .pb.k{background:#141414;color:#fff}#pp .pb.o{background:#fff;color:#141414;border-color:rgba(20,20,20,.2)}
+#pp .pp-more{margin-top:96px;text-align:left}
+#pp .pp-mg{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#pp .pp-mc{display:flex;gap:24px;align-items:center;padding:24px;border-radius:24px;background:#F2F2F0;text-decoration:none;color:inherit;min-height:200px}
+#pp .pp-mc img{width:96px;border-radius:16px;box-shadow:0 8px 24px rgba(20,20,20,.12)}
+#pp .pp-k2{margin:0 0 8px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6E6E73}
+#pp .pp-mc h3{margin:0;font-family:'Playfair Display',serif;font-weight:400;font-size:24px;line-height:32px}
+#pp .pp-go{margin:16px 0 0;font-size:15px;font-weight:500}
+#pp .pp-mc:hover .pp-go{color:#0303FE}
+#pill{position:fixed;z-index:60;left:50%;bottom:24px;transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .24s,transform .24s;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 16px;border-radius:999px;background:#fff;box-shadow:0 16px 40px rgba(20,20,20,.24),0 0 0 1px rgba(20,20,20,.06);white-space:nowrap}
+#pill.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#pill .pt{display:flex;flex-direction:column}#pill .pt b{font-weight:500;font-size:14px;line-height:16px}#pill .pt span{font-size:12px;line-height:16px;color:#6E6E73}
+#pill .pb{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;font:500 14px 'DM Sans',sans-serif;border-radius:999px;text-decoration:none;border:1px solid #141414;white-space:nowrap}#pill .pb.k{background:#141414;color:#fff}#pill .pb.o{background:#fff;color:#141414;border-color:rgba(20,20,20,.2)}
+@media (max-width:900px){#pp .pp-sheet{max-width:calc(100% - 48px)}#pp .pp-nav{top:auto;bottom:24px;margin:0}}
+@media (max-width:600px){#pp .pp-sheet{max-width:100%;margin-top:64px}#pp .pp-x{top:8px;right:8px}#pp .pp-nav{display:none}#pp .pp-end{padding:64px 24px 120px}#pp .pp-end h2{font-size:32px;line-height:40px}#pp .pp-l{font-size:16px;line-height:24px}#pp .pp-cta{flex-direction:column}#pp .pp-mg{grid-template-columns:1fr}#pp .pp-more{margin-top:64px}
+#pill{left:16px;right:16px;bottom:16px;transform:translateY(24px);border-radius:16px}#pill.on{transform:none}#pill .pt{flex:1;min-width:0}#pill .pt b{overflow:hidden;text-overflow:ellipsis}#pill .pb.o{display:none}}
+@media (prefers-reduced-motion:reduce){#pp,#pp .pp-sheet,#pill{transition:none!important}}
 .card.sample{min-height:200px;border:2px dashed rgba(20,20,20,.16);border-radius:28px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
 .card.sample .smp{margin:0;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#515154}.card.sample .cs{margin:16px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:36px;color:#6E6E73}
 .empty{grid-column:1 / -1;margin:0;color:#515154}
@@ -153,7 +184,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="tg">
 <div class="tile" data-cat="Design"><span class="th"><img src="img/thumbs/wuben.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">WuBen<span class="soon-tag">Soon</span></span><span class="tm">Design · Medicine app</span></div>
 <div class="tile" data-cat="Design"><span class="th"><img src="img/thumbs/alcheringa.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">Alcheringa<span class="soon-tag">Soon</span></span><span class="tm">Design · Festival app · 2017</span></div>
-<a class="tile" href="pane-website/" data-cat="Design &amp; develop"><span class="th"><img src="img/thumbs/pane.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">PANE website</span><span class="tm">Design &amp; develop · 2017</span></a>
+<a class="tile" href="#pane" data-open="pane" data-cat="Design &amp; develop"><span class="th"><img src="img/thumbs/pane.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">PANE website</span><span class="tm">Design &amp; develop · 2017</span></a>
 <div class="tile" data-cat="Design"><span class="th"><img src="img/thumbs/gsa.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">GSA<span class="soon-tag">Soon</span></span><span class="tm">Design · Web and mobile</span></div>
 <div class="tile" data-cat="Design"><span class="th"><img src="img/thumbs/mamta.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">MAMTA<span class="soon-tag">Soon</span></span><span class="tm">Design · Mother and child app</span></div>
 <div class="tile" data-cat="Graphic design"><span class="th"><img src="img/thumbs/wedding-sutras.jpg" alt="" loading="lazy" width="800" height="626"></span><span class="tt">Wedding Sutras<span class="soon-tag">Soon</span></span><span class="tm">Graphic design · Branding</span></div>
@@ -172,6 +203,50 @@ btns.forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.c
   var any=false;cards.forEach(function(card){if(card.dataset.cat==='soon')return;card.hidden=!(c==='all'||card.dataset.cat===c);if(!card.hidden)any=true});cards.forEach(function(card){if(card.dataset.cat==='soon')card.hidden=!(c==='all'||!any)});document.querySelectorAll('.tile').forEach(function(t){t.hidden=!(c==='all'||t.dataset.cat===c)});layout()})});
 layout();
 })();
+</script>
+<div id="pp" role="dialog" aria-modal="true" aria-labelledby="pp-t" tabindex="-1" aria-hidden="true">
+<button class="pp-x" type="button" aria-label="Close case study">×</button>
+<a class="pp-nav" href="transaction-search/" aria-label="Next case study: transaction search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+<main class="pp-sheet"><h1 id="pp-t" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0">PANE website: Physics Academy of the North East, by Yogesh Rathod</h1><div class="pp-prog" aria-hidden="true"><i></i></div>
+<img class="sl" data-src="pane-website/img/s01.jpg" alt="Introduction: Physics Academy of the North East website, May to July 2017" width="1104" height="1331">
+<img class="sl" data-src="pane-website/img/s02.jpg" alt="Why redesign, and my role" width="1104" height="664">
+<img class="sl" data-src="pane-website/img/s03.jpg" alt="Process and kick-off meeting: time-line, resources and budget" width="1104" height="1388">
+<img class="sl" data-src="pane-website/img/s04.jpg" alt="Micro-usability test of the old website" width="1104" height="1690">
+<img class="sl" data-src="pane-website/img/s05.jpg" alt="Competitive analysis of other associations" width="1104" height="623">
+<img class="sl" data-src="pane-website/img/s06.jpg" alt="User interview and affinity mapping" width="1104" height="1828">
+<img class="sl" data-src="pane-website/img/s07.jpg" alt="Personas: Nisan and Prof. Diva" width="1104" height="1104">
+<img class="sl" data-src="pane-website/img/s08.jpg" alt="Scenarios and requirements" width="1104" height="1708">
+<img class="sl" data-src="pane-website/img/s09.jpg" alt="Information architecture and wireframes" width="1104" height="2318">
+<img class="sl" data-src="pane-website/img/s10.jpg" alt="Design guidelines" width="1104" height="1169">
+<img class="sl" data-src="pane-website/img/s11.jpg" alt="Membership plans" width="1104" height="684">
+<img class="sl" data-src="pane-website/img/s12.webp" alt="Resources page with smart search (animation)" width="1104" height="766">
+<img class="sl" data-src="pane-website/img/s13.jpg" alt="Connect, suggestions and the member dashboard" width="1104" height="2137">
+<img class="sl" data-src="pane-website/img/s14.webp" alt="Development: the finished website (animation) and the tech used" width="1104" height="1156">
+<img class="sl" data-src="pane-website/img/s15.jpg" alt="Thank you for watching" width="1104" height="286">
+<section class="pp-end" aria-labelledby="pp-end-t">
+<p class="eb">Thanks for reading</p>
+<h2 id="pp-end-t">Want a website like this<br>for your team?</h2>
+<p class="pp-l">I designed and built PANE end to end, from research to launch. I’d love to hear what you’re building.</p>
+<div class="pp-cta"><a class="pb k" href="../#contact">Say hi →</a><a class="pb o" href="../assets/Yogesh-Rathod-Resume.pdf" target="_blank" rel="noopener">Grab my resume</a></div>
+<div class="pp-more"><p class="eb">More work</p><div class="pp-mg">
+<a class="pp-mc hv-link" href="transaction-search/"><img src="img/bank-phone.png" alt="" loading="lazy"><div><p class="pp-k2">Next · Transaction search</p><h3>You open the app to find one transaction. You can’t.</h3><p class="pp-go">See how I solved it →</p></div></a>
+<a class="pp-mc hv-link" href="angio-app/"><img src="img/angio-screen.jpg" alt="" loading="lazy"><div><p class="pp-k2">Angio App</p><h3>A heart report took 1.5 days. Surgery had to wait.</h3><p class="pp-go">See how I solved it →</p></div></a>
+</div></div>
+</section></main>
+</div>
+<div id="pill" aria-hidden="true"><div class="pt"><b>PANE website</b><span>Physics Academy of the North East</span></div><a class="pb o" href="../#contact" tabindex="-1">Say hi</a><a class="pb k" href="transaction-search/" tabindex="-1">Next case →</a></div>
+<script>
+(function(){var pp=document.getElementById('pp'),pill=document.getElementById('pill'),bar=pp.querySelector('.pp-prog i'),end=pp.querySelector('.pp-end'),last=null;
+function on(){var h=pp.scrollHeight-pp.clientHeight;bar.style.width=(h>0?pp.scrollTop/h*100:0)+'%';var e=end.getBoundingClientRect().top<pp.clientHeight*.8,v=pp.classList.contains('open')&&pp.scrollTop>480&&!e;pill.classList.toggle('on',v);pill.setAttribute('aria-hidden',v?'false':'true');[].forEach.call(pill.querySelectorAll('a'),function(a){a.tabIndex=v?0:-1})}
+function load(){[].forEach.call(pp.querySelectorAll('img[data-src]'),function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})}
+function open(push){load();last=document.activeElement;pp.classList.add('open');pp.setAttribute('aria-hidden','false');document.documentElement.classList.add('pp-lock');pp.scrollTop=0;pp.focus();if(push&&location.hash!=='#pane')history.pushState(null,'','#pane');on()}
+function close(){pp.classList.remove('open');pp.setAttribute('aria-hidden','true');document.documentElement.classList.remove('pp-lock');pill.classList.remove('on');if(location.hash==='#pane')history.pushState(null,'',location.pathname);if(last)last.focus()}
+pp.addEventListener('scroll',on,{passive:true});
+pp.querySelector('.pp-x').onclick=close;pp.addEventListener('click',function(e){if(e.target===pp)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pp.classList.contains('open'))close()});
+[].forEach.call(document.querySelectorAll('[data-open="pane"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(true)})});
+window.addEventListener('popstate',function(){location.hash==='#pane'?open(false):close()});
+if(location.hash==='#pane')open(false);})();
 </script>
 </body>
 </html>
