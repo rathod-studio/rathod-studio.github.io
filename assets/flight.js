@@ -1,7 +1,7 @@
 /* One continuous particle system (desktop only).
    Home: the particles are the portrait. Scroll to Latest work: they take off as a murmuring
    flock and land as the "Latest work." title. Then the same particles become "About me.",
-   and finally "Contact me." plus the Contact portrait. Scroll back up and they fly back.
+   and finally "Contact me.". Scroll back up and they fly back.
    The mouse scatters them wherever they are ("wave at me"). */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -56,12 +56,12 @@
   function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.random() * (k + 1) | 0, t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
 
   function setup() {
-    var heroImg = document.querySelector('img[src$="hero-portrait.png"]'), conImg = document.querySelector('img[src$="contact-portrait.png"]');
+    var heroImg = document.querySelector('img[src$="hero-portrait.png"]');
     var shapes = [
       portrait(heroImg, folds[0], function (u, v) { return ramp(v, 0.94, 0.62) * ramp(u, 0.24, 0.48); }),
       words(document.getElementById('work-title'), folds[1]),
       words(document.getElementById('about-title'), folds[2]),
-      words(document.getElementById('contact-title'), folds[3]).concat(portrait(conImg, folds[3], function (u, v) { return ramp(v, 0.96, 0.62); }))
+      words(document.getElementById('contact-title'), folds[3])
     ];
     n = 0; shapes.forEach(function (s) { n = Math.max(n, s.length); }); n = Math.min(n, MAXP);
     S = shapes.map(function (pts) {
