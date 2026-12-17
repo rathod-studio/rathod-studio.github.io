@@ -129,7 +129,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #0303FE;outline-offset:3p
 .wd{display:flex;flex-direction:column;align-items:stretch;padding:32px 24px 24px;gap:32px;border-radius:24px}.wd>.phone-col{order:-1}.iph{zoom:.82}.wd-steps li{grid-template-columns:32px minmax(0,1fr);column-gap:16px}.wd-n{width:32px;height:32px;font-size:12px}.wd-steps li:not(:last-child)::before{left:15px;top:32px}.wd-k{line-height:32px}.wd-foot{flex-direction:column;align-items:stretch;gap:16px}.wd-foot .btn{order:1}.wd-role{max-width:none}.phone-note{font-size:20px}.grid{gap:24px}.card.sample{border-radius:24px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .pp .pp-vid{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#141414}
-.pp .pp-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pp .pp-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.pp .pp-vid video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#fff}
 .pp .pp-vid.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;text-align:center;padding:24px}
 .pp .pp-vid.ph .k{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.64)}
 .pp .pp-vid.ph .play{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.12)}
@@ -254,6 +254,7 @@ layout();
 <img class="sl" loading="lazy" decoding="async" data-src="wuben-app/img/s10.jpg" alt="Giver's side: chat, confirm the medicines were collected, thank you" width="1104" height="921">
 <img class="sl" loading="lazy" decoding="async" data-src="wuben-app/img/s11.jpg" alt="Listing new medicine: add medicine, quantity and expiry, done" width="1104" height="1238">
 <img class="sl" loading="lazy" decoding="async" data-src="wuben-app/img/s12.jpg" alt="WuBen screens and the home screen on an iPhone" width="1104" height="1956">
+<div class="pp-vid"><video controls playsinline preload="none" poster="wuben-app/img/video-poster.jpg" aria-label="WuBen app video, OzCHI 24 hour design challenge"><source src="wuben-app/wuben-ozchi.mp4" type="video/mp4"></video></div>
 <section class="pp-end" aria-labelledby="pp-wub-end-t">
 <p class="eb">Thanks for reading</p>
 <h2 id="pp-wub-end-t">Big idea,<br>short clock?</h2>
@@ -336,7 +337,7 @@ function parts(pp){return {pp:pp,pill:document.querySelector('.pill[data-for="'+
 function on(c){var pp=c.pp,h=pp.scrollHeight-pp.clientHeight;c.bar.style.width=(h>0?pp.scrollTop/h*100:0)+'%';var e=c.end.getBoundingClientRect().top<pp.clientHeight*.8,v=pp.classList.contains('open')&&pp.scrollTop>480&&!e;c.pill.classList.toggle('on',v);c.pill.setAttribute('aria-hidden',v?'false':'true');[].forEach.call(c.pill.querySelectorAll('a'),function(a){a.tabIndex=v?0:-1})}
 function load(pp){[].forEach.call(pp.querySelectorAll('[data-src]'),function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})}
 function open(c,push){if(cur&&cur!==c)close(true);load(c.pp);if(!cur)last=document.activeElement;cur=c;c.pp.classList.add('open');c.pp.setAttribute('aria-hidden','false');document.documentElement.classList.add('pp-lock');c.pp.scrollTop=0;c.pp.focus();var hs='#'+c.pp.dataset.hash;if(push&&location.hash!==hs)history.pushState(null,'',hs);on(c)}
-function close(silent){var c=cur;if(!c)return;cur=null;c.pp.classList.remove('open');c.pp.setAttribute('aria-hidden','true');document.documentElement.classList.remove('pp-lock');c.pill.classList.remove('on');[].forEach.call(c.pp.querySelectorAll('iframe[src]'),function(f){f.src=f.src});if(silent)return;if(location.hash==='#'+c.pp.dataset.hash)history.pushState(null,'',location.pathname);if(last)last.focus()}
+function close(silent){var c=cur;if(!c)return;cur=null;c.pp.classList.remove('open');c.pp.setAttribute('aria-hidden','true');document.documentElement.classList.remove('pp-lock');c.pill.classList.remove('on');[].forEach.call(c.pp.querySelectorAll('iframe[src]'),function(f){f.src=f.src});[].forEach.call(c.pp.querySelectorAll('video'),function(v){v.pause()});if(silent)return;if(location.hash==='#'+c.pp.dataset.hash)history.pushState(null,'',location.pathname);if(last)last.focus()}
 var all={};[].forEach.call(document.querySelectorAll('.pp[data-hash]'),function(pp){var c=parts(pp);all[pp.dataset.hash]=c;
 pp.addEventListener('scroll',function(){on(c)},{passive:true});
 pp.querySelector('.pp-x').onclick=function(){close()};pp.addEventListener('click',function(e){if(e.target===pp)close()});
