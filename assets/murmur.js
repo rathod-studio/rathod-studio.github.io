@@ -4,7 +4,7 @@
 (function () {
   var btn = document.querySelector('.snd-btn');
   if (!btn || !(window.AudioContext || window.webkitAudioContext)) { if (btn) btn.hidden = true; return; }
-  var KEY = 'flockSound', ac = null, master, whoosh, whooshF, flut, flutF, on = false;
+  var KEY = 'flockSound', ac = null, master, whoosh, whooshF, flut, flutF, chat, beats = [], on = false;
   var lastY = window.scrollY, speed = 0, raf = 0, lastT = 0, mv = 0, mSpeed = 0, mx = 0, my = 0;
   window.addEventListener('mousemove', function (e) { mv += Math.hypot(e.clientX - mx, e.clientY - my); mx = e.clientX; my = e.clientY; }, { passive: true });
 
@@ -31,16 +31,32 @@
     whoosh = ac.createGain(); whoosh.gain.value = 0;
     src(ac, buf).connect(whooshF); whooshF.connect(whoosh); whoosh.connect(master);
     // flutter: many small wings = high band noise, chopped by a few fast, uneven beats
-    flutF = ac.createBiquadFilter(); flutF.type = 'bandpass'; flutF.frequency.value = 2600; flutF.Q.value = 0.9;
+    flutF = ac.createBiquadFilter(); flutF.type = 'bandpass'; flutF.frequency.value = 1600; flutF.Q.value = 0.5;
     flut = ac.createGain(); flut.gain.value = 0; flutF.connect(flut); flut.connect(master);
-    [13, 17.5, 21, 26.5].forEach(function (hz, i) {
-      var g = ac.createGain(); g.gain.value = 0.25;
-      var lfo = ac.createOscillator(); lfo.type = 'triangle'; lfo.frequency.value = hz;
-      var depth = ac.createGain(); depth.gain.value = 0.25; lfo.connect(depth); depth.connect(g.gain); lfo.start();
-      var p = ac.createStereoPanner ? ac.createStereoPanner() : null;
-      var s = src(ac, buf); s.playbackRate.value = 0.9 + i * 0.07;
-      if (p) { p.pan.value = [-0.5, 0.4, -0.2, 0.6][i]; s.connect(g); g.connect(p); p.connect(flutF); } else { s.connect(g); g.connect(flutF); }
-    });
+    // a flock = thousands of wings: 8 noise voices, each chopped by a beat that drifts, spread left to right
+    beats = [];
+    for (var i = 0; i < 8; i++) {
+      var g = ac.createGain(); g.gain.value = 0.2;
+      var lfo = ac.createOscillator(); lfo.type = 'triangle'; lfo.frequency.value = 9 + i * 3.7;
+      var depth = ac.createGain(); depth.gain.value = 0.2; lfo.connect(depth); depth.connect(g.gain); lfo.start();
+      beats.push(lfo);
+      var s0 = src(ac, buf); s0.playbackRate.value = 0.8 + i * 0.06; s0.connect(g);
+      if (ac.createStereoPanner) { var p = ac.createStereoPanner(); p.pan.value = -0.7 + i * 0.2; g.connect(p); p.connect(flutF); } else g.connect(flutF);
+    }
+    // slow swell, like the flock turning
+    var swell = ac.createGain(); swell.gain.value = 0.75; master.disconnect(); master.connect(swell); swell.connect(ac.destination);
+    var sw = ac.createOscillator(); sw.frequency.value = 0.35; var swd = ac.createGain(); swd.gain.value = 0.25;
+    sw.connect(swd); swd.connect(swell.gain); sw.start();
+    chat = ac.createGain(); chat.gain.value = 0.05; chat.connect(master);
+  }
+
+  // a soft starling chirp: a short whistle that slides up or down
+  function chirp(level) {
+    var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), f = 2800 + Math.random() * 2600, d = 0.04 + Math.random() * 0.07;
+    o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * (Math.random() < 0.5 ? 0.7 : 1.35), t + d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    if (ac.createStereoPanner) { var p = ac.createStereoPanner(); p.pan.value = Math.random() * 1.6 - 0.8; g.connect(p); p.connect(chat); } else g.connect(chat);
+    o.connect(g); o.start(t); o.stop(t + d + 0.02);
   }
 
   function tick(now) {
@@ -53,9 +69,13 @@
     // flutter only while the pointer moves through the particles
     mSpeed += (Math.min(mv / dt, 2500) - mSpeed) * Math.min(1, dt * 8); mv = 0;
     var hov = (fl.hover || 0) > 40 ? Math.min(1, mSpeed / 1200) : 0;
-    whoosh.gain.setTargetAtTime(sw * 0.5, t, 0.12);
+    whoosh.gain.setTargetAtTime(sw * 0.55, t, 0.12);
     whooshF.frequency.setTargetAtTime(380 + sw * 700, t, 0.2);
     flut.gain.setTargetAtTime(hov * 0.32 + sw * 0.12, t, hov > 0 ? 0.05 : 0.25);
+    // wings beat faster when the flock is busy; chatter comes and goes with it
+    var busy = Math.max(sw, hov);
+    for (var i = 0; i < beats.length; i++) beats[i].frequency.setTargetAtTime((9 + i * 3.7) * (1 + busy * 0.6) + Math.sin(now / 900 + i) * 1.5, t, 0.3);
+    if (Math.random() < busy * 0.35) chirp(0.2 + Math.random() * 0.4);
   }
 
   function set(v) {
