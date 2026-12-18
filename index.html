@@ -167,6 +167,7 @@ setTimeout(function(){if(!left&&document.hasFocus())panel(a)},1200)});
 
 @media (min-width:901px) and (max-height:820px){.hero-b .hero-left{padding-top:0}}
 @media (min-width:601px) and (max-width:900px){.hero-b .hero-photo{display:none!important}}
+.snd-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:10px;border:1px solid rgba(20,20,20,.2);background:#FFFFFF;color:#141414;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}.snd-btn .snd-on,.snd-btn[aria-pressed=true] .snd-off{display:none}.snd-btn[aria-pressed=true] .snd-on{display:block}.snd-btn[aria-pressed=true]{color:#0303FE;border-color:#0303FE}@media (hover:hover) and (pointer:fine){.snd-btn:hover{background:#0303FE;border-color:#0303FE;color:#FFFFFF}}@media (max-width:900px){.snd-btn{display:none!important}}
 </style>
 </head>
 <body>
@@ -182,6 +183,7 @@ setTimeout(function(){if(!left&&document.hasFocus())panel(a)},1200)});
 <a href="#top" aria-label="Yogesh Rathod, home" style="justify-self: start; display: inline-flex; align-items: center; min-height: 44px;"><img src="assets/logo-mark.svg" alt="" style="height: 26px; width: auto; display: block;"></a>
 <nav class="site-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0 round(clamp(16px, 2.6vw, 40px), 8px);"><a href="#top" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #0303FE; text-decoration: none;">Home</a><a href="#work" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #141414; text-decoration: none;">Work</a><a href="#about" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #141414; text-decoration: none;">About</a></nav>
 <div style="justify-self: end; display: flex; align-items: center; gap: 8px;">
+<button type="button" class="snd-btn" aria-pressed="false" aria-label="Turn flock sound on" title="Sound off"><svg class="snd-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="snd-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
 <a class="hdr-sayhi" href="#contact" style="white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; border-radius: 10px; border: 1px solid rgba(20,20,20,0.2); font-size: 15px; font-weight: 500; color: #141414; text-decoration: none;">Say hi</a>
 <a href="assets/Yogesh-Rathod-Resume.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 24px; border-radius: 10px; font-size: 15px; font-weight: 500; color: #FFFFFF; text-decoration: none; background: #141414; white-space: nowrap;"><span class="hide-sm">Grab my resume</span><span class="show-sm">Resume</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"></path><path d="M6 11l6 6 6-6"></path><path d="M5 20h14"></path></svg></a>
 </div>
@@ -320,6 +322,7 @@ setTimeout(function(){if(!left&&document.hasFocus())panel(a)},1200)});
 </template>
 <script src="assets/dc.js"></script>
 <script src="assets/flight.js" defer></script>
+<script src="assets/murmur.js" defer></script>
 <script src="assets/smooth.js" defer></script>
 <script src="assets/parallax.js" defer></script>
 <script>

@@ -147,7 +147,7 @@
     var rate = flying ? 8 : t0 && now - t0 < 1400 ? 0.8 + 4.5 * intro : 8;
     var pull = 1 - Math.exp(-dt * rate), fr = dt * 60, keep = Math.exp(-dt * 7);
     var mx = mouse.x, my = mouse.y, R = 90, R2 = R * R;
-    buf.fill(0); var sz = Math.max(1, Math.ceil(STEP * dpr));
+    buf.fill(0); var sz = Math.max(1, Math.ceil(STEP * dpr)); var hv = 0;
     for (var k = 0; k < n; k++) {
       var qq = clamp((lq - lag[k]) / (1 - 0.33)), gx, gy, w = 0, w2 = 0;
       var Hx = Ax0 + A.x[k] + w, Hy = Ay0 + A.y[k] + w2, Tx = Bx0 + B.x[k] + w, Ty = By0 + B.y[k] + w2;
@@ -163,7 +163,7 @@
         gx += (Tx - gx) * land; gy += (Ty - gy) * land;
       }
       var dx = px[k] - mx, dy = py[k] - my, d2 = dx * dx + dy * dy;
-      if (d2 < R2 && !reduce) { var dd = Math.sqrt(d2) || 1, f = (1 - dd / R) * 1.2 * fr; vx[k] += dx / dd * f; vy[k] += dy / dd * f; }
+      if (d2 < R2 && !reduce) { hv++; var dd = Math.sqrt(d2) || 1, f = (1 - dd / R) * 1.2 * fr; vx[k] += dx / dd * f; vy[k] += dy / dd * f; }
       px[k] += vx[k] * fr; py[k] += vy[k] * fr; vx[k] *= keep; vy[k] *= keep;
       px[k] += (gx - px[k]) * pull; py[k] += (gy - py[k]) * pull;
       var X = px[k] - sx, Y = py[k] - sy;
@@ -176,6 +176,7 @@
       for (var yy = 0, o = iy * BW + ix; yy < sz; yy++, o += BW) for (var xx = 0; xx < sz; xx++) buf[o + xx] = col;
     }
     ctx.putImageData(img, 0, 0);
+    window.__flock = { hover: hv, flying: flying };
   }
 
   function start() {
