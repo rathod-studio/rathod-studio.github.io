@@ -1,96 +1,99 @@
-/* Flock sound: a soft starling murmuration made with Web Audio (no sound files).
-   Off by default. The header button turns it on (browsers only allow audio after a click).
-   Scrolling and the particle flights raise a low whoosh; hovering the particles adds wing flutter. */
+/* Flock sound: a calm, original soundscape made with Web Audio (no sound files).
+   A soft pad drifts through four chords in B major; scrolling swells it and lets the
+   flock's wings rush past; moving the pointer through the particles plays gentle chimes.
+   Off by default: the header button turns it on (browsers only allow audio after a click). */
 (function () {
   var btn = document.querySelector('.snd-btn');
   if (!btn || !(window.AudioContext || window.webkitAudioContext)) { if (btn) btn.hidden = true; return; }
-  var KEY = 'flockSound', ac = null, master, whoosh, whooshF, flut, flutF, chat, beats = [], on = false;
-  var lastY = window.scrollY, speed = 0, raf = 0, lastT = 0, mv = 0, mSpeed = 0, mx = 0, my = 0;
+  var ac = null, master, padBus, padF, padVoices = [], wind, windF, verb, on = false;
+  var raf = 0, lastT = 0, lastY = window.scrollY, speed = 0, act = 0;
+  var mv = 0, mSpeed = 0, mx = 0, my = 0, nextChime = 0, chord = 0, nextChord = 0;
+  // B major: B, F#, G#m, E (I, V, vi, IV), as frequencies
+  var CHORDS = [[123.47, 185.0, 246.94, 311.13], [92.5, 138.59, 185.0, 233.08], [103.83, 155.56, 207.65, 246.94], [82.41, 123.47, 164.81, 207.65]];
+  var PENTA = [493.88, 554.37, 622.25, 739.99, 830.61, 987.77, 1108.73, 1244.51]; // B major pentatonic, high
   window.addEventListener('mousemove', function (e) { mv += Math.hypot(e.clientX - mx, e.clientY - my); mx = e.clientX; my = e.clientY; }, { passive: true });
 
-  function noiseBuffer(ctx) {
-    // pink-ish noise, 4 s, looped
-    var len = ctx.sampleRate * 4, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
-    var b0 = 0, b1 = 0, b2 = 0;
-    for (var i = 0; i < len; i++) {
-      var w = Math.random() * 2 - 1;
-      b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.95 * b2 + w * 0.048;
-      d[i] = (b0 + b1 + b2 + w * 0.02) * 0.9;
-    }
+  function noise(len) {
+    var b = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = b.getChannelData(0), l = 0;
+    for (var i = 0; i < d.length; i++) { l = 0.97 * l + (Math.random() * 2 - 1) * 0.12; d[i] = l; }
     return b;
   }
-  function src(ctx, buf) { var s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.loopStart = Math.random(); s.start(0, Math.random() * 3); return s; }
+  function reverb(sec) {
+    var len = ac.sampleRate * sec, b = ac.createBuffer(2, len, ac.sampleRate);
+    for (var c = 0; c < 2; c++) { var d = b.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    var v = ac.createConvolver(); v.buffer = b; return v;
+  }
 
   function build() {
     var C = window.AudioContext || window.webkitAudioContext;
     ac = new C();
-    var buf = noiseBuffer(ac);
     master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
-    // whoosh: low band of wind, swells with scroll speed and flights
-    whooshF = ac.createBiquadFilter(); whooshF.type = 'bandpass'; whooshF.frequency.value = 500; whooshF.Q.value = 0.7;
-    whoosh = ac.createGain(); whoosh.gain.value = 0;
-    src(ac, buf).connect(whooshF); whooshF.connect(whoosh); whoosh.connect(master);
-    // flutter: many small wings = high band noise, chopped by a few fast, uneven beats
-    flutF = ac.createBiquadFilter(); flutF.type = 'bandpass'; flutF.frequency.value = 1600; flutF.Q.value = 0.5;
-    flut = ac.createGain(); flut.gain.value = 0; flutF.connect(flut); flut.connect(master);
-    // a flock = thousands of wings: 8 noise voices, each chopped by a beat that drifts, spread left to right
-    beats = [];
-    for (var i = 0; i < 8; i++) {
-      var g = ac.createGain(); g.gain.value = 0.2;
-      var lfo = ac.createOscillator(); lfo.type = 'triangle'; lfo.frequency.value = 9 + i * 3.7;
-      var depth = ac.createGain(); depth.gain.value = 0.2; lfo.connect(depth); depth.connect(g.gain); lfo.start();
-      beats.push(lfo);
-      var s0 = src(ac, buf); s0.playbackRate.value = 0.8 + i * 0.06; s0.connect(g);
-      if (ac.createStereoPanner) { var p = ac.createStereoPanner(); p.pan.value = -0.7 + i * 0.2; g.connect(p); p.connect(flutF); } else g.connect(flutF);
+    verb = reverb(3.5); var wet = ac.createGain(); wet.gain.value = 0.55; verb.connect(wet); wet.connect(master);
+    // pad: 4 notes, each two soft detuned oscillators, through a lowpass that opens as you scroll
+    padF = ac.createBiquadFilter(); padF.type = 'lowpass'; padF.frequency.value = 500; padF.Q.value = 0.4;
+    padBus = ac.createGain(); padBus.gain.value = 0;
+    padF.connect(padBus); padBus.connect(master); padBus.connect(verb);
+    for (var i = 0; i < 4; i++) {
+      var g = ac.createGain(); g.gain.value = 0.06; g.connect(padF);
+      var a = ac.createOscillator(), b = ac.createOscillator();
+      a.type = 'triangle'; b.type = 'sawtooth'; a.detune.value = -6; b.detune.value = 7;
+      var bg = ac.createGain(); bg.gain.value = 0.25; b.connect(bg); bg.connect(g); a.connect(g);
+      a.frequency.value = b.frequency.value = CHORDS[0][i]; a.start(); b.start();
+      padVoices.push([a, b]);
     }
-    // slow swell, like the flock turning
-    var swell = ac.createGain(); swell.gain.value = 0.75; master.disconnect(); master.connect(swell); swell.connect(ac.destination);
-    var sw = ac.createOscillator(); sw.frequency.value = 0.35; var swd = ac.createGain(); swd.gain.value = 0.25;
-    sw.connect(swd); swd.connect(swell.gain); sw.start();
-    chat = ac.createGain(); chat.gain.value = 0.05; chat.connect(master);
+    // wings: a soft rush of filtered noise, only while the flock moves
+    var n = ac.createBufferSource(); n.buffer = noise(4); n.loop = true; n.start();
+    windF = ac.createBiquadFilter(); windF.type = 'bandpass'; windF.frequency.value = 900; windF.Q.value = 0.6;
+    wind = ac.createGain(); wind.gain.value = 0;
+    n.connect(windF); windF.connect(wind); wind.connect(master); wind.connect(verb);
   }
 
-  // a soft starling chirp: a short whistle that slides up or down
-  function chirp(level) {
-    var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), f = 2800 + Math.random() * 2600, d = 0.04 + Math.random() * 0.07;
-    o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * (Math.random() < 0.5 ? 0.7 : 1.35), t + d);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-    if (ac.createStereoPanner) { var p = ac.createStereoPanner(); p.pan.value = Math.random() * 1.6 - 0.8; g.connect(p); p.connect(chat); } else g.connect(chat);
-    o.connect(g); o.start(t); o.stop(t + d + 0.02);
+  function setChord(k, t) {
+    for (var i = 0; i < 4; i++) for (var j = 0; j < 2; j++) padVoices[i][j].frequency.setTargetAtTime(CHORDS[k][i], t, 0.8);
+  }
+  function chime(level) {
+    var t = ac.currentTime, f = PENTA[Math.min(PENTA.length - 1, Math.max(0, Math.floor((1 - my / window.innerHeight) * PENTA.length)))];
+    if (Math.random() < 0.4) f = PENTA[(Math.random() * PENTA.length) | 0];
+    [1, 2.01].forEach(function (h, i) {
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = f * h;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level * (i ? 0.25 : 1), t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (i ? 0.8 : 2.2));
+      o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 2.3);
+    });
   }
 
   function tick(now) {
     raf = requestAnimationFrame(tick);
     var dt = Math.min(0.1, (now - (lastT || now)) / 1000) || 0.016; lastT = now;
     var y = window.scrollY, v = Math.abs(y - lastY) / dt; lastY = y;
-    speed += (Math.min(v, 3000) - speed) * Math.min(1, dt * 6);
-    var fl = window.__flock || {}, t = ac.currentTime;
-    var sw = Math.min(1, speed / 1800) * 0.55 + (fl.flying ? 0.25 : 0);
-    // flutter only while the pointer moves through the particles
+    speed += (Math.min(v, 3000) - speed) * Math.min(1, dt * 5);
     mSpeed += (Math.min(mv / dt, 2500) - mSpeed) * Math.min(1, dt * 8); mv = 0;
-    var hov = (fl.hover || 0) > 40 ? Math.min(1, mSpeed / 1200) : 0;
-    whoosh.gain.setTargetAtTime(sw * 0.55, t, 0.12);
-    whooshF.frequency.setTargetAtTime(380 + sw * 700, t, 0.2);
-    flut.gain.setTargetAtTime(hov * 0.32 + sw * 0.12, t, hov > 0 ? 0.05 : 0.25);
-    // wings beat faster when the flock is busy; chatter comes and goes with it
-    var busy = Math.max(sw, hov);
-    for (var i = 0; i < beats.length; i++) beats[i].frequency.setTargetAtTime((9 + i * 3.7) * (1 + busy * 0.6) + Math.sin(now / 900 + i) * 1.5, t, 0.3);
-    if (Math.random() < busy * 0.35) chirp(0.2 + Math.random() * 0.4);
+    var fl = window.__flock || {}, t = ac.currentTime;
+    var scrollAct = Math.min(1, speed / 1500), hov = (fl.hover || 0) > 40 ? Math.min(1, mSpeed / 1000) : 0;
+    // activity rises fast and settles slowly, so the music breathes out after you stop
+    var target = Math.max(scrollAct, fl.flying ? 0.6 : 0, hov * 0.7);
+    act += (target - act) * Math.min(1, dt * (target > act ? 3 : 0.5));
+    padBus.gain.setTargetAtTime(0.12 + act * 0.88, t, 0.3);
+    padF.frequency.setTargetAtTime(450 + act * 1500, t, 0.4);
+    wind.gain.setTargetAtTime(Math.max(scrollAct, fl.flying ? 0.5 : 0) * 0.35, t, 0.2);
+    windF.frequency.setTargetAtTime(600 + scrollAct * 900, t, 0.3);
+    if (now > nextChord) { chord = (chord + 1) % 4; setChord(chord, t); nextChord = now + 6000; }
+    if (hov > 0.05 && now > nextChime) { chime(0.05 + hov * 0.09); nextChime = now + 260 - hov * 140; }
   }
 
   function set(v) {
     on = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false');
     btn.setAttribute('aria-label', v ? 'Turn flock sound off' : 'Turn flock sound on');
     btn.title = v ? 'Sound on' : 'Sound off';
-    try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {}
     if (v) {
       if (!ac) build();
-      ac.resume(); master.gain.setTargetAtTime(0.6, ac.currentTime, 0.3);
-      if (!raf) { lastT = 0; lastY = window.scrollY; raf = requestAnimationFrame(tick); }
+      ac.resume(); master.gain.setTargetAtTime(0.7, ac.currentTime, 0.6);
+      if (!raf) { lastT = 0; lastY = window.scrollY; nextChord = performance.now() + 6000; raf = requestAnimationFrame(tick); }
     } else if (ac) {
-      master.gain.setTargetAtTime(0, ac.currentTime, 0.15);
+      master.gain.setTargetAtTime(0, ac.currentTime, 0.2);
       cancelAnimationFrame(raf); raf = 0;
-      setTimeout(function () { if (!on) ac.suspend(); }, 600);
+      setTimeout(function () { if (!on) ac.suspend(); }, 800);
     }
   }
   btn.addEventListener('click', function () { set(!on); });
