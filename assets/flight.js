@@ -32,7 +32,7 @@
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var x2 = c.getContext('2d'), cols = [];
     title.querySelectorAll('span').forEach(function (sp, k) {
-      var cs = getComputedStyle(sp), m = /rgba?\([^)]*\)|#[0-9a-f]{3,6}/i.exec(cs.backgroundImage || ''); cols.push(m ? m[0] : '#3A3A3C');
+      var cs = getComputedStyle(sp), m = /rgba?\([^)]*\)|#[0-9a-f]{3,6}/i.exec(cs.backgroundImage || ''); cols.push(m ? m[0] : (cs.color || '#3A3A3C'));
       x2.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
       if ('letterSpacing' in x2) x2.letterSpacing = cs.letterSpacing;
       x2.fillStyle = 'rgb(' + (k * 40 + 1) + ',0,0)';
@@ -58,7 +58,7 @@
   function setup() {
     var heroImg = document.querySelector('img[src$="hero-portrait.png"]');
     var shapes = [
-      portrait(heroImg, folds[0], function (u, v) { return ramp(v, 0.94, 0.62) * ramp(u, 0.24, 0.48); }),
+      portrait(heroImg, folds[0], heroImg.closest('.hm-photo') ? function (u, v) { return ramp(u, 0, 0.16) * ramp(u, 1, 0.92) * ramp(v, 0, 0.08) * ramp(v, 0.82, 0.56); } : function (u, v) { return ramp(v, 0.94, 0.62) * ramp(u, 0.24, 0.48); }),
       words(document.getElementById('work-title'), folds[1]),
       words(document.getElementById('about-title'), folds[2]),
       words(document.getElementById('contact-title'), folds[3])

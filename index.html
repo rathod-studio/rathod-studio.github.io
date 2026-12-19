@@ -168,6 +168,101 @@ setTimeout(function(){if(!left&&document.hasFocus())panel(a)},1200)});
 @media (min-width:901px) and (max-height:820px){.hero-b .hero-left{padding-top:0}}
 @media (min-width:601px) and (max-width:900px){.hero-b .hero-photo{display:none!important}}
 </style>
+<style id="hero-m">
+html{overflow-x:clip}
+.hero.hero-m{position:relative;height:calc(var(--fold-h) - var(--header-h));min-height:0!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;padding:0 0 56px;box-sizing:border-box}
+.hero-m .hm-photo{position:absolute;top:0;bottom:0;left:auto;right:min(0px,calc((100% - 100vw)/2));width:720px;max-width:none;transform:none;overflow:hidden;z-index:0;pointer-events:none}
+.hero-m .hm-photo img{display:block;width:720px;height:auto;transform:translateY(20px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 8%,#000 56%,transparent 82%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 16%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 8%,#000 56%,transparent 82%);mask-composite:intersect}
+.hero-m .hm-text,.hero-m .hm-ach{position:relative;z-index:1}
+.hero-m .hm-text{flex:1;justify-content:center;transform:translateY(-8px);display:flex;flex-direction:column;align-items:flex-start;gap:40px;max-width:528px}
+.hero-m .hm-id{display:flex;flex-direction:column;gap:16px}
+.hero-m h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;letter-spacing:-.02em;color:#141414}
+.hero-m h1 span{display:block}.hero-m h1 .hi{font-size:32px;line-height:40px;color:#8A8A8E;transform:translateX(-1px)}.hero-m h1 .nm{font-size:120px;line-height:1}
+.hero-m .hm-role{margin:0;font-size:19px;line-height:28px;color:#141414}
+.hero-m .hm-lead{margin:0;max-width:512px;font-size:20px;font-weight:300;line-height:32px;color:#515154}
+.hero-m .hm-meta{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.hero-m .hm-cred{margin:0;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:#6E6E73}
+.hero-m .hm-cred i{font-style:normal;padding:0 8px}
+.hero-m .hm-status{margin:0;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#EAF4EB;font-size:14px;line-height:24px;font-weight:500;color:#1E5A24}
+.hero-m .hm-status span{width:8px;height:8px;border-radius:50%;background:#2E7D32;box-shadow:0 0 0 4px rgba(46,125,50,.2)}
+.hero-m .hm-ach{display:flex;align-items:center;gap:16px;width:100%;max-width:528px;padding-top:24px;border-top:1px solid rgba(20,20,20,.12)}
+.hero-m .hm-ach p{margin:0;font-size:16px;line-height:24px;color:#515154}.hero-m .hm-ach a{white-space:nowrap}
+@media (max-width:900px){.hero-m .hm-text{flex:none;transform:none}.hero.hero-m{height:auto;justify-content:flex-start;gap:40px;padding:48px 0 64px}
+.hero-m .hm-photo{display:none!important}
+.hero-m h1 .nm{font-size:96px}}
+@media (max-width:600px){.hero.hero-m{padding:32px 0 48px}
+.hero-m h1 .hi{font-size:24px;line-height:32px}.hero-m h1 .nm{font-size:72px}
+.hero-m .hm-lead{font-size:18px;line-height:28px}
+.hero-m .hm-cred i{display:block;height:0;overflow:hidden;padding:0}
+.hero-m .hm-ach a{white-space:normal}}
+</style>
+<style id="hero2">
+.h2c{position:relative;margin-top:32px;height:640px;border-radius:28px;overflow:hidden;color:#FFFFFF;background:radial-gradient(60% 70% at 70% 45%,#202020 0%,rgba(32,32,32,0) 70%),linear-gradient(180deg,#151515 0%,#181818 45%,#1E1E1E 100%)}
+.h2c::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.06;mix-blend-mode:overlay;pointer-events:none}
+.h2c .wm{position:absolute;left:24px;bottom:-56px;margin:0;font-family:'Playfair Display',Georgia,serif;font-size:280px;line-height:1;letter-spacing:-.03em;color:rgba(255,255,255,.05);white-space:nowrap;pointer-events:none}
+.h2c .meta{position:absolute;left:48px;right:48px;top:40px;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin:0;padding:0;list-style:none}
+.h2c .meta li{display:flex;flex-direction:column;gap:8px}
+.h2c .meta span{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.56)}
+.h2c .meta b{font-weight:400;font-size:17px;line-height:24px;color:rgba(255,255,255,.92)}
+.h2c .meta .live{display:inline-flex;align-items:center;gap:8px}.h2c .meta .live i{width:8px;height:8px;border-radius:50%;background:#4CAF50;box-shadow:0 0 0 3px rgba(76,175,80,.24)}
+.h2c .txt{position:absolute;left:48px;top:144px;width:480px;display:flex;flex-direction:column;gap:24px}
+.h2c .prob{display:flex;flex-direction:column;gap:16px}.h2c .prob span{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.56)}
+.h2c h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:40px;line-height:48px;letter-spacing:-.01em}
+.h2c .sub{margin:-8px 0 0;font-size:20px;line-height:28px;font-weight:300;color:rgba(255,255,255,.72)}
+.h2c .steps{display:flex;flex-direction:column;gap:16px;margin:8px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.14);list-style:none}
+.h2c .steps li{display:grid;grid-template-columns:144px minmax(0,1fr);gap:16px;align-items:baseline}
+.h2c .steps span{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.56)}
+.h2c .steps p{margin:0;font-size:15px;line-height:24px;color:rgba(255,255,255,.86)}
+.h2c .btn{align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 24px;border-radius:10px;background:#FFFFFF;color:#141414;font-size:16px;font-weight:500;text-decoration:none}
+.h2c .stage{position:absolute;left:560px;top:96px;width:480px;height:640px;}
+.h2c .ph{position:absolute;left:80px;top:45px;width:300px;height:620px;zoom:1.0667;border-radius:52px;padding:4px;background:linear-gradient(145deg,#6e6e73,#2c2c2e 35%,#48484a 70%,#1c1c1e);box-shadow:0 2px 4px rgba(0,0,0,.24),0 16px 32px rgba(0,0,0,.28),0 40px 80px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.4)}
+.h2c .ph>i{position:absolute;width:3px;background:#3a3a3c}
+.h2c .ph>i.l{left:-3px;border-radius:2px 0 0 2px}.h2c .ph>i.r{right:-3px;border-radius:0 2px 2px 0}
+.h2c .ph>div{width:100%;height:100%;border-radius:48px;padding:9px;background:#000;box-sizing:border-box}
+.h2c .scr{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;background:#F3F6F7;font-family:-apple-system,'SF Pro Text','DM Sans',system-ui,sans-serif}
+.h2c .di{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:92px;height:27px;border-radius:999px;background:#000;z-index:2}
+.h2c .sb{display:flex;justify-content:space-between;align-items:center;padding:15px 26px 0 30px;font-size:14px;font-weight:600;color:#000}
+.h2c .nv{position:absolute;left:0;right:0;top:44px;bottom:0;overflow:hidden}
+.h2c .nv iframe{display:block;width:390px;height:783px;border:0;transform:scale(.7026);transform-origin:0 0;background:#F3F6F7;pointer-events:none}
+
+.h2c{color:rgba(255,255,255,.86)}.h2c .meta span,.h2c .steps span,.h2c .prob span{color:rgba(255,255,255,.48)}.h2c .meta b{color:rgba(255,255,255,.76)}.h2c .steps p{color:rgba(255,255,255,.68)}
+
+.h2c .meta li{gap:16px}.h2c .meta b{transform:translateY(-2px)}.h2c .prob{gap:8px}.h2c .prob h3{transform:translateY(3px)}
+</style>
+<style id="hero2-resp">
+@media (max-width:900px){
+.h2c{height:auto;padding:40px 32px 0;display:flex;flex-direction:column;gap:40px}
+.h2c .meta{position:static;grid-template-columns:repeat(2,auto);justify-content:start;column-gap:48px}
+.h2c .txt{position:static;width:auto}
+.h2c .stage{position:relative;left:auto;top:auto;width:100%;height:560px}
+.h2c .ph{left:50%;top:0;transform:translateX(-50%)}
+.h2c .wm{display:none}
+}
+@media (max-width:600px){
+.h2c{padding:32px 24px 0}
+.h2c h3{font-size:32px;line-height:40px}
+.h2c .steps li{grid-template-columns:minmax(0,1fr);gap:8px}
+.h2c .stage{height:480px}
+.h2c .ph{zoom:.9}
+}
+</style>
+<style id="cb-dark">
+.cb-card{position:relative;isolation:isolate;background:radial-gradient(60% 70% at 70% 45%,#202020 0%,rgba(32,32,32,0) 70%),linear-gradient(180deg,#151515 0%,#181818 45%,#1E1E1E 100%)!important}
+.cb-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.06;mix-blend-mode:overlay;pointer-events:none;z-index:-1}
+.cb-left{border-color:rgba(255,255,255,.12)!important}
+.cb-card .cb-lead{color:rgba(255,255,255,.86)!important}
+.cb-card .cb-tiles a>span:first-child{background:rgba(255,255,255,.08)!important}
+.cb-card .cb-tiles a>span:first-child svg{color:rgba(255,255,255,.86);stroke:currentColor}
+.cb-card .cb-tiles a>span:last-child>span:first-child{color:rgba(255,255,255,.86)!important}
+.cb-card .cb-tiles a>span:last-child>span:last-child,.cb-card .cb-note,.cb-card .cb-right>p:not(.cb-lead):not(.mail-status){color:rgba(255,255,255,.56)!important}
+.cb-card .cb-note{border-color:rgba(255,255,255,.12)!important}
+.cb-card textarea.cmsg{background:rgba(255,255,255,.08)!important;color:rgba(255,255,255,.86)!important;box-shadow:none!important}
+.cb-card textarea.cmsg:focus{border-color:rgba(255,255,255,.32)!important}
+.cb-card a[href^="mailto"]{background:#FFFFFF!important;color:#141414!important}
+.cb-card a[href*="linkedin"]{background:transparent!important;color:rgba(255,255,255,.86)!important;border-color:rgba(255,255,255,.24)!important}
+.cb-card .mail-status{color:rgba(255,255,255,.72)!important}
+</style>
+<style id="cb-dark-site">.cb-card .mail-fb{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}.cb-card .mail-fb-t{color:rgba(255,255,255,.56)}.cb-card .mail-fb-a{color:rgba(255,255,255,.86)}.cb-card .mail-fb button{background:transparent;color:rgba(255,255,255,.86);border-color:rgba(255,255,255,.24)}.cb-card .cmsg:hover{border-color:rgba(255,255,255,.24)!important}.cb-card .cmsg:focus{border-color:rgba(255,255,255,.4)!important}</style>
 </head>
 <body>
 <div id="dc-app"></div>
@@ -190,71 +285,42 @@ setTimeout(function(){if(!left&&document.hasFocus())panel(a)},1200)});
 <main id="main">
 
 
-<section id="top" class="hero hero-b" aria-labelledby="hero-title">
-<div class="hb-top">
-<div class="hero-left">
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 32px;">
-<p style="margin: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(20,20,20,0.18); font-size: 14px; color: #515154; background: rgba(255,255,255,0.8)"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2E7D32; box-shadow: 0 0 0 3px rgba(46,125,50,0.18);"></span>Bengaluru · Up for Lead and Staff roles</p>
-<p style="margin: 0; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 400; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #515154;"><span style="display: block; margin-bottom: 8px;">Hey, I'm Yogesh</span><span style="display: block;">Senior UX Designer at JPMorganChase · M.Des, IIT Guwahati</span></p>
+<section id="top" class="hero hero-m" aria-labelledby="hero-title">
+<div class="hero-photo hm-photo"><img src="assets/hero-portrait.png" alt="Stippled ink portrait of Yogesh working at a laptop"></div>
+<div class="hm-text">
+<div class="hm-id"><h1 id="hero-title"><span class="hi">Hi, I'm</span><span class="nm">Yogesh.</span></h1>
+<p class="hm-role">Senior Experience Designer at JPMorganChase</p></div>
+<p class="hm-lead">I bring clarity to complex problems. I find what customers truly need, get teams and leaders behind one plan, and ship products customers love that also cut business costs.</p>
+<div class="hm-meta"><p class="hm-cred">11+ years of experience<i aria-hidden="true">·</i>M.Des, IIT Guwahati</p>
+<p class="hm-status"><span aria-hidden="true"></span>Bengaluru · Up for Lead and Staff roles</p></div>
 </div>
-<h1 id="hero-title" style="margin: 0; transform: translateX(-0.045em); font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(56px, 8.4vw, 120px); line-height: 0.95; letter-spacing: -0.025em; color: #3A3A3C;"><span style="display: block">Designer,</span><span style="display: block; margin-top: 16px; font-size: 0.3em; line-height: 1.2; letter-spacing: -0.01em; color: #8A8A8E; transform: translateX(0.16em);">Speaks code.<br>Thinks in business.</span></h1>
-</div>
-<div class="hero-photo">
-<img src="assets/hero-portrait.png" alt="Stippled ink portrait of Yogesh working at a laptop" style="display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 94%), linear-gradient(to right, transparent 24%, #000 48%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 62%, transparent 94%), linear-gradient(to right, transparent 24%, #000 48%); mask-composite: intersect">
-<p class="wave" aria-hidden="true" style="position: absolute; right: 152px; top: 96px; z-index: 2; margin: 0; font-family: 'Caveat', cursive; font-weight: 500; color: #0303FE; font-size: clamp(20px, 2vw, 26px); transform: rotate(6deg)">wave at me ↘</p>
-</div>
-</div>
-<div class="hb-panel">
-<ul class="hero-ach" aria-label="Achievements" style="margin: 0; padding: 0 40px 0 0; list-style: none; display: flex; flex-direction: column; gap: 40px;"><li style="display: flex; align-items: center; gap: 16px;"><span aria-hidden="true" style="position: relative; flex: none; width: 44px; height: 36px; transform: translateX(-6px); display: inline-flex; align-items: center; justify-content: center;"><svg width="44" height="36" viewBox="0 0 48 40" fill="#141414" stroke="#141414" stroke-width="0" style="position: absolute; inset: 0;"><path d="M22.87 33.95 A13 13 0 0 1 16.54 10.35" fill="none" stroke-width="1.2"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(17.41 35.14) rotate(420) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(11.54 30.39) rotate(448) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(8.59 23.44) rotate(476) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(9.25 15.92) rotate(504) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(13.36 9.59) rotate(532) translate(-3.5 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(17.47 29.35) rotate(363) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(14.32 25.31) rotate(391) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(13.43 20.26) rotate(419) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(15.01 15.38) rotate(447) translate(-2.8 0)"></path><g transform="matrix(-1 0 0 1 48 0)"><path d="M22.87 33.95 A13 13 0 0 1 16.54 10.35" fill="none" stroke-width="1.2"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(17.41 35.14) rotate(420) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(11.54 30.39) rotate(448) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(8.59 23.44) rotate(476) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(9.25 15.92) rotate(504) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(13.36 9.59) rotate(532) translate(-3.5 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(17.47 29.35) rotate(363) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(14.32 25.31) rotate(391) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(13.43 20.26) rotate(419) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(15.01 15.38) rotate(447) translate(-2.8 0)"></path></g></svg><span style="position: relative; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; line-height: 1; color: #141414;">1</span></span><span style="font-size: 19px; font-weight: 400; line-height: 1.35; color: #3A3A3C; transform: translateX(-8px);" class="ach-t">Won the Hall of Fame award twice.</span></li><li style="display: flex; align-items: center; gap: 16px;"><span aria-hidden="true" style="position: relative; flex: none; width: 44px; height: 36px; transform: translateX(-6px); display: inline-flex; align-items: center; justify-content: center;"><svg width="44" height="36" viewBox="0 0 48 40" fill="#141414" stroke="#141414" stroke-width="0" style="position: absolute; inset: 0;"><path d="M22.87 33.95 A13 13 0 0 1 16.54 10.35" fill="none" stroke-width="1.2"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(17.41 35.14) rotate(420) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(11.54 30.39) rotate(448) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(8.59 23.44) rotate(476) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(9.25 15.92) rotate(504) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(13.36 9.59) rotate(532) translate(-3.5 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(17.47 29.35) rotate(363) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(14.32 25.31) rotate(391) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(13.43 20.26) rotate(419) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(15.01 15.38) rotate(447) translate(-2.8 0)"></path><g transform="matrix(-1 0 0 1 48 0)"><path d="M22.87 33.95 A13 13 0 0 1 16.54 10.35" fill="none" stroke-width="1.2"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(17.41 35.14) rotate(420) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(11.54 30.39) rotate(448) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(8.59 23.44) rotate(476) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(9.25 15.92) rotate(504) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(13.36 9.59) rotate(532) translate(-3.5 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(17.47 29.35) rotate(363) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(14.32 25.31) rotate(391) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(13.43 20.26) rotate(419) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(15.01 15.38) rotate(447) translate(-2.8 0)"></path></g></svg><span style="position: relative; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; line-height: 1; color: #141414;">2</span></span><span style="font-size: 19px; font-weight: 400; line-height: 1.35; color: #3A3A3C; transform: translateX(-8px);" class="ach-t">Search is one of the features that lifted Chase's <a href="https://www.jdpower.com/business/press-releases/2026-us-digital-banking-and-credit-card-mobile-app-satisfaction-studies/" target="_blank" rel="noopener">J.D. Power</a> customer satisfaction ranking.</span></li></ul>
-<div class="hero-right">
-<div class="trait-r" style="display: flex; align-items: center; gap: 16px;"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; display: grid; place-items: center;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A3A3C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"></path><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg></span><div><p style="margin: 0; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: #141414;">Brings clarity</p><p style="margin: 0; font-size: 14px; color: #6E6E73;">ambiguity to measurable outcomes</p></div></div>
-<div class="trait-r" style="display: flex; align-items: center; gap: 16px;"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; display: grid; place-items: center;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A3A3C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><circle cx="17" cy="9" r="2.4"></circle><path d="M16 14.2c2.8.4 5 2.8 5 5.8"></path></svg></span><div><p style="margin: 0; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: #141414;">Grows teams</p><p style="margin: 0; font-size: 14px; color: #6E6E73;">helps small teams grow big</p></div></div>
-<div class="trait-r" style="display: flex; align-items: center; gap: 16px;"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; display: grid; place-items: center;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A3A3C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"></path><path d="M4 4v4h4"></path><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"></path><path d="M20 20v-4h-4"></path></svg></span><div><p style="margin: 0; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: #141414;">Run the full UX lifecycle</p><p style="margin: 0; font-size: 14px; color: #6E6E73;">from first research to launch</p></div></div>
-</div>
-</div>
+<div class="hm-ach"><span aria-hidden="true" style="display:block;transform:translateX(-5px)"><svg width="32" height="27" viewBox="0 0 48 40" fill="#141414" stroke="#141414" stroke-width="0" style="display:block;flex:none"><path d="M22.87 33.95 A13 13 0 0 1 16.54 10.35" fill="none" stroke-width="1.2"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(17.41 35.14) rotate(420) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(11.54 30.39) rotate(448) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(8.59 23.44) rotate(476) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(9.25 15.92) rotate(504) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(13.36 9.59) rotate(532) translate(-3.5 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(17.47 29.35) rotate(363) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(14.32 25.31) rotate(391) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(13.43 20.26) rotate(419) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(15.01 15.38) rotate(447) translate(-2.8 0)"></path><g transform="matrix(-1 0 0 1 48 0)"><path d="M22.87 33.95 A13 13 0 0 1 16.54 10.35" fill="none" stroke-width="1.2"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(17.41 35.14) rotate(420) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(11.54 30.39) rotate(448) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(8.59 23.44) rotate(476) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(9.25 15.92) rotate(504) translate(-3.5 0)"></path><path d="M0 0 Q3 -2.4 7 0 Q3 2.4 0 0Z" transform="translate(13.36 9.59) rotate(532) translate(-3.5 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(17.47 29.35) rotate(363) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(14.32 25.31) rotate(391) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(13.43 20.26) rotate(419) translate(-2.8 0)"></path><path d="M0 0 Q2.5 -1.9 5.6 0 Q2.5 1.9 0 0Z" transform="translate(15.01 15.38) rotate(447) translate(-2.8 0)"></path></g></svg></span><p>Search is one of the features that lifted Chase's <a href="https://www.jdpower.com/business/press-releases/2026-us-digital-banking-and-credit-card-mobile-app-satisfaction-studies/" target="_blank" rel="noopener">J.D. Power</a> customer satisfaction ranking.</p></div>
 </section>
 
 
 
 <section id="work" class="alt fold" aria-labelledby="work-title">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 32px;">
-<div style="display: flex; flex-direction: column; gap: 24px;"><div style="position: relative; align-self: flex-start;"><h2 id="work-title" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 1; letter-spacing: -0.02em; padding-bottom: 8px;"><span style="background-image: radial-gradient(circle, #3A3A3C 1.1px, transparent 1.5px); background-size: 3px 3px; -webkit-background-clip: text; background-clip: text; color: transparent;">Latest</span> <span style="background-image: radial-gradient(circle, #9A9AA0 1.1px, transparent 1.5px); background-size: 3px 3px; -webkit-background-clip: text; background-clip: text; color: transparent;">work.</span></h2></div></div>
+<div style="display: flex; flex-direction: column; gap: 24px;"><div style="position: relative; align-self: flex-start;"><h2 id="work-title" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 1; letter-spacing: -0.02em; padding-bottom: 8px;"><span style="color: #141414;">Latest</span> <span style="color: #8A8A8E;">work.</span></h2></div></div>
 <a href="work/" class="hv-btn wk-all" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 24px; border-radius: 10px; border: 1px solid rgba(20,20,20,0.2); background: transparent; font-size: 16px; font-weight: 500; color: #141414; text-decoration: none; box-sizing: border-box; white-space: nowrap;">See all work →</a>
 </div>
 
-<div class="wd proj">
-<div class="phone-col" style="position: relative; flex: 1 1 300px; min-width: 0; display: flex; justify-content: flex-end;">
-
-<div style="display: flex; flex-direction: column; align-items: center; gap: 16px;"><div class="wd-ptop"><p class="phone-note" aria-hidden="true" style="margin: 0; font-family: 'Caveat', cursive; font-weight: 500; color: #0303FE; font-size: clamp(20px, 2vw, 26px); transform: rotate(-6deg); white-space: nowrap;">tap around, try search ↘</p></div><div role="group" aria-label="Clickable demo of the Northwake bank app. Try searching for a transaction." style="position: relative; width: 300px; max-width: 100%; aspect-ratio: 300 / 620; zoom: 0.7;">
-<span aria-hidden="true" style="position: absolute; left: -3px; top: 118px; width: 3px; height: 30px; border-radius: 2px 0 0 2px; background: #3a3a3c;"></span>
-<span aria-hidden="true" style="position: absolute; left: -3px; top: 166px; width: 3px; height: 56px; border-radius: 2px 0 0 2px; background: #3a3a3c;"></span>
-<span aria-hidden="true" style="position: absolute; left: -3px; top: 232px; width: 3px; height: 56px; border-radius: 2px 0 0 2px; background: #3a3a3c;"></span>
-<span aria-hidden="true" style="position: absolute; right: -3px; top: 190px; width: 3px; height: 86px; border-radius: 0 2px 2px 0; background: #3a3a3c;"></span>
-<div style="position: absolute; inset: 0; border-radius: 52px; padding: 4px; background: linear-gradient(145deg, #6e6e73, #2c2c2e 35%, #48484a 70%, #1c1c1e); box-shadow: 0 40px 80px rgba(20,20,20,0.20), 0 0 0 1px rgba(0,0,0,0.25);">
-<div style="width: 100%; height: 100%; border-radius: 48px; padding: 9px; background: #000000; box-sizing: border-box;">
-<div style="position: relative; width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: #FFFFFF; font-family: -apple-system, 'SF Pro Text', 'DM Sans', system-ui, sans-serif;">
-<span aria-hidden="true" style="position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 92px; height: 27px; border-radius: 999px; background: #000000;"></span>
-<div aria-hidden="true" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 26px 0 30px; font-size: 14px; font-weight: 600; color: #000000;"><span>9:41</span><span style="display: inline-flex; gap: 5px; align-items: center;"><svg width="17" height="11" viewBox="0 0 17 11" fill="#000"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.5" y="5" width="3" height="6" rx="1"></rect><rect x="9" y="2.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="0" width="3" height="11" rx="1"></rect></svg><svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="#000" opacity=".4"></rect><rect x="2" y="2" width="15" height="7" rx="1.6" fill="#000"></rect><rect x="21.5" y="3.5" width="1.5" height="4" rx="0.7" fill="#000" opacity=".4"></rect></svg></span></div>
-<div class="nw-view"><iframe class="nw-demo" src="assets/nw-demo/index.html" title="Northwake bank app demo" loading="lazy" tabindex="0"></iframe></div>
-
-<span aria-hidden="true" style="position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 108px; height: 5px; border-radius: 999px; background: #000000;"></span>
-</div></div></div></div><p class="nw-swipe">Swipe outside the phone to keep scrolling</p></div>
+<div class="h2c">
+<p class="wm" aria-hidden="true">Search</p>
+<ul class="meta"><li><span>Project</span><b>Transaction search</b></li><li><span>Client</span><b>A top US bank</b></li><li><span>My role</span><b>Design lead</b></li><li><span>Status</span><b class="live"><i aria-hidden="true"></i>Live</b></li></ul>
+<div class="txt">
+<div class="prob"><span>The problem</span><h3>You open the app to find one transaction. You can’t. So you call the bank.</h3></div>
+<ul class="steps"><li><span>What I designed</span><p>A search that lets customers find a transaction in plain words, like <br>“dining in March”.</p></li><li><span>The result</span><p>~56% fewer calls asking <br>“what is this transaction?”</p></li></ul>
+<a class="btn" href="work/transaction-search/">See how I solved it →</a>
 </div>
-<div>
-<div class="wd-top"><p class="wk-lab" style="margin:0"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2E7D32; box-shadow: 0 0 0 3px rgba(46,125,50,0.18);"></span>Live · Transaction search for a top US bank</p></div>
-<ol class="wd-steps">
-<li><span class="wd-n">01</span><div><p class="wd-k">The problem</p><p class="wd-p">You open the app to find one transaction. You can’t. So you call the bank.</p></div></li>
-<li><span class="wd-n">02</span><div><p class="wd-k">What I designed</p><p class="wd-d">A search that lets customers find a transaction in plain words, like <q>dining in March</q>.</p></div></li>
-<li class="on"><span class="wd-n">03</span><div><p class="wd-k">The result</p><div class="wd-r"><span class="wd-num">52.4%</span><span class="wd-txt"><span class="wd-say">fewer calls asking<br>“what is this transaction?”</span><span class="wd-note" style="display:block;margin:0;line-height:16px">Monthly figure for Aug 2026</span></span></div></div></li>
-</ol>
-<div class="wd-foot"><p class="wd-role"><b>My role:</b> Design lead. I owned the search, from first research to launch.</p><a href="work/transaction-search/" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 24px; border-radius: 10px; border: 1px solid #141414; background: #141414; flex: none; white-space: nowrap; font-size: 16px; font-weight: 500; color: #FFFFFF; text-decoration: none;">See how I solved it →</a></div>
-</div></div>
+<div class="stage"><div class="ph"><i class="l" aria-hidden="true" style="top:118px;height:30px"></i><i class="l" aria-hidden="true" style="top:166px;height:56px"></i><i class="l" aria-hidden="true" style="top:232px;height:56px"></i><i class="r" aria-hidden="true" style="top:190px;height:86px"></i><div><div class="scr"><span class="di" aria-hidden="true"></span><div class="sb" aria-hidden="true"><span>9:41</span><span style="display: inline-flex; gap: 5px; align-items: center;"><svg width="17" height="11" viewBox="0 0 17 11" fill="#000"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.5" y="5" width="3" height="6" rx="1"></rect><rect x="9" y="2.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="0" width="3" height="11" rx="1"></rect></svg><svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="#000" opacity=".4"></rect><rect x="2" y="2" width="15" height="7" rx="1.6" fill="#000"></rect><rect x="21.5" y="3.5" width="1.5" height="4" rx="0.7" fill="#000" opacity=".4"></rect></svg></span></div><div class="nv"><iframe title="Northwake app: searching for a transaction (plays by itself)" tabindex="-1" src="assets/nw-demo/auto.html" loading="lazy"></iframe></div></div></div></div></div>
+</div>
 
 </section>
 
 
 <section id="about" class="fold" aria-labelledby="about-title">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 32px;"><div style="display: flex; flex-direction: column; gap: 24px;"><div style="position: relative; align-self: flex-start;"><h2 id="about-title" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 1; letter-spacing: -0.02em; padding-bottom: 8px;"><span style="background-image: radial-gradient(circle, #3A3A3C 1.1px, transparent 1.5px); background-size: 3px 3px; -webkit-background-clip: text; background-clip: text; color: transparent;">About</span> <span style="background-image: radial-gradient(circle, #9A9AA0 1.1px, transparent 1.5px); background-size: 3px 3px; -webkit-background-clip: text; background-clip: text; color: transparent;">me.</span></h2></div></div><a href="about/" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 24px; border-radius: 10px; border: 1px solid rgba(20,20,20,0.2); background: transparent; font-size: 16px; font-weight: 500; color: #141414; text-decoration: none; box-sizing: border-box; white-space: nowrap;">See my full story →</a></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 32px;"><div style="display: flex; flex-direction: column; gap: 24px;"><div style="position: relative; align-self: flex-start;"><h2 id="about-title" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 1; letter-spacing: -0.02em; padding-bottom: 8px;"><span style="color: #141414;">About</span> <span style="color: #8A8A8E;">me.</span></h2></div></div><a href="about/" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 24px; border-radius: 10px; border: 1px solid rgba(20,20,20,0.2); background: transparent; font-size: 16px; font-weight: 500; color: #141414; text-decoration: none; box-sizing: border-box; white-space: nowrap;">See my full story →</a></div>
 
 <div style="margin-top: round(clamp(32px, 4vw, 56px), 8px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px round(clamp(24px, 4vw, 56px), 8px);">
 <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
@@ -289,7 +355,7 @@ setTimeout(function(){if(!left&&document.hasFocus())panel(a)},1200)});
 
 <section id="contact" class="alt fold cb" aria-labelledby="contact-title">
 <div class="cb-wrap">
-<div style="position: relative; align-self: flex-start;"><h2 id="contact-title" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 1; letter-spacing: -0.02em; padding-bottom: 8px;"><span style="background-image: radial-gradient(circle, #3A3A3C 1.1px, transparent 1.5px); background-size: 3px 3px; -webkit-background-clip: text; background-clip: text; color: transparent;">Contact</span> <span style="background-image: radial-gradient(circle, #9A9AA0 1.1px, transparent 1.5px); background-size: 3px 3px; -webkit-background-clip: text; background-clip: text; color: transparent;">me.</span></h2></div>
+<div style="position: relative; align-self: flex-start;"><h2 id="contact-title" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 1; letter-spacing: -0.02em; padding-bottom: 8px;"><span style="color: #141414;">Contact</span> <span style="color: #8A8A8E;">me.</span></h2></div>
 <div class="cb-card">
 <div class="cb-left">
 <p class="cb-lead" style="margin: 0; font-size: 20px; font-weight: 300; line-height: 1.35; color: #3A3A3C;">Prefer to talk? Reach me directly.</p>
