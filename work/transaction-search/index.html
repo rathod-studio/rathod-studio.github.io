@@ -389,9 +389,12 @@ main>section:not(.pin):not(.hero):not(#how)>.wrap{width:100%}
 .gcard .then{margin-top:32px;font-size:clamp(24px,2.4vw,32px)}
 .use b{font-weight:400;color:var(--ink)}
 @media (max-width:900px){.hline .line span{gap:8px}}
+main{animation:cs-in .5s ease both}@keyframes cs-in{from{opacity:0}}
+.bar .wrap{justify-content:center}
+.bar nav{margin:0}
+.bar .x{position:absolute;right:16px;top:12px;margin:0}
 
 .hline .line{grid-template-columns:repeat(4,minmax(0,1fr))}
-main{animation:cs-in .5s ease both}@keyframes cs-in{from{opacity:0}}
 </style>
 <script src="/assets/analytics.js" defer></script>
 </head>
@@ -399,7 +402,6 @@ main{animation:cs-in .5s ease both}@keyframes cs-in{from{opacity:0}}
 
 <header class="bar">
  <div class="wrap">
-  <a class="home" href="../../">Yogesh Rathod</a>
   <nav aria-label="Chapters">
    <a href="#role">My role</a><a href="#problem">Problem</a><a href="#stakes">Stakes</a><a href="#goal">Goal</a><a href="#design">What I designed</a><a href="#result">Result</a><a href="#how">Decision/Trade-offs</a><a href="#proof">Proof</a>
   </nav>
