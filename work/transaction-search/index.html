@@ -389,10 +389,15 @@ main>section:not(.pin):not(.hero):not(#how)>.wrap{width:100%}
 .gcard .then{margin-top:32px;font-size:clamp(24px,2.4vw,32px)}
 .use b{font-weight:400;color:var(--ink)}
 @media (max-width:900px){.hline .line span{gap:8px}}
-main{animation:cs-in .5s ease both}@keyframes cs-in{from{opacity:0}}
+main{animation:cs-in .8s ease backwards}@keyframes cs-in{from{opacity:0}}
 .bar .wrap{justify-content:center}
 .bar nav{margin:0}
 .bar .x{position:absolute;right:16px;top:12px;margin:0}
+.st{transition:opacity .8s cubic-bezier(.65,0,.35,1),transform .8s cubic-bezier(.65,0,.35,1)}
+@media (min-width:901px){.cst>.blk{transition:opacity .8s cubic-bezier(.65,0,.35,1),transform .8s cubic-bezier(.65,0,.35,1)}}
+.pop{transition:opacity .6s ease,transform 1s cubic-bezier(.65,0,.35,1),box-shadow 1s ease}
+.fl{transition:opacity .6s ease}
+.rail i{transition:height .6s ease,background .6s ease}
 
 .hline .line{grid-template-columns:repeat(4,minmax(0,1fr))}
 </style>
@@ -613,7 +618,7 @@ const FLOWS={
  flF:[['cut','s27-0',1200],['tap',40,26.8],['up','s15-1',0,800],['tap',12.9,37.7],['tap',31.4,54],['fade','s27-1',180,600],['tap',73.7,93.1],['down','s27-2',0,2800]],
  flA:[['cut','s31-0',1200],['tap',50,19.8],['up','s31-1',50.9,600],['tap',89.5,65.4],['tap',89.5,79.6],['tap',89.5,86.7],['fade','s31-2',180,600],['tap',50,95],['down','s31-3',50.9,2800]]
 };
-const EASE='cubic-bezier(.32,.72,0,1)',DUR=520;
+const EASE='cubic-bezier(.32,.72,0,1)',DUR=620;
 const players={};
 Object.entries(FLOWS).forEach(([id,steps])=>{
  const box=document.getElementById(id);
@@ -698,6 +703,20 @@ function onPin(){const r=pin.getBoundingClientRect(),p=Math.max(0,Math.min(.999,
  sts.forEach((e,i)=>e.classList.toggle('on',i===k));pr.forEach((e,i)=>e.classList.toggle('on',i===k));
  pin.querySelectorAll('img[data-s]').forEach(im=>im.style.opacity=im.dataset.s.split(',').includes(String(k))?1:0)}
 addEventListener('scroll',onPin,{passive:true});onPin();
+}
+
+// ---------- close: back to the page the visitor came from (it shrinks the screen into the card) ----------
+{
+ const x=document.querySelector('.bar .x');
+ if(x)x.addEventListener('click',e=>{
+  let from=null;try{from=JSON.parse(sessionStorage.getItem('caseFrom')||'null')}catch(_){}
+  let ref=null;try{ref=new URL(document.referrer)}catch(_){}
+  if(!from||!ref||ref.origin!==location.origin||ref.pathname!==from.path||history.length<2)return;
+  e.preventDefault();
+  try{sessionStorage.setItem('caseClose',JSON.stringify(from))}catch(_){}
+  const m=document.querySelector('main');if(m){m.style.transition='opacity .4s ease';m.style.opacity=0}
+  setTimeout(()=>history.back(),400);
+ });
 }
 
 </script>
