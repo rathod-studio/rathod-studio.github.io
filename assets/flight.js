@@ -6,7 +6,7 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return; // reduced motion: no particles, the still portrait and titles stay
-  var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 180000, STEP = 0.923;
+  var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 320000, STEP = 0.8;
   var img, buf, BW, BH, folds, cv, ctx, dpr, VW, VH, n = 0, S = [], px, py, vx, vy, lag, ph, fox, foy;
   var FL = null, wasFlying = false, prevQ = 0, dir = 1, lastType = -1, hist = [], DELAY = 400, q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
