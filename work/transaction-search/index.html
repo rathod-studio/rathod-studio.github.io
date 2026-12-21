@@ -714,13 +714,31 @@ addEventListener('scroll',onPin,{passive:true});onPin();
   let ref=null;try{ref=new URL(document.referrer)}catch(_){}
   if(!from||!ref||ref.origin!==location.origin||ref.pathname!==from.path||history.length<2)return;
   e.preventDefault();
-  try{sessionStorage.setItem('caseClose',JSON.stringify(from))}catch(_){}
-  if(window.PageSwapEvent){ // native morph: this whole page shrinks into the card while it fades
-   addEventListener('pageswap',ev=>{if(ev.viewTransition)document.documentElement.style.viewTransitionName='case'},{once:true});
-   history.back();return;
+  // Reverse of the open: this page shrinks into the card it came from while its content fades,
+  // all in one motion, then we go back and the real card is sitting right there.
+  const r=from.r,vw=innerWidth,vh=innerHeight;
+  if(!r||matchMedia('(prefers-reduced-motion: reduce)').matches||Math.abs((from.vw||vw)-vw)>2){
+   const m=document.querySelector('main');if(m){m.style.transition='opacity .4s ease';m.style.opacity=0}
+   setTimeout(()=>history.back(),400);return;
   }
-  const m=document.querySelector('main');if(m){m.style.transition='opacity .4s ease';m.style.opacity=0}
-  setTimeout(()=>history.back(),400);
+  const E='cubic-bezier(.65,0,.35,1)',T=1000,b=document.body,de=document.documentElement,y=scrollY;
+  // pinned or fixed bits would jump once the page is transformed: pin them where they are now
+  document.querySelectorAll('body *').forEach(el=>{const p=getComputedStyle(el).position;if(p!=='fixed')return;const q=el.getBoundingClientRect();
+   Object.assign(el.style,{position:'absolute',top:(q.top+y)+'px',left:q.left+'px',width:q.width+'px',height:q.height+'px',right:'auto',bottom:'auto'})});
+  de.style.background=from.pbg||'#FFFFFF';de.style.overflow='hidden';
+  b.style.background=from.bg||'#181818';
+  const s=r.w/vw,H=b.scrollHeight,W=b.scrollWidth;
+  b.style.transformOrigin='0 '+y+'px';
+  b.style.transform='translate(0,0) scale(1)';
+  b.style.clipPath='inset('+y+'px 0px '+(H-y-vh)+'px 0px round 0px)';
+  const kids=[...b.children].filter(k=>!/^(SCRIPT|STYLE)$/.test(k.tagName));
+  b.getBoundingClientRect();
+  b.style.transition='transform '+T+'ms '+E+',clip-path '+T+'ms '+E;
+  kids.forEach(k=>{k.style.transition='opacity '+(T*.7)+'ms ease-in';k.style.opacity=0});
+  b.style.transform='translate('+r.l+'px,'+r.t+'px) scale('+s+')';
+  b.style.clipPath='inset('+y+'px '+Math.max(0,W-vw)+'px '+(H-y-r.h/s)+'px 0px round '+((from.rad||28)/s)+'px)';
+  try{sessionStorage.setItem('caseBack','1')}catch(_){}
+  setTimeout(()=>history.back(),T+40);
  });
 }
 

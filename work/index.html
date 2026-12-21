@@ -143,6 +143,57 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script src="/assets/analytics.js" defer></script>
 <script src="/assets/page-transition.js"></script>
+<style id="tsx-card">
+.h2c{position:relative;margin-top:32px;height:640px;border-radius:28px;overflow:hidden;color:#FFFFFF;background:radial-gradient(60% 70% at 70% 45%,#202020 0%,rgba(32,32,32,0) 70%),linear-gradient(180deg,#151515 0%,#181818 45%,#1E1E1E 100%)}
+.h2c::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.06;mix-blend-mode:overlay;pointer-events:none}
+.h2c .wm{position:absolute;left:24px;bottom:-56px;margin:0;font-family:'Playfair Display',Georgia,serif;font-size:280px;line-height:1;letter-spacing:-.03em;color:rgba(255,255,255,.05);white-space:nowrap;pointer-events:none}
+.h2c .meta{position:absolute;left:48px;right:48px;top:40px;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin:0;padding:0;list-style:none}
+.h2c .meta li{display:flex;flex-direction:column;gap:8px}
+.h2c .meta span{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.56)}
+.h2c .meta b{font-weight:400;font-size:17px;line-height:24px;color:rgba(255,255,255,.92)}
+.h2c .meta .live{display:inline-flex;align-items:center;gap:8px}.h2c .meta .live i{width:8px;height:8px;border-radius:50%;background:#4CAF50;box-shadow:0 0 0 3px rgba(76,175,80,.24)}
+.h2c .txt{position:absolute;left:48px;top:144px;width:480px;display:flex;flex-direction:column;gap:24px}
+.h2c .prob{display:flex;flex-direction:column;gap:16px}.h2c .prob span{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.56)}
+.h2c h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:40px;line-height:48px;letter-spacing:-.01em}
+.h2c .sub{margin:-8px 0 0;font-size:20px;line-height:28px;font-weight:300;color:rgba(255,255,255,.72)}
+.h2c .steps{display:flex;flex-direction:column;gap:16px;margin:8px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.14);list-style:none}
+.h2c .steps li{display:grid;grid-template-columns:144px minmax(0,1fr);gap:16px;align-items:baseline}
+.h2c .steps span{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.56)}
+.h2c .steps p{margin:0;font-size:15px;line-height:24px;color:rgba(255,255,255,.86)}
+.h2c .btn{align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 24px;border-radius:10px;background:#FFFFFF;color:#141414;font-size:16px;font-weight:500;text-decoration:none}
+.h2c .stage{position:absolute;left:560px;top:96px;width:480px;height:640px;}
+.h2c .ph{position:absolute;left:80px;top:45px;width:300px;height:620px;zoom:1.0667;border-radius:52px;padding:4px;background:linear-gradient(145deg,#6e6e73,#2c2c2e 35%,#48484a 70%,#1c1c1e);box-shadow:0 2px 4px rgba(0,0,0,.24),0 16px 32px rgba(0,0,0,.28),0 40px 80px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.4)}
+.h2c .ph>i{position:absolute;width:3px;background:#3a3a3c}
+.h2c .ph>i.l{left:-3px;border-radius:2px 0 0 2px}.h2c .ph>i.r{right:-3px;border-radius:0 2px 2px 0}
+.h2c .ph>div{width:100%;height:100%;border-radius:48px;padding:9px;background:#000;box-sizing:border-box}
+.h2c .scr{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;background:#F3F6F7;font-family:-apple-system,'SF Pro Text','DM Sans',system-ui,sans-serif}
+.h2c .di{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:92px;height:27px;border-radius:999px;background:#000;z-index:2}
+.h2c .sb{display:flex;justify-content:space-between;align-items:center;padding:15px 26px 0 30px;font-size:14px;font-weight:600;color:#000}
+.h2c .nv{position:absolute;left:0;right:0;top:44px;bottom:0;overflow:hidden}
+.h2c .nv iframe{display:block;width:390px;height:783px;border:0;transform:scale(.7026);transform-origin:0 0;background:#F3F6F7;pointer-events:none}
+
+.h2c{color:rgba(255,255,255,.86)}.h2c .meta span,.h2c .steps span,.h2c .prob span{color:rgba(255,255,255,.48)}.h2c .meta b{color:rgba(255,255,255,.76)}.h2c .steps p{color:rgba(255,255,255,.68)}
+
+.h2c .meta li{gap:16px}.h2c .meta b{transform:translateY(-2px)}.h2c .prob{gap:8px}.h2c .prob h3{transform:translateY(3px)}
+</style>
+<style id="tsx-card-resp">
+@media (max-width:900px){
+.h2c{height:auto;padding:40px 32px 0;display:flex;flex-direction:column;gap:40px}
+.h2c .meta{position:static;grid-template-columns:repeat(2,auto);justify-content:start;column-gap:48px}
+.h2c .txt{position:static;width:auto}
+.h2c .stage{position:relative;left:auto;top:auto;width:100%;height:560px}
+.h2c .ph{left:50%;top:0;transform:translateX(-50%)}
+.h2c .wm{display:none}
+}
+@media (max-width:600px){
+.h2c{padding:32px 24px 0}
+.h2c h3{font-size:32px;line-height:40px}
+.h2c .steps li{grid-template-columns:minmax(0,1fr);gap:8px}
+.h2c .stage{height:480px}
+.h2c .ph{zoom:.9}
+}
+</style>
+<style>.tsx{border-radius:28px;background:none;padding:0}.tsx .h2c{margin-top:0}</style>
 </head>
 <body>
 <div class="wrap">
@@ -161,17 +212,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <p id="aw-live" class="sr" aria-live="polite" style="margin:0;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
 <div class="grid">
-<article class="card wd proj" data-cat="Design" data-ind="fintech">
-<div class="phone-col"><div class="phone-stack"><p class="phone-note" aria-hidden="true">tap around, try search ↘</p><div class="iph" role="group" aria-label="Clickable demo of the Northwake bank app. Try searching for a transaction."><span class="btn-s" aria-hidden="true" style="left:-3px;top:118px;height:30px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="left:-3px;top:166px;height:56px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="left:-3px;top:232px;height:56px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="right:-3px;top:190px;height:86px;border-radius:0 2px 2px 0"></span><div class="shell"><div class="bez"><div class="scr"><span class="isl" aria-hidden="true"></span><div class="sb" aria-hidden="true"><span>9:41</span><span style="display:inline-flex;gap:5px;align-items:center"><svg width="17" height="11" viewBox="0 0 17 11" fill="#000"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="#000" opacity=".4"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="#000"/><rect x="21.5" y="3.5" width="1.5" height="4" rx="0.7" fill="#000" opacity=".4"/></svg></span></div><div class="nw-view"><iframe class="nw-demo" src="../assets/nw-demo/index.html" title="Northwake bank app demo" loading="lazy" tabindex="0"></iframe></div><span class="home" aria-hidden="true"></span></div></div></div></div><p class="nw-swipe">Swipe outside the phone to keep scrolling</p></div></div>
-<div>
-<p class="wk-lab"><span class="dot" aria-hidden="true"></span>Live · Transaction search for a top US bank</p>
-<ol class="wd-steps">
-<li><span class="wd-n">01</span><div><p class="wd-k">The problem</p><h2 class="wd-p">You open the app to find one transaction. You can’t. So you call the bank.</h2></div></li>
-<li><span class="wd-n">02</span><div><p class="wd-k">What I designed</p><p class="wd-d">A search that lets customers find a transaction in plain words, like <q>dining in March</q>.</p></div></li>
-<li class="on"><span class="wd-n">03</span><div><p class="wd-k">The result</p><div class="wd-r"><span class="wd-num">52.4%</span><span class="wd-txt"><span class="wd-say">fewer calls asking<br>“what is this transaction?”</span><span class="wd-note">Monthly figure for Aug 2026</span></span></div></div></li>
-</ol>
-<div class="wd-foot"><p class="wd-role"><b>My role:</b> Design lead. I owned the search, from first research to launch.</p><a class="btn" href="transaction-search/" aria-label="See how I solved transaction search">See how I solved it →</a></div>
-</div></article>
+<article class="card proj tsx" data-cat="Design" data-ind="fintech">
+<div class="h2c">
+<p class="wm" aria-hidden="true">Search</p>
+<ul class="meta"><li><span>Status</span><b class="live"><i aria-hidden="true"></i>Live</b></li><li><span>Project</span><b>Transaction search</b></li><li><span>Industry</span><b>Fintech</b></li><li><span>My role</span><b>Design lead, 0→1</b></li></ul>
+<div class="txt">
+<div class="prob"><span>The problem</span><h3>You open the app to find one transaction. You can’t. So you call the bank.</h3></div>
+<ul class="steps"><li><span>What I designed</span><p>A search that lets customers find a transaction in plain words, like <br>“dining in March”.</p></li><li><span>The result</span><p>~56% fewer calls asking <br>“what is this transaction?”</p></li></ul>
+<a class="btn" href="transaction-search/">See how I solved it →</a>
+</div>
+<div class="stage"><div class="ph"><i class="l" aria-hidden="true" style="top:118px;height:30px"></i><i class="l" aria-hidden="true" style="top:166px;height:56px"></i><i class="l" aria-hidden="true" style="top:232px;height:56px"></i><i class="r" aria-hidden="true" style="top:190px;height:86px"></i><div><div class="scr"><span class="di" aria-hidden="true"></span><div class="sb" aria-hidden="true"><span>9:41</span><span style="display: inline-flex; gap: 5px; align-items: center;"><svg width="17" height="11" viewBox="0 0 17 11" fill="#000"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.5" y="5" width="3" height="6" rx="1"></rect><rect x="9" y="2.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="0" width="3" height="11" rx="1"></rect></svg><svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="#000" opacity=".4"></rect><rect x="2" y="2" width="15" height="7" rx="1.6" fill="#000"></rect><rect x="21.5" y="3.5" width="1.5" height="4" rx="0.7" fill="#000" opacity=".4"></rect></svg></span></div><div class="nv"><iframe title="Northwake app: searching for a transaction (plays by itself)" tabindex="-1" src="../assets/nw-demo/auto.html" loading="lazy"></iframe></div></div></div></div></div>
+</div>
+</article>
 <article class="card wd proj" data-cat="Design" data-ind="health">
 <div class="phone-col"><div class="phone-stack"><div class="iph" ><span class="btn-s" aria-hidden="true" style="left:-3px;top:118px;height:30px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="left:-3px;top:166px;height:56px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="left:-3px;top:232px;height:56px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="right:-3px;top:190px;height:86px;border-radius:0 2px 2px 0"></span><div class="shell"><div class="bez"><div class="scr"><span class="isl" aria-hidden="true"></span><div class="sb" aria-hidden="true"><span>9:41</span><span style="display:inline-flex;gap:5px;align-items:center"><svg width="17" height="11" viewBox="0 0 17 11" fill="#000"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="#000" opacity=".4"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="#000"/><rect x="21.5" y="3.5" width="1.5" height="4" rx="0.7" fill="#000" opacity=".4"/></svg></span></div><div class="shot-view"><img src="img/angio-screen.jpg" alt="Angio App patient list: each patient shows how much of the report is done."></div><span class="home" aria-hidden="true"></span></div></div></div></div></div></div>
 <div>

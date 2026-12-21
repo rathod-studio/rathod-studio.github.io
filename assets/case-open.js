@@ -46,23 +46,8 @@
       setTimeout(function () { o.remove(); }, T + 400);
     }, 60);
   }
-  // Native morph when the browser supports cross-page view transitions: the card takes the name
-  // the closing case study page gave itself, so the page shrinks into it while fading.
-  window.addEventListener('pagereveal', function (e) {
-    var raw = null;
-    try { raw = sessionStorage.getItem('caseClose'); } catch (err) {}
-    if (!raw || !e.viewTransition) return;
-    var info = {};
-    try { info = JSON.parse(raw); sessionStorage.removeItem('caseClose'); } catch (err) {}
-    clear();
-    if (info.path !== location.pathname) return;
-    var card = document.querySelectorAll(SEL)[info.i];
-    if (!card) return;
-    card.style.viewTransitionName = 'case';
-    e.viewTransition.finished.finally(function () { card.style.viewTransitionName = ''; });
-  });
   window.addEventListener('pageshow', function () {
-    // let pagereveal (fires right after a back navigation) take it first
+    // page-transition.js takes it first with the native morph when it can
     requestAnimationFrame(function () { setTimeout(shrink, 0); });
   });
 
@@ -73,7 +58,11 @@
     var r = card.getBoundingClientRect(), cs = getComputedStyle(card);
     e.preventDefault();
     try {
-      sessionStorage.setItem('caseFrom', JSON.stringify({ path: location.pathname, i: Array.prototype.indexOf.call(document.querySelectorAll(SEL), card) }));
+      var pbg = '#FFFFFF';
+      for (var el = card.parentElement; el; el = el.parentElement) { var c = getComputedStyle(el).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') { pbg = c; break; } }
+      // where the card sits, so the closing case study can shrink straight back into it
+      sessionStorage.setItem('caseFrom', JSON.stringify({ path: location.pathname, i: Array.prototype.indexOf.call(document.querySelectorAll(SEL), card),
+        r: { l: r.left, t: r.top, w: r.width, h: r.height }, vw: innerWidth, rad: parseFloat(cs.borderRadius) || 28, bg: bgOf(card), pbg: pbg }));
     } catch (err) {}
     var o = overlay('left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:' + (cs.borderRadius || '24px') + ';background:' + bgOf(card) + ';opacity:0;transition:' + trans(['left', 'top', 'width', 'height', 'border-radius']));
     o.getBoundingClientRect();
