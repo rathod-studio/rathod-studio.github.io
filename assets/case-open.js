@@ -46,7 +46,25 @@
       setTimeout(function () { o.remove(); }, T + 400);
     }, 60);
   }
-  window.addEventListener('pageshow', shrink);
+  // Native morph when the browser supports cross-page view transitions: the card takes the name
+  // the closing case study page gave itself, so the page shrinks into it while fading.
+  window.addEventListener('pagereveal', function (e) {
+    var raw = null;
+    try { raw = sessionStorage.getItem('caseClose'); } catch (err) {}
+    if (!raw || !e.viewTransition) return;
+    var info = {};
+    try { info = JSON.parse(raw); sessionStorage.removeItem('caseClose'); } catch (err) {}
+    clear();
+    if (info.path !== location.pathname) return;
+    var card = document.querySelectorAll(SEL)[info.i];
+    if (!card) return;
+    card.style.viewTransitionName = 'case';
+    e.viewTransition.finished.finally(function () { card.style.viewTransitionName = ''; });
+  });
+  window.addEventListener('pageshow', function () {
+    // let pagereveal (fires right after a back navigation) take it first
+    requestAnimationFrame(function () { setTimeout(shrink, 0); });
+  });
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href$="transaction-search/"]');

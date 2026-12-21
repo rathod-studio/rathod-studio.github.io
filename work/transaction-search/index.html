@@ -715,6 +715,10 @@ addEventListener('scroll',onPin,{passive:true});onPin();
   if(!from||!ref||ref.origin!==location.origin||ref.pathname!==from.path||history.length<2)return;
   e.preventDefault();
   try{sessionStorage.setItem('caseClose',JSON.stringify(from))}catch(_){}
+  if(window.PageSwapEvent){ // native morph: this whole page shrinks into the card while it fades
+   addEventListener('pageswap',ev=>{if(ev.viewTransition)document.documentElement.style.viewTransitionName='case'},{once:true});
+   history.back();return;
+  }
   const m=document.querySelector('main');if(m){m.style.transition='opacity .4s ease';m.style.opacity=0}
   setTimeout(()=>history.back(),400);
  });

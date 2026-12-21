@@ -6,6 +6,16 @@
   var E = 'cubic-bezier(.65,0,.35,1)', OUT = 600;
   var st = document.createElement('style');
   st.textContent =
+    // native cross-page morph (Chrome, Edge, Safari 18.2+): closing a case study shrinks the whole
+    // page into its card while the content fades, in one motion
+    '@view-transition{navigation:auto}' +
+    '::view-transition-old(root),::view-transition-new(root){animation-duration:.6s}' +
+    '::view-transition-group(case){animation-duration:1s;animation-timing-function:' + E + '}' +
+    '::view-transition-image-pair(case){overflow:hidden;border-radius:24px;animation:vt-r 1s ' + E + ' both}' +
+    '@keyframes vt-r{from{border-radius:0}}' +
+    '::view-transition-old(case){height:100%;object-fit:cover;object-position:50% 0;animation:vt-o .8s ' + E + ' both}' +
+    '::view-transition-new(case){height:100%;object-fit:cover;animation:vt-i .5s ease .5s both}' +
+    '@keyframes vt-o{to{opacity:0}}@keyframes vt-i{from{opacity:0}}' +
     'html.pt-out body{opacity:0;transform:scale(.985);transition:opacity ' + OUT + 'ms ' + E + ',transform ' + OUT + 'ms ' + E + ';pointer-events:none}' +
     'body{transform-origin:50% 40vh}' +
     'html.pt-in body{animation:pt-in 800ms ' + E + ' backwards}' +
