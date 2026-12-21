@@ -1,6 +1,7 @@
 /* "See how I solved it" opens the case study by growing its card to full screen first.
    Closing the case study comes back here and shrinks the full screen into the same card. */
 (function () {
+  window.__caseOpen = 1;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SEL = '.h2c, article.card, .pp-mc';
   var EASE = 'cubic-bezier(.65,0,.35,1)', T = 1000;

@@ -402,6 +402,7 @@ main{animation:cs-in .8s ease backwards}@keyframes cs-in{from{opacity:0}}
 .hline .line{grid-template-columns:repeat(4,minmax(0,1fr))}
 </style>
 <script src="/assets/analytics.js" defer></script>
+<script src="/assets/page-transition.js"></script>
 </head>
 <body>
 
@@ -410,7 +411,7 @@ main{animation:cs-in .8s ease backwards}@keyframes cs-in{from{opacity:0}}
   <nav aria-label="Chapters">
    <a href="#role">My role</a><a href="#problem">Problem</a><a href="#stakes">Stakes</a><a href="#goal">Goal</a><a href="#design">What I designed</a><a href="#result">Result</a><a href="#how">Decision/Trade-offs</a><a href="#proof">Proof</a>
   </nav>
-  <a class="x" href="../../" aria-label="Close and go home">×</a>
+  <a class="x" data-pt-skip href="../../" aria-label="Close and go home">×</a>
  </div>
  <span class="prog" id="prog"></span>
 </header>
