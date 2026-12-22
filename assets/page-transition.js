@@ -18,6 +18,7 @@
   // coming back from a closing case study: it already shrank into its card, so show the page at once
   var back = null;
   try { back = sessionStorage.getItem('caseBack'); sessionStorage.removeItem('caseBack'); } catch (e) {}
+  window.__caseBack = back; // nav-grow.js reads this too
   if (!back) root.classList.add('pt-in');
   // when the browser runs its own page fade, drop ours so the new page is painted from the first frame
   window.addEventListener('pagereveal', function (e) { if (e.viewTransition) root.classList.remove('pt-in'); });
@@ -32,7 +33,7 @@
     var href = a.getAttribute('href');
     if (!href || href.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(href)) return;
     if (a.hasAttribute('data-pt-skip')) return;
-    if (window.__caseOpen && /transaction-search\/$/.test(a.pathname)) return; // the card opener handles these
+    if (window.__navGrow) return; // nav-grow.js grows the clicked container instead
     var u = new URL(a.href, location.href);
     if (u.origin !== location.origin) return;
     if (/\.(pdf|jpg|png|zip)$/i.test(u.pathname)) return;

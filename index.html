@@ -272,6 +272,30 @@ html{overflow-x:clip}
 @media (min-width:901px){#contact .cb-wrap{flex:1;gap:48px}#contact .cb-card{flex:1;grid-template-columns:minmax(0,38fr) minmax(0,62fr)}#contact .cb-right{justify-content:center;gap:24px}#contact .cb-left{justify-content:center}#contact .cb-tiles{flex:none}#contact textarea.cmsg{min-height:128px;font-size:18px!important}}
 @media (max-width:600px){.cb-main{font-size:32px;line-height:40px}.about-big{font-size:28px!important;line-height:36px!important}}
 </style>
+<style id="hstack">
+#work .hst-ctl{display:flex;align-items:center;gap:16px;margin-left:auto}
+#work .hst-n{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;line-height:16px;letter-spacing:.14em;color:#6E6E73}
+#work .hst-dots{display:flex;gap:8px}#work .hst-dots i{display:block;width:24px;height:4px;border-radius:2px;background:rgba(20,20,20,.16);transition:width .3s,background-color .3s}#work .hst-dots i.on{width:40px;background:#141414}
+#work .hst-b{width:48px;height:48px;border-radius:50%;border:1px solid rgba(20,20,20,.2);background:#FFFFFF;color:#141414;font:500 18px/1 'DM Sans',system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background-color .2s,border-color .2s,color .2s}
+#work .hst-b:hover{background:#0303FE;border-color:#0303FE;color:#FFFFFF}#work .hst-b:focus-visible{outline:2px solid #0303FE;outline-offset:2px}
+.hst{margin-top:32px}.hst-deck{display:grid;position:relative}
+.hst .hs{grid-area:1/1;position:relative;transition:transform .7s cubic-bezier(.32,.72,0,1),opacity .7s,filter .7s;transform-origin:50% 0}
+.hst .hs .h2c{margin-top:0}
+.hst .hs[data-pos="0"]{z-index:3}
+.hst .hs[data-pos="1"]{transform:translateY(-16px) scale(.96);z-index:2;filter:brightness(.92)}
+.hst .hs[data-pos="-1"]{transform:translateY(64px) scale(1.02);opacity:0;z-index:4;pointer-events:none}
+.hst .hs[data-pos="1"] .h2c{pointer-events:none}
+.ang .h2c{background:#F1EDFC;color:#141414}.ang .h2c::before{display:none}
+.ang .h2c .wm{color:rgba(89,43,217,.06)}
+.ang .h2c .meta span,.ang .h2c .steps span,.ang .h2c .prob span{color:#6E6E73}
+.ang .h2c .meta b,.ang .h2c .prob h3{color:#141414}
+.ang .h2c .steps{border-top-color:rgba(20,20,20,.12)}.ang .h2c .steps p{color:#4A4A4E}
+.ang .h2c .btn{background:#141414;color:#FFFFFF}.ang .h2c .btn:hover{background:#0303FE;color:#FFFFFF}
+.ang .h2c .ph{box-shadow:0 2px 4px rgba(20,24,40,.10),0 16px 32px rgba(20,24,40,.12),0 40px 80px rgba(20,24,40,.14),0 0 0 1px rgba(0,0,0,.25)}
+@media (max-width:900px){#work .hst-ctl{order:3;width:100%;margin-left:0}}
+@media (max-width:600px){#work .hst-dots{display:none}#work .hst-ctl{gap:8px}#work .hst-n{margin-right:auto}}
+@media (prefers-reduced-motion:reduce){.hst .hs{transition:none}}
+</style>
 </head>
 <body>
 <div id="dc-app"></div>
@@ -311,9 +335,13 @@ html{overflow-x:clip}
 <section id="work" class="alt fold" aria-labelledby="work-title">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 32px;">
 <div style="display: flex; flex-direction: column; gap: 24px;"><div style="position: relative; align-self: flex-start;"><h2 id="work-title" style="margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 1; letter-spacing: -0.02em; padding-bottom: 8px;"><span style="color: #141414;">Latest</span> <span style="color: #8A8A8E;">work.</span></h2></div></div>
+<div class="hst-ctl" aria-label="Choose a case study"><span class="hst-n" aria-live="polite">01 / 02</span><span class="hst-dots" aria-hidden="true"><i class="on"></i><i></i></span><button type="button" class="hst-b" data-d="-1" aria-label="Show the previous case study">←</button><button type="button" class="hst-b" data-d="1" aria-label="Show the next case study">→</button></div>
 <a href="work/" class="hv-link wk-all" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; font-size: 16px; font-weight: 500; color: #0303FE; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; box-sizing: border-box; white-space: nowrap;">See all work →</a>
 </div>
 
+<div class="hst" id="hst" aria-roledescription="carousel" aria-label="Latest case studies">
+<div class="hst-deck">
+<div class="hs" data-pos="0" role="group" aria-roledescription="slide" aria-label="1 of 2: Transaction search">
 <div class="h2c">
 <p class="wm" aria-hidden="true">Search</p>
 <ul class="meta"><li><span>Status</span><b class="live"><i aria-hidden="true"></i>Live</b></li><li><span>Project</span><b>Transaction search</b></li><li><span>Industry</span><b>Fintech</b></li><li><span>My role</span><b>Design lead, 0→1</b></li></ul>
@@ -323,6 +351,21 @@ html{overflow-x:clip}
 <a class="btn" href="work/transaction-search/">See how I solved it →</a>
 </div>
 <div class="stage"><div class="ph"><i class="l" aria-hidden="true" style="top:118px;height:30px"></i><i class="l" aria-hidden="true" style="top:166px;height:56px"></i><i class="l" aria-hidden="true" style="top:232px;height:56px"></i><i class="r" aria-hidden="true" style="top:190px;height:86px"></i><div><div class="scr"><span class="di" aria-hidden="true"></span><div class="sb" aria-hidden="true"><span>9:41</span><span style="display: inline-flex; gap: 5px; align-items: center;"><svg width="17" height="11" viewBox="0 0 17 11" fill="#000"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.5" y="5" width="3" height="6" rx="1"></rect><rect x="9" y="2.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="0" width="3" height="11" rx="1"></rect></svg><svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="#000" opacity=".4"></rect><rect x="2" y="2" width="15" height="7" rx="1.6" fill="#000"></rect><rect x="21.5" y="3.5" width="1.5" height="4" rx="0.7" fill="#000" opacity=".4"></rect></svg></span></div><div class="nv"><iframe title="Northwake app: searching for a transaction (plays by itself)" tabindex="-1" src="assets/nw-demo/auto.html" loading="lazy"></iframe></div></div></div></div></div>
+</div>
+</div>
+<div class="hs ang" data-pos="1" role="group" aria-roledescription="slide" aria-label="2 of 2: Angio App" aria-hidden="true" inert>
+<div class="h2c">
+<p class="wm" aria-hidden="true">Angio</p>
+<ul class="meta"><li><span>Status</span><b class="live"><i aria-hidden="true"></i>Live</b></li><li><span>Project</span><b>Angio App</b></li><li><span>Industry</span><b>Health</b></li><li><span>My role</span><b>Research to final screens</b></li></ul>
+<div class="txt">
+<div class="prob"><span>The problem</span><h3>A heart report took 1.5&nbsp;days. <br>Surgery had to wait.</h3></div>
+<ul class="steps"><li><span>What I designed</span><p>An app that helps cardiologists make an angiogram report in a few minutes.</p></li><li><span>The result</span><p>5 min or less to make an angiogram report, <br>down from 1.5 days</p></li></ul>
+<a class="btn" href="work/angio-app/" aria-label="See how I solved the Angio app">See how I solved it →</a>
+</div>
+<div class="stage"><div class="ph"><i class="l" aria-hidden="true" style="top:118px;height:30px"></i><i class="l" aria-hidden="true" style="top:166px;height:56px"></i><i class="l" aria-hidden="true" style="top:232px;height:56px"></i><i class="r" aria-hidden="true" style="top:190px;height:86px"></i><div><div class="scr"><img src="work/img/angio-list-2026.jpg" alt="Angio App patient list: each patient shows how much of the report is done." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top"><span class="di" aria-hidden="true"></span></div></div></div></div>
+</div>
+</div>
+</div>
 </div>
 
 </section>
@@ -463,6 +506,7 @@ class Component extends DCLogic {
 }
 dcBoot(Component);
 </script>
-<script src="/assets/case-open.js" defer></script>
+<script src="/assets/home-stack.js" defer></script>
+<script src="/assets/nav-grow.js" defer></script>
 </body>
 </html>
