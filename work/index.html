@@ -195,6 +195,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <style>.tsx{border-radius:28px;background:none;padding:0}.tsx .h2c{margin-top:0}</style>
 <style id="review-dec22">.site-nav a{min-width:44px;justify-content:center}@media (max-width:360px){.site-header{column-gap:8px!important}.site-header a{padding-left:16px!important;padding-right:16px!important}.site-header>a{padding:0!important}}</style>
+<style id="aw-fs">
+.fs{position:relative;margin-top:32px}
+.fs-trk{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;outline:none;margin-right:calc(50% - 50vw);padding-right:calc(50vw - 50%);scroll-padding-left:0;cursor:grab}
+.fs-trk::-webkit-scrollbar{display:none}.fs-trk.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.fs-trk>.card{flex:0 0 var(--cw,1072px);scroll-snap-align:start;margin:0}
+.fs-trk>.card .h2c{margin-top:0}
+.fs-trk>.card[hidden]{display:none}
+.fs-trk:focus-visible{outline:2px solid #0303FE;outline-offset:8px;border-radius:28px}
+.fs-ctl{display:flex;align-items:center;gap:24px;margin-top:32px}
+.fs-bar{flex:1;height:2px;background:rgba(20,20,20,.12);border-radius:1px;overflow:hidden}.fs-bar i{display:block;height:100%;width:50%;background:#141414;transition:transform .5s cubic-bezier(.32,.72,0,1)}
+.fs-cnt{margin:0;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;line-height:16px;letter-spacing:.14em;color:#6E6E73}
+.fs-ar{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border-radius:10px;border:1px solid rgba(20,20,20,.2);background:transparent;color:#141414;font:inherit;font-size:16px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.fs-ar:hover{background:#0303FE;border-color:#0303FE;color:#FFFFFF}.fs-ar:disabled{opacity:.32;pointer-events:none}
+.fs-trk a,.fs-trk img{-webkit-user-drag:none}
+.h2c .ph .scr img{-webkit-user-drag:none}
+@media (max-width:600px){.fs-trk{gap:16px}.fs-ctl{margin-top:24px;gap:16px}}
+.ang .h2c{background:#F1EDFC;color:#141414}.ang .h2c::before{display:none}
+.ang .h2c .wm{color:rgba(89,43,217,.06)}
+.ang .h2c .meta span,.ang .h2c .steps span,.ang .h2c .prob span{color:#6E6E73}
+.ang .h2c .meta b{color:#141414}.ang .h2c .h2c-t{color:#141414}
+.ang .h2c .steps{border-top-color:rgba(20,20,20,.12)}.ang .h2c .steps p{color:#4A4A4E}
+.ang .h2c .btn{background:#141414;color:#FFFFFF}.ang .h2c .btn:hover{background:#0303FE;color:#FFFFFF}
+.ang .h2c .ph{box-shadow:0 2px 4px rgba(20,24,40,.10),0 16px 32px rgba(20,24,40,.12),0 40px 80px rgba(20,24,40,.14),0 0 0 1px rgba(0,0,0,.25)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -213,7 +237,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <p id="aw-live" class="sr" aria-live="polite" style="margin:0;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
 <div class="grid">
-<article class="card proj tsx" data-cat="Design" data-ind="fintech">
+<div class="fs" aria-roledescription="carousel" aria-label="Case studies"><div class="fs-trk" id="fsTrk" tabindex="0"><article class="card proj tsx" data-cat="Design" data-ind="fintech">
 <div class="h2c">
 <p class="wm" aria-hidden="true">Search</p>
 <ul class="meta"><li><span>Status</span><b class="live"><i aria-hidden="true"></i>Live</b></li><li><span>Project</span><b>Transaction search</b></li><li><span>Industry</span><b>Fintech</b></li><li><span>My role</span><b>Design lead, 0→1</b></li></ul>
@@ -224,18 +248,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 <div class="stage"><div class="ph"><i class="l" aria-hidden="true" style="top:118px;height:30px"></i><i class="l" aria-hidden="true" style="top:166px;height:56px"></i><i class="l" aria-hidden="true" style="top:232px;height:56px"></i><i class="r" aria-hidden="true" style="top:190px;height:86px"></i><div><div class="scr"><span class="di" aria-hidden="true"></span><div class="sb" aria-hidden="true"><span>9:41</span><span style="display: inline-flex; gap: 5px; align-items: center;"><svg width="17" height="11" viewBox="0 0 17 11" fill="#000"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.5" y="5" width="3" height="6" rx="1"></rect><rect x="9" y="2.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="0" width="3" height="11" rx="1"></rect></svg><svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="#000" opacity=".4"></rect><rect x="2" y="2" width="15" height="7" rx="1.6" fill="#000"></rect><rect x="21.5" y="3.5" width="1.5" height="4" rx="0.7" fill="#000" opacity=".4"></rect></svg></span></div><div class="nv"><iframe title="Northwake app: searching for a transaction (plays by itself)" tabindex="-1" src="../assets/nw-demo/auto.html" loading="lazy"></iframe></div></div></div></div></div>
 </div>
-</article>
-<article class="card wd proj" data-cat="Design" data-ind="health">
-<div class="phone-col"><div class="phone-stack"><div class="iph" ><span class="btn-s" aria-hidden="true" style="left:-3px;top:118px;height:30px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="left:-3px;top:166px;height:56px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="left:-3px;top:232px;height:56px;border-radius:2px 0 0 2px"></span><span class="btn-s" aria-hidden="true" style="right:-3px;top:190px;height:86px;border-radius:0 2px 2px 0"></span><div class="shell"><div class="bez"><div class="scr"><img src="img/angio-list-2026.jpg" alt="Angio App patient list: each patient shows how much of the report is done." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top"><span class="isl" aria-hidden="true"></span></div></div></div></div></div></div>
-<div>
-<p class="wk-lab"><span class="dot" aria-hidden="true"></span>Live · Angio App for Narayana Health</p>
-<ol class="wd-steps">
-<li><span class="wd-n">01</span><div><p class="wd-k">The problem</p><h2 class="wd-p">A heart report took 1.5 days. Surgery had to wait.</h2></div></li>
-<li><span class="wd-n">02</span><div><p class="wd-k">What I designed</p><p class="wd-d">An app that helps cardiologists make an angiogram report in a few minutes.</p></div></li>
-<li class="on"><span class="wd-n">03</span><div><p class="wd-k">The result</p><div class="wd-r"><span class="wd-num">5 min</span><span class="wd-txt"><span class="wd-say">or less to make an angiogram<br>report, down from 1.5 days</span></span></div></div></li>
-</ol>
-<div class="wd-foot"><p class="wd-role"><b>My role:</b> Research, ideas, design language, final screens and testing with doctors.</p><a class="btn" href="angio-app/" aria-label="See how I solved the Angio app">See how I solved it →</a></div>
-</div></article>
+</article><article class="card proj tsx ang" data-cat="Design" data-ind="health">
+<div class="h2c">
+<p class="wm" aria-hidden="true">Angio</p>
+<ul class="meta"><li><span>Status</span><b class="live"><i aria-hidden="true"></i>Live</b></li><li><span>Project</span><b>Angio App</b></li><li><span>Industry</span><b>Health</b></li><li><span>My role</span><b>Research to final screens</b></li></ul>
+<div class="txt">
+<div class="prob"><span>The problem</span><h2 class="h2c-t">A heart report took 1.5&nbsp;days. <br>Surgery had to wait.</h2></div>
+<ul class="steps"><li><span>What I designed</span><p>An app that helps cardiologists make an angiogram report in a few minutes.</p></li><li><span>The result</span><p>5 min or less to make an angiogram report, <br>down from 1.5 days</p></li></ul>
+<a class="btn" href="angio-app/" aria-label="See how I solved the Angio app">See how I solved it →</a>
+</div>
+<div class="stage"><div class="ph"><i class="l" aria-hidden="true" style="top:118px;height:30px"></i><i class="l" aria-hidden="true" style="top:166px;height:56px"></i><i class="l" aria-hidden="true" style="top:232px;height:56px"></i><i class="r" aria-hidden="true" style="top:190px;height:86px"></i><div><div class="scr"><img src="img/angio-list-2026.jpg" alt="Angio App patient list: each patient shows how much of the report is done." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top"><span class="di" aria-hidden="true"></span></div></div></div></div>
+</div>
+</article></div><div class="fs-ctl"><div class="fs-bar"><i id="fsBi"></i></div><p class="fs-cnt" id="fsCnt">01 / 02</p><button class="fs-ar" id="fsPv" type="button" aria-label="Previous case study">←</button><button class="fs-ar" id="fsNx" type="button" aria-label="Next case study">→</button></div></div>
 <p class="empty" hidden>No projects here yet. Try All.</p>
 </div>
 <section class="more" aria-labelledby="more-t">
@@ -402,5 +426,21 @@ window.addEventListener('popstate',route);
 if(all[location.hash.slice(1)])route();})();
 </script>
 <script src="/assets/nav-grow.js" defer></script>
+<script>
+(function(){var t=document.getElementById('fsTrk');if(!t)return;var pv=document.getElementById('fsPv'),nx=document.getElementById('fsNx');
+function cards(){return [].filter.call(t.children,function(c){return !c.hidden&&c.offsetParent!==null})}
+function step(){var c=cards();return c.length>1?c[1].offsetLeft-c[0].offsetLeft:t.clientWidth}
+function idx(){return Math.round(t.scrollLeft/step())}
+function up(){var n=cards().length||1,i=Math.min(n-1,idx());document.getElementById('fsCnt').textContent='0'+(i+1)+' / 0'+n;var b=document.getElementById('fsBi');b.style.width=(100/n)+'%';b.style.transform='translateX('+(i*100)+'%)';pv.disabled=i<=0;nx.disabled=i>=n-1;document.querySelector('.fs-ctl').style.display=n>1?'':'none'}
+t.addEventListener('scroll',function(){requestAnimationFrame(up)});
+nx.onclick=function(){t.scrollTo({left:(idx()+1)*step()})};pv.onclick=function(){t.scrollTo({left:Math.max(0,idx()-1)*step()})};
+t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();nx.click()}if(e.key==='ArrowLeft'){e.preventDefault();pv.click()}});
+function cw(){t.style.setProperty('--cw',t.parentNode.clientWidth+'px')}cw();addEventListener('resize',cw);
+var dn=false,sx=0,sl=0,mv=0;t.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;dn=true;mv=0;sx=e.clientX;sl=t.scrollLeft});
+addEventListener('pointermove',function(e){if(!dn)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){t.classList.add('drag')}mv=Math.max(mv,Math.abs(dx));t.scrollLeft=sl-dx});
+addEventListener('pointerup',function(){if(!dn)return;dn=false;var d=t.scrollLeft-sl,i=Math.round(sl/step())+(d>step()*.15?1:d<-step()*.15?-1:0);t.classList.remove('drag');t.scrollTo({left:Math.max(0,i)*step()})});
+t.addEventListener('click',function(e){if(mv>6){e.preventDefault();e.stopPropagation();mv=0}},true);
+new MutationObserver(up).observe(t,{attributes:true,subtree:true,attributeFilter:['hidden','style','class']});addEventListener('resize',up);up()})();
+</script>
 </body>
 </html>
