@@ -39,6 +39,38 @@
   }
   function samePage(u) { return u.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, ''); }
 
+
+  // Go back to the page we came from. In-page #links add history entries, so a plain
+  // history.back() can stay on this page (and leave it blank). Find the right entry, and if
+  // we are somehow still here a moment later, open the page directly.
+  function goBackTo(from) {
+    var target = from && from.path;
+    var moved = false;
+    window.addEventListener('pagehide', function () { moved = true; }, { once: true });
+    try {
+      if (window.navigation && navigation.entries && navigation.currentEntry) {
+        var es = navigation.entries(), ci = navigation.currentEntry.index, key = null;
+        for (var i = ci - 1; i >= 0; i--) {
+          var u = new URL(es[i].url);
+          if (u.pathname !== location.pathname) { if (u.pathname === target) key = es[i].key; break; }
+        }
+        if (key) navigation.traverseTo(key); else history.back();
+      } else {
+        var n = 1 + (window.__hashSteps || 0);
+        history.go(-n);
+      }
+    } catch (e) { history.back(); }
+    setTimeout(function () {
+      if (moved || !target) return;
+      try { sessionStorage.setItem('navRestoreY', String(from.sy || 0)); } catch (e) {}
+      location.replace(location.origin + target);
+    }, 1500);
+  }
+  window.__navBack = goBackTo;
+  // count in-page steps (used where the Navigation API is missing)
+  window.__hashSteps = 0;
+  window.addEventListener('hashchange', function () { window.__hashSteps++; });
+
   // ---------- back on the page we left: the full screen shrinks into what was clicked ----------
   function shrinkHere(e) {
     var from = read('navFrom');
@@ -67,6 +99,7 @@
       setTimeout(function () { o.remove(); }, T + 400);
     }, 40);
   }
+  try { var ry = sessionStorage.getItem('navRestoreY'); if (ry !== null) { sessionStorage.removeItem('navRestoreY'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; window.scrollTo(0, +ry); requestAnimationFrame(function () { window.scrollTo(0, +ry); }); } } catch (e) {}
   window.addEventListener('pageshow', function (e) {
     if (window.__restoreNav) { var f = read('navFrom'); if (f && f.path === location.pathname) window.__restoreNav(f); }
     shrinkHere(e);
@@ -79,7 +112,7 @@
     var b = document.body, de = document.documentElement, y = scrollY;
     if (!r || reduce || Math.abs((from.vw || vw) - vw) > 2) {
       b.style.transition = 'opacity .4s ease'; b.style.opacity = 0;
-      setTimeout(function () { history.back(); }, 400); return;
+      setTimeout(function () { goBackTo(from); }, 400); return;
     }
     document.querySelectorAll('body *').forEach(function (el) {
       if (getComputedStyle(el).position !== 'fixed') return;
@@ -99,7 +132,7 @@
     b.style.transform = 'translate(' + r.l + 'px,' + r.t + 'px) scale(' + s + ')';
     b.style.clipPath = 'inset(' + y + 'px ' + Math.max(0, W - vw) + 'px ' + (H - y - r.h / s) + 'px 0px round ' + ((from.rad || 12) / s) + 'px)';
     try { sessionStorage.setItem('caseBack', '1'); } catch (x) {}
-    setTimeout(function () { history.back(); }, T + 40);
+    setTimeout(function () { goBackTo(from); }, T + 40);
   }
 
   document.addEventListener('click', function (e) {
@@ -114,7 +147,7 @@
     // a close button, or a link to the page we came from: go back into its container
     var from = read('caseFrom'), ref = null;
     try { ref = new URL(document.referrer); } catch (x) {}
-    if (from && ref && ref.origin === location.origin && ref.pathname === from.path && history.length > 1 &&
+    if (from && ref && ref.origin === location.origin && ref.pathname === from.path && 
         (a.classList.contains('x') || u.pathname === from.path)) {
       e.preventDefault(); closeInto(from); return;
     }
@@ -126,7 +159,7 @@
     var dbg = destBg(u.pathname);
     var info = {
       path: location.pathname, k: card ? 'c' : 'a', i: [].indexOf.call(list, el),
-      r: { l: r.left, t: r.top, w: r.width, h: r.height }, vw: innerWidth,
+      r: { l: r.left, t: r.top, w: r.width, h: r.height }, vw: innerWidth, sy: scrollY,
       rad: parseFloat(cs.borderRadius) || (card ? 28 : 12), bg: bgOf(el), pbg: bgOf(el.parentElement), dbg: dbg,
       extra: window.__navExtra ? window.__navExtra() : null
     };

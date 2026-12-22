@@ -799,14 +799,14 @@ addEventListener('scroll',onPin,{passive:true});onPin();
  if(x)x.addEventListener('click',e=>{
   let from=null;try{from=JSON.parse(sessionStorage.getItem('caseFrom')||'null')}catch(_){}
   let ref=null;try{ref=new URL(document.referrer)}catch(_){}
-  if(!from||!ref||ref.origin!==location.origin||ref.pathname!==from.path||history.length<2)return;
+  if(!from||!ref||ref.origin!==location.origin||ref.pathname!==from.path)return;
   e.preventDefault();
   // Reverse of the open: this page shrinks into the card it came from while its content fades,
   // all in one motion, then we go back and the real card is sitting right there.
   const r=from.r,vw=innerWidth,vh=innerHeight;
   if(!r||matchMedia('(prefers-reduced-motion: reduce)').matches||Math.abs((from.vw||vw)-vw)>2){
    const m=document.querySelector('main');if(m){m.style.transition='opacity .4s ease';m.style.opacity=0}
-   setTimeout(()=>history.back(),400);return;
+   setTimeout(()=>window.__navBack?window.__navBack(from):history.back(),400);return;
   }
   const E='cubic-bezier(.65,0,.35,1)',T=1000,b=document.body,de=document.documentElement,y=scrollY;
   // pinned or fixed bits would jump once the page is transformed: pin them where they are now
@@ -825,7 +825,7 @@ addEventListener('scroll',onPin,{passive:true});onPin();
   b.style.transform='translate('+r.l+'px,'+r.t+'px) scale('+s+')';
   b.style.clipPath='inset('+y+'px '+Math.max(0,W-vw)+'px '+(H-y-r.h/s)+'px 0px round '+((from.rad||28)/s)+'px)';
   try{sessionStorage.setItem('caseBack','1')}catch(_){}
-  setTimeout(()=>history.back(),T+40);
+  setTimeout(()=>window.__navBack?window.__navBack(from):history.back(),T+40);
  });
 }
 
