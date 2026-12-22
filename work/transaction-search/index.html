@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0A0A0B;--p1:#121213;--p2:#18181A;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#F5F5F3;--t2:rgba(245,245,243,.72);--t3:rgba(245,245,243,.52);--blue:#0303FE;--blue-t:#8C93FF;--green:#4CAF50}
+:root{color-scheme:dark;--bg:#0A0A0B;--p1:#121213;--p2:#18181A;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#F5F5F3;--t2:rgba(245,245,243,.72);--t3:rgba(245,245,243,.52);--blue:#8C93FF;--blue-t:#8C93FF;--green:#4CAF50}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;margin:0;letter-spacing:-.015em}
 p{margin:0}
-.lab{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)}
+.lab{font-family:'DM Mono',ui-monospace,monospace;font-size:14px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 64px}
 section{position:relative;padding:128px 0}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 24px;border-radius:10px;font:500 16px/1.2 'DM Sans',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
@@ -36,10 +36,10 @@ section{position:relative;padding:128px 0}
 .bar .x{margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;text-decoration:none;color:var(--t2);font-size:24px}
 .bar .x:hover{background:rgba(255,255,255,.08);color:var(--ink)}
 .prog{position:absolute;left:0;bottom:-1px;height:1px;background:var(--blue-t);width:0}
-.note{font-size:13px;color:var(--t3);text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+.note{font-size:14px;color:var(--t3);text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
 
 /* phone */
-.phone{position:relative;width:320px;aspect-ratio:685/1415.5;background:url(m/iphone.webp) center/100% 100% no-repeat;filter:drop-shadow(0 24px 48px rgba(0,0,0,.5)) drop-shadow(0 48px 96px rgba(3,3,254,.16));flex:none}
+.phone{position:relative;width:320px;aspect-ratio:685/1415.5;background:url(m/iphone.webp) center/100% 100% no-repeat;filter:drop-shadow(0 24px 48px rgba(0,0,0,.5)) drop-shadow(0 48px 96px rgba(140,147,255,.16));flex:none}
 .phone>div{position:absolute;left:4.063%;top:1.593%;width:91.96%;height:96.76%;border-radius:14.6%/6.72%;overflow:hidden;background:#000}
 .phone>div::after{content:"";position:absolute;left:35.03%;top:2.19%;width:29.81%;height:4%;border-radius:999px;background:#000;z-index:4}
 .scr{position:relative;width:100%;height:100%;overflow:hidden;background:#F3F6F7}
@@ -53,7 +53,7 @@ section{position:relative;padding:128px 0}
 
 /* hero */
 .hero{padding:64px 0 0;overflow:hidden;min-height:calc(100vh - 100px);display:flex}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 60% at 76% 50%,rgba(3,3,254,.22),transparent 70%),radial-gradient(60% 80% at 20% 0%,rgba(255,255,255,.04),transparent 60%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 60% at 76% 50%,rgba(140,147,255,.22),transparent 70%),radial-gradient(60% 80% at 20% 0%,rgba(255,255,255,.04),transparent 60%);pointer-events:none}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:end;position:relative;width:100%}
 .hero .wrap>div:first-child{align-self:center;padding-bottom:64px}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);font-size:14px;color:var(--t2);background:rgba(255,255,255,.03)}
@@ -82,7 +82,7 @@ section{position:relative;padding:128px 0}
 .st .num{margin:32px 0 24px}
 .st h3{font-size:clamp(32px,3.6vw,48px);line-height:1.12;max-width:640px}
 .st p{color:var(--t2);margin-top:16px;max-width:560px;font-size:clamp(17px,1.4vw,20px)}
-.st small{display:block;margin-top:24px;font-size:13px;color:var(--t3)}
+.st small{display:block;margin-top:24px;font-size:14px;color:var(--t3)}
 .num{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:400 14px 'DM Mono',monospace;background:var(--blue);color:#fff}
 .pph{display:flex;align-items:center;gap:24px}
 .pph .phone{width:min(320px,calc((100vh - 160px) * 685 / 1415.5))}
@@ -92,7 +92,7 @@ section{position:relative;padding:128px 0}
 .fun{margin-top:64px;display:flex;flex-direction:column;gap:8px}
 .fun .r{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
 .fun .r b{font:400 32px/1 'Playfair Display',serif}
-.fun .r small{display:block;font-size:13px;color:var(--t3);margin-top:4px}
+.fun .r small{display:block;font-size:14px;color:var(--t3);margin-top:4px}
 .fun .bw{height:48px;border-radius:8px;background:rgba(255,255,255,.04);overflow:hidden}
 .fun .bf{height:100%;width:0;border-radius:8px;background:rgba(255,255,255,.14);display:flex;align-items:center;padding:0 16px;font-size:14px;color:var(--t2);white-space:nowrap;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
 .fun .r.hl .bf{background:var(--blue);color:#fff}
@@ -102,7 +102,7 @@ section{position:relative;padding:128px 0}
 .sbar .t i{display:block}
 .sbar .k{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:14px;color:var(--t2)}
 .sbar .k span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--c)}
-.srcl{margin-top:24px;font-size:13px;color:var(--t3)}
+.srcl{margin-top:24px;font-size:14px;color:var(--t3)}
 .goal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:80px}
 .card{background:var(--p2);border:1px solid var(--line);border-radius:24px;padding:40px}
 .card .lab{margin-bottom:16px}
@@ -112,7 +112,7 @@ section{position:relative;padding:128px 0}
 .card .duo span{display:block;margin-top:8px;font-size:14px;color:var(--t3);max-width:200px}
 .hyp{list-style:none;margin:24px 0 0;padding:0}
 .hyp li{padding:16px 0;border-top:1px solid var(--line);color:var(--t2);display:flex;justify-content:space-between;gap:16px}
-.hyp li span{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);white-space:nowrap}
+.hyp li span{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);white-space:nowrap}
 
 /* features: sticky phone */
 .feat{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:64px;margin-top:64px}
@@ -171,7 +171,7 @@ section{position:relative;padding:128px 0}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
 .ba .knob{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--blue-t);z-index:2;pointer-events:none}
 .ba .knob::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px}
-.ba .tg{position:absolute;top:8px;z-index:2;font:400 11px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff}
+.ba .tg{position:absolute;top:8px;z-index:2;font:400 14px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff}
 
 /* proof */
 .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:64px}
@@ -190,11 +190,11 @@ section{position:relative;padding:128px 0}
 
 /* close */
 .end{text-align:center;padding:160px 0;overflow:hidden}
-.end::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 60% at 50% 100%,rgba(3,3,254,.32),transparent 70%);pointer-events:none}
+.end::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 60% at 50% 100%,rgba(140,147,255,.32),transparent 70%);pointer-events:none}
 .end h2{font-size:clamp(40px,5vw,72px);line-height:1.08;max-width:880px;margin:24px auto 48px;position:relative}
 .end .ctas{justify-content:center;position:relative}
-foot{display:block;border-top:1px solid var(--line);padding:32px 0;font-size:13px;color:var(--t3)}
-foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot{display:block;border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--t3)}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 /* float */
 .float{position:fixed;right:24px;bottom:24px;z-index:30;display:flex;align-items:center;gap:16px;padding:16px 16px 16px 24px;border-radius:16px;background:rgba(24,24,26,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line2);box-shadow:0 16px 40px rgba(0,0,0,.4);transform:translateY(160%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -273,7 +273,7 @@ foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .fl img{transition:opacity .45s ease,clip-path .6s cubic-bezier(.2,.7,.2,1)}
 .fl img.up{clip-path:inset(100% 0 0 0)}
 .fl img.up.vis{clip-path:inset(0 0 0 0)}
-.tap{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(3,3,254,.28);border:2px solid rgba(3,3,254,.9);opacity:0;transform:scale(.4);pointer-events:none;z-index:3}
+.tap{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(140,147,255,.28);border:2px solid rgba(140,147,255,.9);opacity:0;transform:scale(.4);pointer-events:none;z-index:3}
 .tap.go{animation:tap .6s ease-out}
 @keyframes tap{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
 .typ{position:absolute;top:7.4%;height:4.6%;right:56.5%;left:15.5%;background:#fff;z-index:2;display:none}
@@ -310,7 +310,7 @@ foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .drafts{display:grid;grid-template-columns:120px minmax(0,400px) minmax(0,1fr);gap:24px 32px;align-items:center}
 .drafts .dl{font-size:17px;color:var(--ink)}
 .drafts img{width:100%;display:block;border-radius:12px}
-.drafts small{display:block;margin-top:8px;font-size:13px;color:var(--t3)}
+.drafts small{display:block;margin-top:8px;font-size:14px;color:var(--t3)}
 .drafts p{font-size:16px;color:var(--t2)}
 .drafts p b{font-weight:500;color:var(--ink)}
 .cg{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px 32px;max-width:960px}
@@ -338,7 +338,7 @@ foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  .cg{grid-template-columns:minmax(0,1fr);gap:8px}
  .c2{grid-template-columns:minmax(0,1fr)}
  .hline .line{grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 0;gap:8px}
- .hline .line span{font-size:12px;gap:8px}
+ .hline .line span{font-size:14px;gap:8px}
  .hline .line span::before{width:12px;height:12px}
  .flow .phone{width:180px}
 }
@@ -351,7 +351,7 @@ foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .blk>.phone{width:264px}
 @media (max-width:900px){.blk>.phone{width:240px}}
 #design .st .use{display:block}
-@media (max-width:900px){.hline .line{display:flex;justify-content:space-between}.hline .line span{padding-right:0;font-size:11px;gap:6px;background:none}.hline .line .fill,.hline .line::before{display:none}}
+@media (max-width:900px){.hline .line{display:flex;justify-content:space-between}.hline .line span{padding-right:0;font-size:14px;gap:6px;background:none}.hline .line .fill,.hline .line::before{display:none}}
 /* round 2: each How chapter = its own pinned fold, one block per scroll step */
 .chl{color:var(--blue-t)!important}
 .ch3{font-size:clamp(32px,3.6vw,48px);line-height:1.12;margin:0 0 32px;max-width:720px}
@@ -399,6 +399,74 @@ main{animation:cs-in .8s ease backwards}@keyframes cs-in{from{opacity:0}}
 .fl{transition:opacity .6s ease}
 .rail i{transition:height .6s ease,background .6s ease}
 
+/* ===== review, 22 Dec ===== */
+.bar nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px}
+.bar .x{width:44px;height:44px;top:10px}
+.bar .now{display:none}
+.bar nav{gap:0}.fun .r small{margin-top:8px}.flow{padding-left:8px;padding-right:8px}
+@media (max-width:900px){.bar .now{display:block;position:absolute;left:24px;top:20px;font-size:16px;line-height:24px;color:var(--ink)}.bar .x{right:12px}}
+/* one step leaves before the next comes in: .25s out, .35s in */
+.st,.fl{transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s;visibility:hidden}
+.st.on,.fl.on{transition:opacity .35s ease .25s,transform .35s cubic-bezier(.22,.8,.3,1) .25s;visibility:visible}
+.fl{transition:opacity .25s ease}.fl.on{transition:opacity .25s ease}.fl{visibility:visible}
+@media (min-width:901px){
+ .cst>.blk{visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+ .cst>.blk.on{visibility:visible;transition:opacity .35s ease .25s,transform .35s cubic-bezier(.22,.8,.3,1) .25s}
+ /* shorter chapter: less scrolling per step, no empty opening screen */
+ .chap{height:calc(100vh + (var(--n) - 1) * 60vh)}
+}
+/* The goal: no container, text sits on the page and lines up with the other folds */
+.card.gcard{background:none;border:0;border-radius:0;box-shadow:none;padding:0;max-width:none}
+/* rows of iPhones run edge to edge with equal gaps */
+.blk.wide .flow{justify-content:space-between}
+.blk.wide .flow figure{width:var(--fw,180px)}.blk.wide .flow .phone{width:100%}.blk.wide .flow figcaption{max-width:100%;text-wrap:balance}
+@media (min-width:601px){.blk.wide .flow{padding-left:0;padding-right:0}}
+@media (min-width:901px){.blk.wide .flow{--fw:min(220px,calc((100vh - 320px) * .484),calc((100vw - 296px) / 4))}.blk.wide .flow:not(:has(figure:nth-of-type(4))){--fw:min(264px,calc((100vh - 360px) * .484),calc((100vw - 296px) / 3))}}
+/* Recognition: the iPhone stays, the left text scrolls */
+@media (min-width:901px){
+ .cst>.blk.pinp{align-items:center}.pinp .mph{display:none}
+ .pinp .lt{display:grid}
+ .pinp .pn{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transform:translateY(24px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+ .pinp .pn.on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .35s ease .25s,transform .35s cubic-bezier(.22,.8,.3,1) .25s}
+ .pinp h4{font-size:clamp(32px,3.6vw,48px);line-height:1.12;max-width:640px;text-wrap:balance}
+ .pinp>.rail{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+}
+@media (max-width:900px){.pinp{display:block!important}.pinp>.phone,.pinp>.rail{display:none}.pinp .pn{display:flex;flex-direction:column;gap:32px;padding-bottom:64px}.pinp .pn:last-child{padding-bottom:0}.pinp .mph{align-self:center;width:240px}.pinp .pn:first-child .mph{order:-1}}
+#how>.wrap:first-child{min-height:0;padding-top:128px;padding-bottom:16px}
+.rm{margin-top:24px;max-width:720px}
+.rm summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;list-style:none;cursor:pointer;font-size:16px;color:var(--blue-t);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.rm summary::-webkit-details-marker{display:none}
+.rm[open] summary{font-size:0;gap:0}.rm[open] summary::after{content:"Read less";font-size:16px}
+.rm .kv{margin-top:8px}.rm .srcl{margin-top:16px}
+.flow:focus-visible{outline:2px solid var(--blue-t);outline-offset:4px;border-radius:8px}
+/* result: one number wins */
+.res{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:40px}
+.res div:first-child{grid-column:1/-1;display:flex;align-items:flex-end;gap:32px;padding-top:0;border-top:0}
+.res div:first-child b{font-size:clamp(96px,11.2vw,160px)}
+.res div:first-child span{max-width:200px;margin:0 0 16px;font-size:20px;line-height:28px}
+#result{padding:64px 0!important}
+/* thank you: the value created */
+.end h2{margin-bottom:0}
+.valb{position:relative;margin-top:64px}
+.val{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;text-align:left}
+.val li{padding-top:24px;border-top:1px solid var(--line2)}
+.val b{display:block;margin:16px 0 8px;font:400 clamp(32px,3.2vw,44px)/1.15 'Playfair Display',serif;letter-spacing:-.02em;color:var(--blue-t)}
+.val span{font-size:16px;line-height:24px;color:var(--t2)}
+.end .ctas{margin-top:56px}
+/* pastel fills carry dark text */
+.num,.fun .r.hl .bf,.btn:hover{color:#0A0A0B!important}.infl text.c{fill:#0A0A0B}
+.infl text{font-size:18px}.hero h1,.big,.st h3,.end h2,.gcard h3,.ch3{text-wrap:balance}.proof .card b{line-height:1.15}.fun .r{grid-template-columns:288px minmax(0,1fr)}.fun{gap:16px;margin-top:48px}.lab{line-height:24px}
+.hyp li span{flex:none}
+@media (max-width:900px){
+ .res,.val{grid-template-columns:minmax(0,1fr);gap:32px}
+ .res div:first-child{flex-direction:column;align-items:flex-start;gap:8px}.res div:first-child span{max-width:none;margin:0}
+ .infl{max-width:none;width:auto;margin:0 -24px}.infl svg{max-width:560px;margin:0 auto}.infl text{font-size:26px}.infl text.c{font-size:30px}
+ .fun{gap:32px}.fun .r{grid-template-columns:minmax(0,1fr);gap:16px} .fun .r b{font-size:32px}.fun .r small{margin-top:8px}.fun .bw{height:24px}.fun .bf span{display:none}
+ .hyp li{flex-direction:column-reverse;gap:8px}
+ .hline .line span{font-size:14px!important;gap:8px}
+}
+@media (max-width:400px){.hline .line span::before{display:none}}
+
 .hline .line{grid-template-columns:repeat(4,minmax(0,1fr))}
 </style>
 <script src="/assets/analytics.js" defer></script>
@@ -411,17 +479,18 @@ main{animation:cs-in .8s ease backwards}@keyframes cs-in{from{opacity:0}}
   <nav aria-label="Chapters">
    <a href="#role">My role</a><a href="#problem">Problem</a><a href="#stakes">Stakes</a><a href="#goal">Goal</a><a href="#design">What I designed</a><a href="#result">Result</a><a href="#how">Decision/Trade-offs</a><a href="#proof">Proof</a>
   </nav>
+  <span class="now" id="now"></span>
   <a class="x" data-pt-skip href="../../" aria-label="Close and go home">×</a>
  </div>
  <span class="prog" id="prog"></span>
 </header>
-<p class="note">All data in this case study is hypothetical. It does not relate to any real data of any organisation.</p>
+<aside class="note" aria-label="About the data">All data in this case study is hypothetical. It does not relate to any real data of any organisation.</aside>
 
 <main>
 <section class="hero" id="top">
  <div class="wrap">
   <div>
-   <h1>Search your money the way you remember it.</h1>
+   <h1>Search your money the way you remember&nbsp;it.</h1>
    <p class="sub">I designed a search that lets customers find a transaction in plain words.</p>
   </div>
   <div class="held" role="img" aria-label="A hand holding a phone showing the new Transactions screen with search">
@@ -437,13 +506,13 @@ main{animation:cs-in .8s ease backwards}@keyframes cs-in{from{opacity:0}}
   <div>
    <p class="lab rv">My role</p>
    <h2 class="big rv">Design lead for transaction search.</h2>
-   <p class="goalline rv"><b>Goal :</b> Cut avoidable transaction calls by helping customers find the answer in the app.</p>
+   <p class="goalline rv"><b>Goal:</b> Cut avoidable transaction calls by helping customers find the answer in the app.</p>
    <div class="own rv">
     <div><p class="lab">I owned</p><ul><li>Strategy and problem framing</li><li>The search experience and its error states</li><li>Research to hand-off</li></ul></div>
     <div><p class="lab">I influenced</p><ul><li>Scope with product, data and tech</li><li>Designers and content</li><li>Stakeholders across business lines</li></ul></div>
    </div>
   </div>
-  <div class="infl" id="infl"><p class="lab">Design influence</p><svg viewBox="0 0 720 660" role="img" aria-label="Design influence: UX design at the centre; then content, design system, research and ADA; then data analytics, product and tech; then LOB leaders and the cross-functional team"><defs><radialGradient id="g0"><stop offset="0" stop-color="#2B2BFF"/><stop offset="1" stop-color="#0303FE"/></radialGradient></defs><g class="rg"><circle cx="360" cy="330" r="316" fill="rgba(3,3,254,.06)" stroke="rgba(255,255,255,.14)"/></g><g class="rg"><circle cx="360" cy="330" r="240" fill="rgba(3,3,254,.10)" stroke="rgba(255,255,255,.16)"/></g><g class="rg"><circle cx="360" cy="330" r="164" fill="rgba(3,3,254,.18)" stroke="rgba(255,255,255,.2)"/></g><g class="rg"><circle cx="360" cy="330" r="88" fill="url(#g0)"/></g><g class="tl"><text class="c" x="360" y="324" text-anchor="middle">UX</text><text class="c" x="360" y="354" text-anchor="middle">Design</text><text x="360" y="209" text-anchor="middle">Content</text><text x="485" y="308" text-anchor="middle">Design</text><text x="485" y="326" text-anchor="middle">system</text><text x="427" y="442" text-anchor="middle">ADA</text><text x="282" y="434" text-anchor="middle">Research</text><text x="360" y="133" text-anchor="middle">Data analytics</text><text x="545" y="253" text-anchor="middle">Product</text><text x="158" y="335" text-anchor="middle">Tech</text><text x="360" y="57" text-anchor="middle">LOB leaders</text><text x="596" y="473" text-anchor="middle">Cross-functional</text><text x="596" y="491" text-anchor="middle">team</text></g></svg></div>
+  <div class="infl" id="infl"><p class="lab">Design influence</p><svg viewBox="0 0 720 660" role="img" aria-label="Design influence: UX design at the centre; then content, design system, research and ADA; then data analytics, product and tech; then LOB leaders and the cross-functional team"><defs><radialGradient id="g0"><stop offset="0" stop-color="#A9AEFF"/><stop offset="1" stop-color="#8C93FF"/></radialGradient></defs><g class="rg"><circle cx="360" cy="330" r="316" fill="rgba(140,147,255,.06)" stroke="rgba(255,255,255,.14)"/></g><g class="rg"><circle cx="360" cy="330" r="240" fill="rgba(140,147,255,.10)" stroke="rgba(255,255,255,.16)"/></g><g class="rg"><circle cx="360" cy="330" r="164" fill="rgba(140,147,255,.18)" stroke="rgba(255,255,255,.2)"/></g><g class="rg"><circle cx="360" cy="330" r="76" fill="url(#g0)"/></g><g class="tl"><text class="c" x="360" y="324" text-anchor="middle">UX</text><text class="c" x="360" y="354" text-anchor="middle">Design</text><text x="360" y="210" text-anchor="middle"><tspan x="360" dy="-0.00em">Content</tspan></text><text x="360" y="458" text-anchor="middle"><tspan x="360" dy="-0.55em">Design</tspan><tspan x="360" dy="1.10em">system</tspan></text><text x="482" y="336" text-anchor="middle"><tspan x="482" dy="-0.00em">ADA</tspan></text><text x="238" y="336" text-anchor="middle"><tspan x="238" dy="-0.00em">Research</tspan></text><text x="360" y="134" text-anchor="middle"><tspan x="360" dy="-0.00em">Data analytics</tspan></text><text x="360" y="538" text-anchor="middle"><tspan x="360" dy="-0.00em">Product</tspan></text><text x="562" y="336" text-anchor="middle"><tspan x="562" dy="-0.00em">Tech</tspan></text><text x="360" y="58" text-anchor="middle"><tspan x="360" dy="-0.00em">LOB leaders</tspan></text><text x="360" y="614" text-anchor="middle"><tspan x="360" dy="-0.55em">Cross-functional</tspan><tspan x="360" dy="1.10em">team</tspan></text></g></svg></div>
  </div>
 </section>
 
@@ -468,11 +537,11 @@ main{animation:cs-in .8s ease backwards}@keyframes cs-in{from{opacity:0}}
   <p class="lab rv">The business stakes</p>
   <h2 class="big rv" style="margin-top:24px">1.62M calls a month. The app could answer 590K of them.</h2>
   <div class="fun" id="fun">
-   <div class="r"><div><b>41.6M</b><small>Customers · retail and small business</small></div><div class="bw"><div class="bf" data-w="100">All customers</div></div></div>
-   <div class="r"><div><b>~29.1M</b><small>Use the app or web · active in the last 90 days</small></div><div class="bw"><div class="bf" data-w="70">Use the app or web</div></div></div>
-   <div class="r"><div><b>5.4M</b><small>Open their transaction list · 2.2M web, 3.2M mobile</small></div><div class="bw"><div class="bf" data-w="40">Open their transaction list</div></div></div>
-   <div class="r"><div><b>1.62M</b><small>Still call the bank · costs $26M–$48M a month</small></div><div class="bw"><div class="bf" data-w="24">Still call the bank</div></div></div>
-   <div class="r hl"><div><b>590K</b><small>Could be solved in the app · worth $9.4M–$17.5M a month</small></div><div class="bw"><div class="bf" data-w="14">In-app</div></div></div>
+   <div class="r"><div><b>41.6M</b><small>Customers · retail and small business</small></div><div class="bw"><div class="bf" data-w="100"><span>All customers</span></div></div></div>
+   <div class="r"><div><b>~29.1M</b><small>Use the app or web · active in the last 90 days</small></div><div class="bw"><div class="bf" data-w="70"><span>Use the app or web</span></div></div></div>
+   <div class="r"><div><b>5.4M</b><small>Open their transaction list · 2.2M web, 3.2M mobile</small></div><div class="bw"><div class="bf" data-w="40"><span>Open their transaction list</span></div></div></div>
+   <div class="r"><div><b>1.62M</b><small>Still call the bank · costs $26M–$48M a month</small></div><div class="bw"><div class="bf" data-w="24"><span>Still call the bank</span></div></div></div>
+   <div class="r hl"><div><b>590K</b><small>Could be solved in the app · worth $9.4M–$17.5M a month</small></div><div class="bw"><div class="bf" data-w="14"><span>In-app</span></div></div></div>
   </div>
   <div class="sbar rv">
    <p class="lab">Where the 1.62M calls go</p>
@@ -549,33 +618,28 @@ main{animation:cs-in .8s ease backwards}@keyframes cs-in{from{opacity:0}}
  </div>
  <div class="hline"><div class="wrap"><div class="line" id="line"><i class="fill" id="fill"></i><span>Finding</span><span>Recognition</span><span>Filter</span><span>Accounts</span></div></div></div>
  <div id="chaps">
-<div class="chap" id="ch1" style="--n:4"><div class="cbox"><div class="wrap"><p class="lab chl">1. Finding · Natural language search</p><div class="cst">
-<div class="blk first"><div><p class="lab k">Natural language search</p><h3 class="ch3">Letting people search by what they remember</h3><dl class="kv"><dt>Behaviour :</dt><dd>Scrolling works until the transaction is old or the question is specific. Then they search.</dd><dt>Use case :</dt><dd>Expecting a Metrohop refund, customer types “Metrohop refund” instead of scrolling.</dd><dt>Features :</dt><dd><ul><li>Find precisely what you’re looking for with a combination of keywords and natural language phrases like “Travel charges from last month” or “Utilities above $50”</li><li>NLU search supports combinations of date, amount, category, transaction type, merchant entities and keyword searches</li></ul></dd></dl><p class="srcl">Usages : 74.2% customers using search per month.</p></div><div class="phone "><div><div class="scr"><img src="s/s14-0.jpg" alt="Search open with suggestions: Food &amp; Drink last month, Refunds, Purchases above $100" loading="lazy"></div></div></div></div>
-<div class="blk wide "><div><p class="lab k">How customers can search</p><div class="flow"><figure><div class="phone "><div><div class="scr"><img src="s/s15-0.jpg" alt="" loading="lazy"></div></div></div></figure><span class="ar" aria-hidden="true">→</span><figure><div class="phone "><div><div class="scr"><img src="s/s15-1.jpg" alt="" loading="lazy"></div></div></div></figure><span class="ar" aria-hidden="true">→</span><figure><div class="phone "><div><div class="scr"><img src="s/s15-2.jpg" alt="" loading="lazy"></div></div></div></figure><span class="ar" aria-hidden="true">→</span><figure><div class="phone "><div><div class="scr"><img src="s/s15-3.jpg" alt="" loading="lazy"></div></div></div></figure></div></div></div>
+<div class="chap" id="ch1" style="--n:3.0"><div class="cbox"><div class="wrap"><p class="lab chl">1. Finding · Natural language search</p><div class="cst">
+<div class="blk first"><div><p class="lab k">Natural language search</p><h3 class="ch3">Letting people search by what they remember</h3><dl class="kv"><dt>Behaviour:</dt><dd>Scrolling works until the transaction is old or the question is specific. Then they search.</dd><dt>Use case:</dt><dd>Expecting a Metrohop refund, customer types “Metrohop refund” instead of scrolling.</dd></dl><details class="rm"><summary>Read more</summary><dl class="kv"><dt>Features:</dt><dd><ul><li>Find precisely what you’re looking for with a combination of keywords and natural language phrases like “Travel charges from last month” or “Utilities above $50”</li><li>NLU search supports combinations of date, amount, category, transaction type, merchant entities and keyword searches</li></ul></dd></dl><p class="srcl">Usage: 74.2% customers using search per month.</p></details></div><div class="phone demo" role="img" aria-label="Moving demo: tap the search box, type a request in plain words, tap a suggestion, see the matching transactions"><div><div class="scr"><div class="fl on" id="flS2"></div></div></div></div></div>
 <div class="blk wide "><div><p class="lab k">Design evolution</p><div class="flow"><figure><div class="phone "><div><div class="scr"><img src="s/s16-0.jpg" alt="Before: dropdowns only, no search" loading="lazy"></div></div></div><figcaption>Before: dropdowns only, no search</figcaption></figure><span class="ar" aria-hidden="true">→</span><figure><div class="phone "><div><div class="scr"><img src="s/s16-1.jpg" alt="Try: results show as you type" loading="lazy"></div></div></div><figcaption>Try: results show as you type</figcaption></figure><span class="ar" aria-hidden="true">→</span><figure><div class="phone "><div><div class="scr"><img src="s/s16-2.jpg" alt="After: suggestions to start you off" loading="lazy"></div></div></div><figcaption>After: suggestions to start you off</figcaption></figure></div></div></div>
 <div class="blk "><div><p class="lab k">Challenges</p><h4>Wants to search for transactions older than 12 months.</h4><dl class="kv"><dt>Limitation:</dt><dd>Due to technical constraints, the current model cannot retrieve transactions older than 12 months. For MVP release, transaction history will be capped at 12 months.</dd></dl></div><div class="phone "><div><div class="scr"><img src="s/s17-0.jpg" alt="Search for Travel charges 2023 shows: Please limit your search to activity within the last 12 months" loading="lazy"></div></div></div></div>
 </div></div></div></div>
-<div class="chap" id="ch2" style="--n:7"><div class="cbox"><div class="wrap"><p class="lab chl">2. Recognition · Enriched transactions</p><div class="cst">
-<div class="blk first"><div><p class="lab k">Enriched transactions</p><h3 class="ch3">Showing the detail where people look.</h3><dl class="kv"><dt>Behaviour :</dt><dd>People don't search for recent transactions. They scan.<br>So the row itself has to answer 'what was this?'</dd><dt>Use case :</dt><dd>Scanning a long list for a brand you know.</dd><dt>Features :</dt><dd><ul><li>Transaction with merchant logo (card account)/category Icons (when merchant logo is not available)</li><li>Transaction with category icons (bank account)</li><li>Levels 2 and 3 of merchant detail, so people recognise the row</li></ul></dd></dl></div><div style="display:flex;flex-direction:column;gap:16px;width:400px;max-width:100%"><img src="s/rc18-0.webp" alt="Tapwise Pay, Bean & Bloom Café, Credit card ···4417, $18.64" style="width:100%;border-radius:12px"><img src="s/rc18-1.webp" alt="Tapwise Pay, Bean & Bloom Café, Credit card ···4417, +$18.64" style="width:100%;border-radius:12px"></div></div>
-<div class="blk "><div><p class="lab k">Old experience - 01</p><h4>The bank shows what the machine wrote, not what customers remember.</h4><dl class="kv"><dt>On screen :</dt><dd>"PRCL #5759 PMT 551203774", "FUELSTOP #12 MAPLEVALE OR 628216 03/25". Store numbers, state codes and IDs sit in the way.</dd></dl><p class="srcl">Diary study says labels are "abbreviations and strings of numbers".</p></div><div class="phone "><div><div class="scr"><img src="s/s19-0.jpg" alt="Old credit card list with raw merchant codes" loading="lazy"></div></div></div></div>
-<div class="blk "><div><p class="lab k">Old experience - 02</p><h4>Who did I pay? The list can't say.</h4><dl class="kv"><dt>On screen :</dt><dd>"PEERLY PMT 4417209381 WEB ID: 8820371164" and "USA* KESTREL VENDING" don't name a person or a business.</dd></dl><p class="srcl">Merchant names are 68% of what people search, so people want the name.</p></div><div class="phone "><div><div class="scr"><img src="s/s20-0.jpg" alt="Old list: PEERLY PMT row" loading="lazy"></div></div></div></div>
-<div class="blk "><div><p class="lab k">Old experience - 03</p><h4>People don't read a list. They look for what they remember.</h4><dl class="kv"><dt>On screen :</dt><dd>Every row looks alike. There are no icons or categories, and the list isn't grouped.</dd></dl><p class="srcl">Customers remember category and roughly when, not merchant or amount. When search fails they "go down the list". Weekly glancing is to spot anything unfamiliar.</p></div><div class="phone "><div><div class="scr"><img src="s/s21-0.jpg" alt="Old list: every row looks alike" loading="lazy"></div></div></div></div>
+<div class="chap" id="ch2" style="--n:8.2"><div class="cbox"><div class="wrap"><p class="lab chl">2. Recognition · Enriched transactions</p><div class="cst">
+<div class="blk first"><div><p class="lab k">Enriched transactions</p><h3 class="ch3">Showing the detail where people look.</h3><dl class="kv"><dt>Behaviour:</dt><dd>People don't search for recent transactions. They scan.<br>So the row itself has to answer 'what was this?'</dd><dt>Use case:</dt><dd>Scanning a long list for a brand you know.</dd></dl><details class="rm"><summary>Read more</summary><dl class="kv"><dt>Features:</dt><dd><ul><li>Transaction with merchant logo (card account)/category Icons (when merchant logo is not available)</li><li>Transaction with category icons (bank account)</li><li>Levels 2 and 3 of merchant detail, so people recognise the row</li></ul></dd></dl></details></div><div style="display:flex;flex-direction:column;gap:16px;width:400px;max-width:100%"><img src="s/rc18-0.webp" alt="Tapwise Pay, Bean & Bloom Café, Credit card ···4417, $18.64" style="width:100%;border-radius:12px"><img src="s/rc18-1.webp" alt="Tapwise Pay, Bean & Bloom Café, Credit card ···4417, +$18.64" style="width:100%;border-radius:12px"></div></div>
+<div class="blk pinp" data-span="4.2"><div class="lw"><div class="lt"><div class="pn"><div class="pi"><p class="lab k">Old experience - 01</p><h4>The bank shows what the machine wrote, not what customers remember.</h4><dl class="kv"><dt>On screen:</dt><dd>"PRCL #5759 PMT 551203774", "FUELSTOP #12 MAPLEVALE OR 628216 03/25". Store numbers, state codes and IDs sit in the way.</dd></dl><p class="srcl">Diary study says labels are "abbreviations and strings of numbers".</p></div><div class="phone mph "><div><div class="scr"><img src="s/s19-0.jpg" alt="Old credit card list with raw merchant codes" loading="lazy"></div></div></div></div><div class="pn"><div class="pi"><p class="lab k">Old experience - 02</p><h4>Who did I pay? The list can't say.</h4><dl class="kv"><dt>On screen:</dt><dd>"PEERLY PMT 4417209381 WEB ID: 8820371164" and "USA* KESTREL VENDING" don't name a person or a business.</dd></dl><p class="srcl">Merchant names are 68% of what people search, so people want the name.</p></div></div><div class="pn"><div class="pi"><p class="lab k">Old experience - 03</p><h4>People don't read a list. They look for what they remember.</h4><dl class="kv"><dt>On screen:</dt><dd>Every row looks alike. There are no icons or categories, and the list isn't grouped.</dd></dl><p class="srcl">Customers remember category and roughly when, not merchant or amount. When search fails they "go down the list". Weekly glancing is to spot anything unfamiliar.</p></div></div></div></div><div class="phone "><div><div class="scr"><img src="s/s19-0.jpg" alt="Old credit card list with raw merchant codes" loading="lazy"></div></div></div><div class="rail" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
 <div class="blk "><div><p class="lab k">New experience</p><ul class="ann"><li><b>Merchant title</b>Raw CAPS descriptors become recognisable names. 31% of 412 calls: wanted more on a transaction.</li><li><b>L2 / L3 merchant name</b>Tapwise Pay / Dashbite / Casa Verde Grill</li><li><b>Merchant logo</b>People recognise a row by its logo. Logo must-have: 12 of 18</li><li><b>List spacing</b>Tighter rows fit more transactions per screen. Reviews take under 5 minutes, list alone.</li><li><b>Running balance</b>Balance after each transaction, as a secondary amount. 16 of 18 called it a must-have.</li></ul></div><div class="phone "><div><div class="scr"><img src="s/s22c.jpg" alt="New list with logos, names, categories and running balance" loading="lazy"></div></div></div></div>
-<div class="blk wide "><div><p class="lab k">1. Challenge</p><div class="drafts"><b class="dl" style="font-weight:400">Draft - 01 :</b><div><img src="s/rc23-0.webp" alt="TAPWISE PAY 4417209381 WEB ID : 8820371164, Mar 21, 2025, $18.64" loading="lazy"><small>Level 1 is the raw name the card network sends.</small></div><p>The app showed customers abbreviations and strings of numbers. Our call agents could already see up to four levels of merchant data. So I brought that data into the app: Tapwise Pay / Dashbite / Casa Verde Grill.</p><b class="dl" style="font-weight:400">Draft - 02 :</b><div><img src="s/rc23-1.webp" alt="Tapwise Pay, $18.64" loading="lazy"></div><p><b>The trade-off:</b> A firm-wide merchant priority we couldn't change, so many rows still say only 'Tapwise Pay' and customers still can't tell what they bought.</p><b class="dl" style="font-weight:400">Draft - 03 :</b><div><img src="s/rc23-2.webp" alt="Tapwise Pay, Bean &amp; Bloom Café, $18.64" loading="lazy"></div><p>In MVP 1, I <b>added levels 2 and 3 of merchant detail</b>, so customers could recognise each transaction, while working with stakeholders to fix the firm-wide merchant priority.</p><b class="dl" style="font-weight:400">Final</b><div><img src="s/rc23-3.webp" alt="Bean &amp; Bloom Café, $18.64" loading="lazy"></div><p>I led product, tech, data and business teams through real customer cases for 4 months, until they agreed to change the firm-wide merchant priority table. That fix is now live across the whole firm.</p></div></div></div>
-<div class="blk wide "><div><p class="lab k red">2. Challenge - rejected</p><div class="cg"><b>Existing :</b><div><p>The same $18.64 looked different in every account: blue on a card, red with a minus on checking.<br>Customers had to learn four colour rules for one payment.</p><div class="c2"><div><h5>Credit card account : Debit</h5><img src="s/rc24-0.webp" alt="Bean & Bloom Café $18.64 in blue" loading="lazy"></div><div><h5>Credit card account : Credit</h5><img src="s/rc24-1.webp" alt="Bean & Bloom Café +$18.64 in red" loading="lazy"></div><div><h5>Banking account : Debit</h5><img src="s/rc24-2.webp" alt="Bean & Bloom Café -$18.64 in red" loading="lazy"></div><div><h5>Banking account : Credit</h5><img src="s/rc24-3.webp" alt="Bean & Bloom Café $18.64 in blue" loading="lazy"></div></div></div><b>Standardise :</b><div><p>I tested one rule for every account: Black for money out, green for money in.<br>Customers rejected it, because they read amounts the way their account had always shown them.</p><div class="c2"><div><h5>Money outflow</h5><img src="s/rc24-4.webp" alt="Bean & Bloom Café $18.64 in black" loading="lazy"></div><div><h5>Money inflow</h5><img src="s/rc24-5.webp" alt="Bean & Bloom Café +$18.64 in green" loading="lazy"></div></div></div><b>Result :</b><p>I dropped standardisation and kept credit and debit separate in the list and account selector. Familiarity beat consistency.</p></div><p class="srcl">Inflow/outflow study, May 2025, 16 participants</p></div></div>
+<div class="blk wide "><div><p class="lab k">1. Challenge</p><div class="drafts"><b class="dl" style="font-weight:400">Draft - 01:</b><div><img src="s/rc23-0.webp" alt="TAPWISE PAY 4417209381 WEB ID : 8820371164, Mar 21, 2025, $18.64" loading="lazy"><small>Level 1 is the raw name the card network sends.</small></div><p>The app showed customers abbreviations and strings of numbers. Our call agents could already see up to four levels of merchant data. So I brought that data into the app: Tapwise Pay / Dashbite / Casa Verde Grill.</p><b class="dl" style="font-weight:400">Draft - 02:</b><div><img src="s/rc23-1.webp" alt="Tapwise Pay, $18.64" loading="lazy"></div><p><b>The trade-off:</b> A firm-wide merchant priority we couldn't change, so many rows still say only 'Tapwise Pay' and customers still can't tell what they bought.</p><b class="dl" style="font-weight:400">Draft - 03:</b><div><img src="s/rc23-2.webp" alt="Tapwise Pay, Bean &amp; Bloom Café, $18.64" loading="lazy"></div><p>In MVP 1, I <b>added levels 2 and 3 of merchant detail</b>, so customers could recognise each transaction, while working with stakeholders to fix the firm-wide merchant priority.</p><b class="dl" style="font-weight:400">Final</b><div><img src="s/rc23-3.webp" alt="Bean &amp; Bloom Café, $18.64" loading="lazy"></div><p>I took ownership of this and worked closely with firm-wide stakeholders. Over 4 months, we looked at real customer cases together and agreed to update the merchant priority table. The fix is now live across the whole firm.</p></div></div></div>
+<div class="blk wide "><div><p class="lab k red">2. Challenge - rejected</p><div class="cg"><b>Existing:</b><div><p>The same $18.64 looked different in every account: blue on a card, red with a minus on checking.<br>Customers had to learn four colour rules for one payment.</p><div class="c2"><div><h5>Credit card account: Debit</h5><img src="s/rc24-0.webp" alt="Bean & Bloom Café $18.64 in blue" loading="lazy"></div><div><h5>Credit card account: Credit</h5><img src="s/rc24-1.webp" alt="Bean & Bloom Café +$18.64 in red" loading="lazy"></div><div><h5>Banking account: Debit</h5><img src="s/rc24-2.webp" alt="Bean & Bloom Café -$18.64 in red" loading="lazy"></div><div><h5>Banking account: Credit</h5><img src="s/rc24-3.webp" alt="Bean & Bloom Café $18.64 in blue" loading="lazy"></div></div></div><b>Standardise:</b><div><p>I tested one rule for every account: Black for money out, green for money in.<br>Customers rejected it, because they read amounts the way their account had always shown them.</p><div class="c2"><div><h5>Money outflow</h5><img src="s/rc24-4.webp" alt="Bean & Bloom Café $18.64 in black" loading="lazy"></div><div><h5>Money inflow</h5><img src="s/rc24-5.webp" alt="Bean & Bloom Café +$18.64 in green" loading="lazy"></div></div></div><b>Result:</b><p>I dropped standardisation and kept credit and debit separate in the list and account selector. Familiarity beat consistency.</p></div><p class="srcl">Inflow/outflow study, May 2025, 16 participants</p></div></div>
 </div></div></div></div>
-<div class="chap" id="ch3" style="--n:5"><div class="cbox"><div class="wrap"><p class="lab chl">3. Other transaction features · Filter transactions</p><div class="cst">
-<div class="blk first"><div><p class="lab k">Filter transactions</p><h3 class="ch3">Aged customers prefer filters.</h3><dl class="kv"><dt>Behaviour :</dt><dd>Aged customers would rather tap a filter than type a question.</dd><dt>Use case :</dt><dd>Customer, 68, wants to find last month's pharmacy transactions, so the customer taps Date and Category instead of working out what to type.</dd><dt>Features :</dt><dd>User can combine multiple filters to build a query.<ul style="margin-top:8px"><li>Date/Date range</li><li>Amount/Amount range</li><li>Spend category</li><li>Transaction type</li><li>Recurring</li></ul></dd></dl><p class="srcl">Usages : 21.3% customers using filter per month.</p></div><div class="phone "><div><div class="scr"><img src="s/s25-0.jpg" alt="Search or filter sheet with every filter on one screen" loading="lazy"></div></div></div></div>
+<div class="chap" id="ch3" style="--n:4.0"><div class="cbox"><div class="wrap"><p class="lab chl">3. Other transaction features · Filter transactions</p><div class="cst">
+<div class="blk first"><div><p class="lab k">Filter transactions</p><h3 class="ch3">Aged customers prefer filters.</h3><dl class="kv"><dt>Behaviour:</dt><dd>Aged customers would rather tap a filter than type a question.</dd><dt>Use case:</dt><dd>Customer, 68, wants to find last month's pharmacy transactions, so the customer taps Date and Category instead of working out what to type.</dd></dl><details class="rm"><summary>Read more</summary><dl class="kv"><dt>Features:</dt><dd>Customers can combine multiple filters to build a query.<ul style="margin-top:8px"><li>Date/Date range</li><li>Amount/Amount range</li><li>Spend category</li><li>Transaction type</li><li>Recurring</li></ul></dd></dl><p class="srcl">Usage: 21.3% customers using filter per month.</p></details></div><div class="phone demo" role="img" aria-label="Moving demo: open filters, pick a merchant and a category, apply, see the matching transactions"><div><div class="scr"><div class="fl on" id="flF2"></div></div></div></div></div>
 <div class="blk wide "><div><p class="lab k">Design evolution</p><div class="flow"><figure><div class="phone "><div><div class="scr"><img src="s/s26-0.jpg" alt="Before: dropdowns only" loading="lazy"></div></div></div><figcaption>Before: dropdowns only</figcaption></figure><span class="ar" aria-hidden="true">→</span><figure><div class="phone "><div><div class="scr"><img src="s/s26-1.jpg" alt="Try: one menu of filter types" loading="lazy"></div></div></div><figcaption>Try: one menu of filter types</figcaption></figure><span class="ar" aria-hidden="true">→</span><figure><div class="phone "><div><div class="scr"><img src="s/s26-2.jpg" alt="After: every filter on one screen" loading="lazy"></div></div></div><figcaption>After: every filter on one screen</figcaption></figure></div></div></div>
-<div class="blk wide "><div><p class="lab k">How customers can filter</p><div class="flow"><figure><div class="phone "><div><div class="scr"><img src="s/s27-0.jpg" alt="" loading="lazy"></div></div></div></figure><span class="ar" aria-hidden="true">→</span><figure><div class="phone "><div><div class="scr"><img src="s/s27-1.jpg" alt="" loading="lazy"></div></div></div></figure><span class="ar" aria-hidden="true">→</span><figure><div class="phone "><div><div class="scr"><img src="s/s27-2.jpg" alt="" loading="lazy"></div></div></div></figure></div></div></div>
-<div class="blk "><div><p class="lab k red">Variation - 01 : Rejected</p><h4>The filters were there. Customers just couldn't reach them.</h4><dl class="kv"><dt>Hidden options:</dt><dd>Filters sat in a sideways scroll, so customers easily missed the ones off screen.</dd><dt>Accessibility :</dt><dd>Screen readers couldn't read the filter chips clearly, so customers who rely on them got lost.</dd></dl></div><div class="flow" style="padding:0"><figure><div class="phone "><div><div class="scr"><img src="s/s28-0.jpg" alt="Filter chips in a sideways scroll" loading="lazy"></div></div></div></figure><figure><div class="phone "><div><div class="scr"><img src="s/s28-1.jpg" alt="Date range sheet from a chip" loading="lazy"></div></div></div></figure></div></div>
-<div class="blk "><div><p class="lab k red">Variation - 02 : Rejected</p><h4>More tabs, more taps</h4><dl class="kv"><dt>Effort :</dt><dd>More tabs meant more taps. Our filter set was small and fixed, so a two-pane panel added steps without adding choice. A single, simple sheet got customers to the answer faster.</dd></dl></div><div class="phone "><div><div class="scr"><img src="s/s29-0.jpg" alt="Two-pane Sort &amp; filters panel" loading="lazy"></div></div></div></div>
+<div class="blk "><div><p class="lab k red">Variation - 01 : Rejected</p><h4>The filters were there. Customers just couldn't reach them.</h4><dl class="kv"><dt>Hidden options:</dt><dd>Filters sat in a sideways scroll, so customers easily missed the ones off screen.</dd></dl><details class="rm"><summary>Read more</summary><dl class="kv"><dt>Accessibility:</dt><dd>Screen readers couldn't read the filter chips clearly, so customers who rely on them got lost.</dd></dl></details></div><div class="flow" style="padding:0"><figure><div class="phone "><div><div class="scr"><img src="s/s28-0.jpg" alt="Filter chips in a sideways scroll" loading="lazy"></div></div></div></figure><figure><div class="phone "><div><div class="scr"><img src="s/s28-1.jpg" alt="Date range sheet from a chip" loading="lazy"></div></div></div></figure></div></div>
+<div class="blk "><div><p class="lab k red">Variation - 02 : Rejected</p><h4>More tabs, more taps</h4><dl class="kv"><dt>Effort:</dt><dd>More tabs meant more taps. Our filter set was small and fixed, so a two-pane panel added steps without adding choice. A single, simple sheet got customers to the answer faster.</dd></dl></div><div class="phone "><div><div class="scr"><img src="s/s29-0.jpg" alt="Two-pane Sort &amp; filters panel" loading="lazy"></div></div></div></div>
 </div></div></div></div>
-<div class="chap" id="ch4" style="--n:4"><div class="cbox"><div class="wrap"><p class="lab chl">4. Other transaction features · Aggregated account view</p><div class="cst">
-<div class="blk first"><div><p class="lab k">Aggregated account view</p><h3 class="ch3">Which card did I use?</h3><dl class="kv"><dt>Behaviour :</dt><dd>Customer choose a card for the rewards, not the record.<br>A month later, they don't remember which one they used.</dd><dt>Use case :</dt><dd>Customer puts groceries on one card for cash back and flights on another for miles. When a $412 airline transaction looks wrong, the customer opens each account one by one to find it.</dd><dt>Features :</dt><dd><ul><li>Switch accounts with ease</li><li>View and search transactions across multiple card and bank accounts</li><li>View an aggregated view of all accounts</li></ul></dd></dl><p class="srcl">Usages : 5.8% customers are using account selector per month.</p></div><div class="phone "><div><div class="scr"><img src="s/s30-0.jpg" alt="Choose your accounts sheet" loading="lazy"></div></div></div></div>
-<div class="blk wide "><div><p class="lab k">How customers can switch or pick several cards</p><div class="flow"><figure><div class="phone "><div><div class="scr"><img src="s/s31-0.jpg" alt="" loading="lazy"></div></div></div></figure><span class="ar" aria-hidden="true">→</span><figure><div class="phone "><div><div class="scr"><img src="s/s31-1.jpg" alt="" loading="lazy"></div></div></div></figure><span class="ar" aria-hidden="true">→</span><figure><div class="phone "><div><div class="scr"><img src="s/s31-2.jpg" alt="" loading="lazy"></div></div></div></figure><span class="ar" aria-hidden="true">→</span><figure><div class="phone "><div><div class="scr"><img src="s/s31-3.jpg" alt="" loading="lazy"></div></div></div></figure></div></div></div>
-<div class="blk "><div><p class="lab k">Challenges - 01</p><h4>Six cards, five slots</h4><dl class="kv"><dt>Use case :</dt><dd>A customer with six cards wants to search all of them at once for 'travel charges July'.</dd><dt>Limitation :</dt><dd>The backend could search only five accounts at a time, so the sixth had to be left out.</dd></dl></div><div class="phone "><div><div class="scr"><img src="s/s32-0.jpg" alt="Account limit reached: please choose no more than 5 accounts" loading="lazy"></div></div></div></div>
-<div class="blk "><div><p class="lab k">Challenges - 02</p><h4>Checking and credit, in one search</h4><dl class="kv"><dt>Use case :</dt><dd>A customer wants to find a transaction across their checking accounts and credit cards at once.</dd><dt>Limitation :</dt><dd>Checking and credit transactions look different today, with different colours and signs. Merging them meant a deep system redesign, and a big visual change for customers used to their current view.</dd><dt>Trade-off :</dt><dd>I kept checking and credit separate in the account selector and shipped search now, rather than wait for a full redesign.</dd></dl></div><div class="phone "><div><div class="scr"><img src="s/s33-0.jpg" alt="Account selector with bank accounts and credit cards in separate groups" loading="lazy"></div></div></div></div>
+<div class="chap" id="ch4" style="--n:3.0"><div class="cbox"><div class="wrap"><p class="lab chl">4. Other transaction features · Aggregated account view</p><div class="cst">
+<div class="blk first"><div><p class="lab k">Aggregated account view</p><h3 class="ch3">Which card did I use?</h3><dl class="kv"><dt>Behaviour:</dt><dd>Customers choose a card for the rewards, not the record.<br>A month later, they don't remember which one they used.</dd><dt>Use case:</dt><dd>Customer puts groceries on one card for cash back and flights on another for miles. When a $412 airline transaction looks wrong, the customer opens each account one by one to find it.</dd></dl><details class="rm"><summary>Read more</summary><dl class="kv"><dt>Features:</dt><dd><ul><li>Switch accounts with ease</li><li>View and search transactions across multiple card and bank accounts</li><li>View an aggregated view of all accounts</li></ul></dd></dl><p class="srcl">Usage: 5.8% customers are using account selector per month.</p></details></div><div class="phone demo" role="img" aria-label="Moving demo: tap the account name, tick several cards, apply, see transactions from every card in one list"><div><div class="scr"><div class="fl on" id="flA2"></div></div></div></div></div>
+<div class="blk "><div><p class="lab k">Challenges - 01</p><h4>Six cards, five slots</h4><dl class="kv"><dt>Use case:</dt><dd>A customer with six cards wants to search all of them at once for 'travel charges July'.</dd></dl><details class="rm"><summary>Read more</summary><dl class="kv"><dt>Limitation:</dt><dd>The backend could search only five accounts at a time, so the sixth had to be left out.</dd></dl></details></div><div class="phone "><div><div class="scr"><img src="s/s32-0.jpg" alt="Account limit reached: please choose no more than 5 accounts" loading="lazy"></div></div></div></div>
+<div class="blk "><div><p class="lab k">Challenges - 02</p><h4>Checking and credit, in one search</h4><dl class="kv"><dt>Use case:</dt><dd>A customer wants to find a transaction across their checking accounts and credit cards at once.</dd></dl><details class="rm"><summary>Read more</summary><dl class="kv"><dt>Limitation:</dt><dd>Checking and credit transactions look different today, with different colours and signs. Merging them meant a deep system redesign, and a big visual change for customers used to their current view.</dd><dt>Trade-off:</dt><dd>I kept checking and credit separate in the account selector and shipped search now, rather than wait for a full redesign.</dd></dl></details></div><div class="phone "><div><div class="scr"><img src="s/s33-0.jpg" alt="Account selector with bank accounts and credit cards in separate groups" loading="lazy"></div></div></div></div>
 </div></div></div></div>
  </div>
 </section>
@@ -597,12 +661,17 @@ main{animation:cs-in .8s ease backwards}@keyframes cs-in{from{opacity:0}}
  <div class="wrap">
   <p class="lab">Thank you</p>
   <h2>People remember what they paid. Now the app does too.</h2>
+  <div class="valb"><p class="lab">The value I created</p><ul class="val">
+   <li><p class="lab">For customers</p><b>1.1M</b><span>customers find their transactions with search every month.</span></li>
+   <li><p class="lab">For the bank</p><b>52.4%</b><span>fewer calls, out of 590K a month.</span></li>
+   <li><p class="lab">For the team</p><b>1 shared library</b><span>of card art, now used by other design teams too.</span></li>
+  </ul></div>
   <div class="ctas"><a class="btn w" href="../../#contact">Say hi</a><a class="btn o" href="../../">Back to home</a></div>
  </div>
 </section>
 </main>
 
-<foot><div class="wrap"><span>© 2026 Yogesh Rathod</span></div></foot>
+<footer class="foot"><div class="wrap"><span>© 2026 Yogesh Rathod</span></div></footer>
 
 
 <script>
@@ -619,6 +688,7 @@ const FLOWS={
  flF:[['cut','s27-0',1200],['tap',40,26.8],['up','s15-1',0,800],['tap',12.9,37.7],['tap',31.4,54],['fade','s27-1',180,600],['tap',73.7,93.1],['down','s27-2',0,2800]],
  flA:[['cut','s31-0',1200],['tap',50,19.8],['up','s31-1',50.9,600],['tap',89.5,65.4],['tap',89.5,79.6],['tap',89.5,86.7],['fade','s31-2',180,600],['tap',50,95],['down','s31-3',50.9,2800]]
 };
+FLOWS.flS2=FLOWS.flS;FLOWS.flF2=FLOWS.flF;FLOWS.flA2=FLOWS.flA;
 const EASE='cubic-bezier(.32,.72,0,1)',DUR=620;
 const players={};
 Object.entries(FLOWS).forEach(([id,steps])=>{
@@ -630,14 +700,19 @@ Object.entries(FLOWS).forEach(([id,steps])=>{
  let run=0,cur=null;
  const base=n=>{Object.values(imgs).forEach(o=>o.style.opacity=o.dataset.n===n?1:0);cur=n};
  const ov=(n,clip)=>{const o=document.createElement('img');o.className='ov';o.src='s/'+n+'.jpg';o.alt='';o.style.clipPath=clip;box.appendChild(o);return o};
- function up(n,t){const A=ov(n,`inset(0 0 ${100-t}% 0)`),B=ov(n,`inset(${t}% 0 0 0)`);
+ const KEYS=66; // a keyboard has square corners and no dimming
+ const sheet=t=>`inset(${t}% 0 0 0${t===KEYS?'':' round '+(t?'6.8% 6.8% 0 0 / 3.15% 3.15% 0 0':'9.6% 9.6% 0 0 / 4.44% 4.44% 0 0')})`;
+ const scrim=t=>{if(t===KEYS)return null;const d=document.createElement('div');d.className='ov';d.style.cssText=`background:rgba(0,7,14,${t?.45:.2})`;box.appendChild(d);return d};
+ function up(n,t){const A=ov(n,`inset(0 0 ${100-t}% 0)`),S=scrim(t),B=ov(n,sheet(t));if(S)A.style.visibility='hidden';
+  if(S)S.animate([{opacity:0},{opacity:1}],{duration:DUR,easing:'ease',fill:'forwards'});
   A.animate([{opacity:0},{opacity:1}],{duration:DUR,easing:'ease'});
   const an=B.animate([{transform:`translateY(${100-t}%)`},{transform:'none'}],{duration:DUR,easing:EASE});
-  return an.finished.then(()=>{base(n);A.remove();B.remove()})}
- function down(n,t){const o=cur;const A=ov(o,`inset(0 0 ${100-t}% 0)`),B=ov(o,`inset(${t}% 0 0 0)`);base(n);
+  return an.finished.then(()=>{base(n);A.remove();B.remove();if(S)S.remove()})}
+ function down(n,t){const o=cur;const A=ov(o,`inset(0 0 ${100-t}% 0)`),S=scrim(t),B=ov(o,sheet(t));if(S)A.style.visibility='hidden';base(n);
+  if(S)S.animate([{opacity:1},{opacity:0}],{duration:DUR,easing:'ease',fill:'forwards'});
   A.animate([{opacity:1},{opacity:0}],{duration:DUR,easing:'ease',fill:'forwards'});
   const an=B.animate([{transform:'none'},{transform:`translateY(${100-t}%)`}],{duration:DUR*.8,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
-  return an.finished.then(()=>{A.remove();B.remove()})}
+  return an.finished.then(()=>{A.remove();B.remove();if(S)S.remove()})}
  function fade(n,ms){const A=ov(n,'none');const an=A.animate([{opacity:0},{opacity:1}],{duration:ms,easing:'ease'});return an.finished.then(()=>{base(n);A.remove()})}
  async function play(tok){
   while(run===tok){
@@ -691,12 +766,23 @@ function onScroll(){
   $('#prog').style.width=(y/h*100)+'%';
   let on=null;secs.forEach(([a,s])=>{if(s.getBoundingClientRect().top<innerHeight*.4)on=a});
   secs.forEach(([a])=>a.classList.toggle('on',a===on));
+  $('#now').textContent=on?(secs.findIndex(x=>x[0]===on)+1)+' / '+secs.length+' · '+on.textContent:'Transaction search';
   if(on){const n=on.parentElement;n.scrollLeft=on.offsetLeft-n.clientWidth/2+on.offsetWidth/2}
   let k=-1,f=0;chs.forEach((c,i)=>{const r=c.getBoundingClientRect();if(r.top<innerHeight*.5){k=i;f=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)))}});
   fill.style.width=(k<0?0:((k+f)/4*100))+'%';dots.forEach((d,i)=>d.classList.toggle('on',i<=k));
-  chs.forEach(c=>{const bl=[...c.querySelectorAll('.cst>.blk')],r=c.getBoundingClientRect(),p=Math.max(0,Math.min(.999,-r.top/Math.max(1,r.height-innerHeight))),j=Math.floor(p*bl.length);bl.forEach((b,i)=>b.classList.toggle('on',i===j))});
+  chs.forEach(c=>{const bl=[...c.querySelectorAll('.cst>.blk')],r=c.getBoundingClientRect(),p=Math.max(0,Math.min(.999,-r.top/Math.max(1,r.height-innerHeight))),sp=bl.map(b=>+(b.dataset.span||1)),N=sp.reduce((a,b)=>a+b,0),x=p*N;let at=0;bl.forEach((b,i)=>{const on=x>=at&&x<at+sp[i];b.classList.toggle('on',on);
+   // pinned phone: same as What I designed, the left text swaps in place, the phone does not move
+   if(b.classList.contains('pinp')){const pn=b.querySelectorAll('.pn'),k=Math.max(0,Math.min(pn.length-1,Math.floor((x-at)/sp[i]*pn.length)));pn.forEach((e,q)=>e.classList.toggle('on',q===k));b.querySelectorAll('.rail i').forEach((e,q)=>e.classList.toggle('on',q===k))}
+   at+=sp[i]})});
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+// moving demos in Decision/Trade-offs play only while their step is on screen
+const demos=['flS2','flF2','flA2'].map(id=>({id,el:document.getElementById(id),on:null}));
+function demo(){demos.forEach(d=>{const r=d.el.getBoundingClientRect(),v=r.top<innerHeight&&r.bottom>0&&(innerWidth<=900||d.el.closest('.blk').classList.contains('on'));if(v!==d.on){d.on=v;v?players[d.id].start():players[d.id].stop()}})}
+addEventListener('scroll',demo,{passive:true});addEventListener('resize',demo);demo();
+// sideways rows can be reached and moved with the keyboard, only when they really scroll
+function rows(){$$('.flow').forEach(f=>{if(f.scrollWidth>f.clientWidth+1&&getComputedStyle(f).overflowX!=='visible'){f.tabIndex=0;f.setAttribute('role','group');f.setAttribute('aria-label','App screens, scroll sideways')}else{f.removeAttribute('tabindex');f.removeAttribute('role');f.removeAttribute('aria-label')}})}
+addEventListener('resize',rows);addEventListener('load',rows);rows();
 
 // ---------- problem fold: 4 states, phone stays ----------
 const pin=$('#problem'),sts=$$('#pst .st'),pr=$$('#prail i');
