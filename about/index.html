@@ -164,8 +164,15 @@ function readScroll(){const max=Math.max(1,document.documentElement.scrollHeight
 function draw(t){
  const s0=Math.min(N-1,Math.floor(t)),f=t-s0,k=ease(clamp((f-.4)/.6,0,1));
  const a=cams[s0],b=cams[s0+1];
- let cx,cy,w;
- if(t>=N){cx=cams[N].cx;cy=cams[N].cy;w=cams[N].w}else{cx=a.cx+(b.cx-a.cx)*k;cy=a.cy+(b.cy-a.cy)*k;w=a.w+(b.w-a.w)*k}
+ let cx,cy,w,ao=1;
+ if(t>=N){cx=cams[N].cx;cy=cams[N].cy;w=cams[N].w}
+ else if(s0===0||b.cy>=a.cy){cx=a.cx+(b.cx-a.cx)*k;cy=a.cy+(b.cy-a.cy)*k;w=a.w+(b.w-a.w)*k}
+ else{ // next stop sits higher on the map: don't pan the art downward. Slide the view up and out, then the next view rises in from below, so scrolling down always moves the picture up.
+  const D=64*a.w/vw,D2=64*b.w/vw;
+  if(k<.5){const q=k*2;cx=a.cx;cy=a.cy+q*D;w=a.w;ao=1-q}
+  else{const q=(k-.5)*2;cx=b.cx;cy=b.cy-(1-q)*D2;w=b.w;ao=q}
+ }
+ art.style.opacity=ao;ticksEl.style.opacity=ao;
  const h=w*vh/vw,vx=cx-w/2,vy=cy-h/2,sc=vw/w;
  art.setAttribute('viewBox',[vx*S,vy*S,w*S,h*S].join(' '));
  const state=t>=N?N:(k>.5?s0+1:s0); // 0 intro
