@@ -8,11 +8,12 @@
   if (reduce) return; // reduced motion: no particles, the still portrait and titles stay
   var FOLDS = ['top', 'work', 'about', 'contact'], MAXP = 320000, STEP = 0.8;
   var img, buf, BW, BH, folds, cv, ctx, dpr, VW, VH, n = 0, S = [], px, py, vx, vy, lag, ph, fox, foy;
-  var FL = null, wasFlying = false, prevQ = 0, dir = 1, lastType = -1, hist = [], DELAY = 400, q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
+  var prevFrom = -1, prevAy0 = 0, prevBy0 = 0, FL = null, wasFlying = false, prevQ = 0, dir = 1, lastType = -1, hist = [], DELAY = 400, q = 0, last = 0, t0 = 0, mouse = { x: -1e4, y: -1e4 }, hide;
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); }
   function ramp(x, zero, one) { return clamp((x - zero) / (one - zero)); }
   function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
+  function anc(f) { return f.querySelector('.wk-pin') || f; } // a pinned fold: particles follow its pinned frame
   function rel(el, fold) { var a = el.getBoundingClientRect(), b = fold.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; }
 
   function portrait(img, fold, fade) {
@@ -59,7 +60,7 @@
     var heroImg = document.querySelector('img[src$="hero-portrait.png"]');
     var shapes = [
       portrait(heroImg, folds[0], heroImg.closest('.hm-photo') ? function (u, v) { return ramp(u, 0, 0.16) * ramp(u, 1, 0.92) * ramp(v, 0, 0.08) * ramp(v, 0.82, 0.56); } : function (u, v) { return ramp(v, 0.94, 0.62) * ramp(u, 0.24, 0.48); }),
-      words(document.getElementById('work-title'), folds[1]),
+      words(document.getElementById('work-title'), anc(folds[1])),
       words(document.getElementById('about-title'), folds[2]),
       words(document.getElementById('contact-title'), folds[3])
     ];
@@ -112,7 +113,9 @@
   }
   function scrollStage(sy) { // scroll position -> 0..3; the shape is fully formed a little before its fold lands
     var T = folds.map(function (f) { return f.getBoundingClientRect().top + sy; }); T[0] = 0;
-    for (var i = 0; i < T.length - 1; i++) if (sy < T[i + 1]) return i + clamp((sy - T[i]) / ((T[i + 1] - T[i]) * 0.72));
+    // a pinned fold (Latest work stack) holds its shape until its pinned part has scrolled by
+    var H = folds.map(function (f) { return anc(f) !== f ? Math.max(0, f.offsetHeight - VH) : 0; });
+    for (var i = 0; i < T.length - 1; i++) if (sy < T[i + 1]) return i + clamp((sy - T[i] - H[i]) / ((T[i + 1] - T[i] - H[i]) * 0.72));
     return T.length - 1;
   }
   function goalStage(sy) { // the fold that fills most of the screen
@@ -129,8 +132,12 @@
     hist.push(now, want); while (hist.length > 4 && hist[2] <= now - DELAY) hist.splice(0, 2);
     if (!reduce && hist[0] <= now - DELAY) want = hist[1]; q += (want - q) * (1 - Math.exp(-dt * 4.5)); if (Math.abs(want - q) < 0.0005) q = want;
     var from = Math.min(Math.floor(q), 2), lq = q - from, to = from + 1, A = S[from], B = S[to];
-    var fa = folds[from].getBoundingClientRect(), fb = folds[to].getBoundingClientRect();
+    var fa = anc(folds[from]).getBoundingClientRect(), fb = anc(folds[to]).getBoundingClientRect();
     var Ax0 = fa.left + sx, Ay0 = fa.top + sy, Bx0 = fb.left + sx, By0 = fb.top + sy;
+    // while a fold is pinned its frame moves with the page: carry the settled particles with it
+    var dAy = 0, dBy = 0;
+    if (from === prevFrom) { dAy = Ay0 - prevAy0; dBy = By0 - prevBy0; }
+    prevFrom = from; prevAy0 = Ay0; prevBy0 = By0;
     var t = now / 1000, intro = ease((now - t0) / 1400);
     // flock path: leave shape A, loop across the destination screen, land on shape B
     var Ax = Ax0 + A.cx, Ay = Ay0 + A.cy, Bx = Bx0 + B.cx, By = By0 + B.cy;
@@ -164,6 +171,7 @@
       }
       var dx = px[k] - mx, dy = py[k] - my, d2 = dx * dx + dy * dy;
       if (d2 < R2 && !reduce) { var dd = Math.sqrt(d2) || 1, f = (1 - dd / R) * 1.2 * fr; vx[k] += dx / dd * f; vy[k] += dy / dd * f; }
+      if (qq <= 0) py[k] += dAy; else if (qq >= 1) py[k] += dBy;
       px[k] += vx[k] * fr; py[k] += vy[k] * fr; vx[k] *= keep; vy[k] *= keep;
       px[k] += (gx - px[k]) * pull; py[k] += (gy - py[k]) * pull;
       var X = px[k] - sx, Y = py[k] - sy;
