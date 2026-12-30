@@ -14,21 +14,23 @@
   var cardW, desk, VH, lead, step, deckTop, cardH, k, startY, ticking = false;
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); } // smooth start and stop, never overshoots
-  sec.classList.add('stk');
+  // state lives on <html>: the page template re-renders #work's own attributes (e.g. on the About photo click)
+  var html = document.documentElement;
+  html.classList.add('hst-on');
 
   function measure() {
     desk = window.innerWidth >= 901; VH = window.innerHeight;
     cs.forEach(function (c) { c.style.transform = ''; c.style.top = ''; c.style.zIndex = ''; c.style.opacity = ''; });
     if (desk) {
       lead = Math.round(VH * 0.1); step = Math.round(VH * 0.9);
-      sec.style.setProperty('--stk-h', (VH + lead + (N - 1) * step + Math.round(VH * 0.25)) + 'px');
+      html.style.setProperty('--stk-h', (VH + lead + (N - 1) * step + Math.round(VH * 0.25)) + 'px');
       deckTop = deck.getBoundingClientRect().top - pin.getBoundingClientRect().top;
       cardH = cs[0].offsetHeight; cardW = cs[0].offsetWidth;
       // the front card plus the peek of the next one always fit on one screen (shorter laptops scale the cards)
       k = Math.min(1, (VH - deckTop - PEEK - GAP) / cardH);
       startY = cardH * k + GAP; // the next card waits 40px below the front card
     } else {
-      sec.style.removeProperty('--stk-h');
+      html.style.removeProperty('--stk-h');
       cs.forEach(function (c, i) {
         var h = c.offsetHeight;
         c.style.top = Math.min(24, VH - h) + 'px'; // stick once the whole card has been seen
@@ -85,6 +87,10 @@
       if (desk && progress() > i + 0.5 && !e.target.closest('a')) { e.preventDefault(); goTo(i); }
     });
   });
+  // the page template can re-render the cards and wipe their inline styles: lay them out again
+  if (window.MutationObserver) new MutationObserver(function () {
+    if (cs.some(function (c) { return desk ? !c.style.transform : !c.style.top; })) measure();
+  }).observe(deck, { attributes: true, attributeFilter: ['style', 'class'], subtree: true, childList: true });
   // nav-grow.js calls this before it shrinks a closed case study back into its card
   window.__restoreNav = function () { measure(); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
