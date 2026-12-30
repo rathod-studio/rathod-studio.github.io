@@ -269,7 +269,8 @@ html{overflow-x:clip}
 .cb-main{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:40px;line-height:48px;letter-spacing:-.01em;text-wrap:balance}
 .cb-card .cb-main{color:#FFFFFF!important}
 .site-nav a{min-width:44px;justify-content:center}
-@media (min-width:901px){#contact .cb-wrap{flex:1;gap:48px}#contact .cb-card{flex:1;grid-template-columns:minmax(0,38fr) minmax(0,62fr)}#contact .cb-right{justify-content:center;gap:24px}#contact .cb-left{justify-content:center}#contact .cb-tiles{flex:none}#contact textarea.cmsg{min-height:128px;font-size:18px!important}}
+@media (min-width:901px){#contact.fold.cb{justify-content:center!important;padding-top:88px!important;padding-bottom:88px!important}#contact .cb-wrap{flex:none;gap:48px}#contact .cb-card{flex:none;grid-template-columns:minmax(0,38fr) minmax(0,62fr)}#contact .cb-right{justify-content:center;gap:24px}#contact .cb-left{justify-content:center}#contact .cb-tiles{flex:none}#contact textarea.cmsg{min-height:128px;font-size:18px!important}}
+@media (min-width:901px) and (max-height:840px){#contact.fold.cb{padding-bottom:48px!important}}
 @media (max-width:600px){.cb-main{font-size:32px;line-height:40px}.about-big{font-size:28px!important;line-height:36px!important}}
 </style>
 <style id="hstack">
