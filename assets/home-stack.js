@@ -10,7 +10,7 @@
   var pin = sec.querySelector('.wk-pin'), deck = root.querySelector('.hst-deck');
   var cs = [].slice.call(root.querySelectorAll('.hs')), N = cs.length;
   if (N < 2) return;
-  var PEEK = 88, GAP = 16, EDGE = 16, SHRINK = 0.04, DIM = 0.1;
+  var PEEK = 72, GAP = 40, EDGE = 16, SHRINK = 0.04, FADE = 0.6;
   var cardW, desk, VH, lead, step, deckTop, cardH, k, startY, ticking = false;
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); } // smooth start and stop, never overshoots
@@ -18,7 +18,7 @@
 
   function measure() {
     desk = window.innerWidth >= 901; VH = window.innerHeight;
-    cs.forEach(function (c) { c.style.transform = ''; c.style.top = ''; c.style.zIndex = ''; c.style.removeProperty('--dim'); });
+    cs.forEach(function (c) { c.style.transform = ''; c.style.top = ''; c.style.zIndex = ''; c.style.opacity = ''; });
     if (desk) {
       lead = Math.round(VH * 0.1); step = Math.round(VH * 0.9);
       sec.style.setProperty('--stk-h', (VH + lead + (N - 1) * step + Math.round(VH * 0.25)) + 'px');
@@ -26,7 +26,7 @@
       cardH = cs[0].offsetHeight; cardW = cs[0].offsetWidth;
       // the front card plus the peek of the next one always fit on one screen (shorter laptops scale the cards)
       k = Math.min(1, (VH - deckTop - PEEK - GAP) / cardH);
-      startY = VH - PEEK - deckTop;
+      startY = cardH * k + GAP; // the next card waits 40px below the front card
     } else {
       sec.style.removeProperty('--stk-h');
       cs.forEach(function (c, i) {
@@ -46,11 +46,11 @@
     if (desk) {
       var p = progress();
       cs.forEach(function (c, i) {
-        var d = i - p, y, s = 1, dim = 0;
+        var d = i - p, y, s = 1, op = 1;
         if (d <= 0) {
-          // covered cards shrink and dim a little more for each card on top of them
+          // covered cards shrink and fade a little more for each card on top of them
           var a = ease(Math.min(-d, 1)), b = ease(Math.max(0, -d - 1));
-          y = i * EDGE * k; s = 1 - SHRINK * (a + b); dim = DIM * (a + 0.5 * b);
+          y = i * EDGE * k; s = 1 - SHRINK * (a + b); op = 1 - FADE * a - 0.2 * b;
         } else if (d <= 1) {
           y = i * EDGE * k + (startY - i * EDGE * k) * ease(d);
         } else {
@@ -60,13 +60,13 @@
         var x = cardW * k * (1 - s) / 2;
         c.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (k * s).toFixed(4) + ')';
         c.style.zIndex = i + 1;
-        c.style.setProperty('--dim', dim.toFixed(3));
+        c.style.opacity = op.toFixed(3);
       });
     } else {
       for (var i = 0; i < N - 1; i++) { // a card recedes while the next one covers it
         var nt = cs[i + 1].getBoundingClientRect().top, t = clamp((VH - nt) / VH);
         cs[i].style.transform = t ? 'scale(' + (1 - SHRINK * ease(t)).toFixed(4) + ')' : '';
-        cs[i].style.setProperty('--dim', (DIM * ease(t)).toFixed(3));
+        cs[i].style.opacity = (1 - FADE * ease(t)).toFixed(3);
       }
     }
   }
